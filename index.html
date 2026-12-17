@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>小學數學：互動教材</title>
+<meta name="description" content="國小數學互動教材：先看圖想一想，再動手練習。每位使用者有自己的學習記錄。">
+<meta name="theme-color" content="#2c6e58">
+<meta name="mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-capable" content="yes">
+<meta name="apple-mobile-web-app-title" content="小學數學">
+<link rel="manifest" href="manifest.webmanifest">
+<link rel="apple-touch-icon" href="icon-180.png">
+<link rel="icon" type="image/png" href="icon-180.png">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/* same paper, ink and type as the grade pages; one centred column */
+:root {
+  --paper: #f6f7f2; --card: #ffffff; --ink: #1f2d2a; --muted: #5d6b67; --rule: #d5dcd6; --grid: rgba(44, 110, 88, .07);
+  --accent: #2c6e58; --accent-soft: #d6ebe1; --amber-soft: #fbe6bd; --coral-soft: #f8d9d0; --sky: #2f6aa3; --sky-soft: #d9e8f6;
+  --shadow: 0 1px 0 rgba(31, 45, 42, .06), 0 6px 18px -12px rgba(31, 45, 42, .35);
+  --kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  color-scheme: light;
+}
+@media (prefers-color-scheme: dark) {
+  :root {
+    --paper: #16221e; --card: #1d2c27; --ink: #eef2ea; --muted: #a5b3ac; --rule: #33453e; --grid: rgba(238, 242, 234, .045);
+    --accent: #8fd3b4; --accent-soft: #254a3c; --amber-soft: #56451c; --coral-soft: #5a2c23; --sky: #9cc8f0; --sky-soft: #233d55;
+    --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 20px -14px rgba(0, 0, 0, .8);
+    color-scheme: dark;
+  }
+}
+* { box-sizing: border-box; }
+html { -webkit-text-size-adjust: 100%; }
+body {
+  margin: 0; color: var(--ink); background-color: var(--paper);
+  background-image: linear-gradient(var(--grid) 1px, transparent 1px), linear-gradient(90deg, var(--grid) 1px, transparent 1px);
+  background-size: 24px 24px;
+  font-family: var(--sans); font-size: 17px; line-height: 1.75;
+}
+h1, h2 { font-family: var(--kai); line-height: 1.3; margin: 0; text-wrap: balance; }
+p { margin: 0; }
+button { font: inherit; color: inherit; }
+[hidden] { display: none !important; }
+:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 6px; }
+main { max-width: 760px; margin: 0 auto; padding: max(28px, env(safe-area-inset-top)) 18px 48px; }
+header { margin-bottom: 22px; }
+h1 { font-size: 34px; }
+.sub { color: var(--muted); margin-top: 4px; }
+
+.who { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 18px; }
+.who p { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.chips { display: flex; flex-wrap: wrap; gap: 8px; }
+.chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px 6px 8px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--paper); cursor: pointer; font-family: var(--kai); font-size: 19px; }
+.chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.av { flex: none; display: inline-grid; place-items: center; width: 34px; height: 34px; border-radius: 50%; font-family: var(--kai); font-weight: 700; font-size: 18px; line-height: 1; background: var(--accent-soft); color: var(--ink); }
+.chip[aria-pressed="true"] .av { background: var(--card); }
+.av.c1 { background: var(--amber-soft); } .av.c2 { background: var(--sky-soft); } .av.c3 { background: var(--coral-soft); }
+.av.c4 { background: var(--ink); color: var(--paper); } .av.c5 { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+
+.grades { display: grid; gap: 14px; }
+.g { display: grid; grid-template-columns: auto 1fr auto; align-items: center; gap: 16px; padding: 18px; background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); color: inherit; text-decoration: none; }
+.g:hover { border-color: var(--accent); }
+.num { display: grid; place-items: center; width: 64px; height: 64px; border-radius: 16px; background: var(--accent); color: var(--paper); font-family: var(--kai); font-weight: 700; font-size: 34px; line-height: 1; }
+.g h2 { font-size: 24px; }
+.g .meta { color: var(--muted); font-size: 15px; }
+.g .pg { font-size: 15px; margin-top: 6px; font-variant-numeric: tabular-nums; }
+.bar { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; margin-top: 4px; max-width: 320px; }
+.bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
+.go { font-size: 26px; color: var(--accent); line-height: 1; }
+.note { margin-top: 22px; color: var(--muted); font-size: 15px; }
+.note p + p { margin-top: 6px; }
+@media (max-width: 420px) { h1 { font-size: 28px; } .num { width: 52px; height: 52px; font-size: 28px; } .g { gap: 12px; padding: 14px; } .g h2 { font-size: 21px; } }
+@media (min-width: 740px) { body { font-size: 18px; } h1 { font-size: 40px; } }
+</style>
+</head>
+<body>
+<main>
+  <header>
+    <h1>小學數學</h1>
+    <p class="sub">互動教材：先看圖想一想，再動手練習</p>
+  </header>
+  <section class="who" id="who" hidden>
+    <p>誰要練習？按名字換人</p>
+    <div class="chips" id="chips"></div>
+  </section>
+  <nav class="grades" aria-label="選年級">
+    <a class="g" href="4/" data-g="4"><span class="num" aria-hidden="true">四</span><div><h2>小四數學</h2><p class="meta">上下學期　20 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g" href="5/" data-g="5"><span class="num" aria-hidden="true">五</span><div><h2>小五數學</h2><p class="meta">上下學期　20 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g" href="6/" data-g="6"><span class="num" aria-hidden="true">六</span><div><h2>小六數學</h2><p class="meta">上下學期　15 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+  </nav>
+  <div class="note">
+    <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
+    <p>iPad 和 iPhone 請用 Safari 分享選單裡的「加入主畫面」，以後從主畫面打開。很多天沒打開的網站，Safari 可能會清掉它存的資料，加入主畫面可以避免。</p>
+  </div>
+</main>
+<script>
+/* Shows who is practising and how far that person is in each grade. People are shared by the grade pages (key math-people-v1);
+   each grade page keeps its own answers (key gNmath-v2). This page only reads those and changes who is practising. */
+(function () {
+  'use strict';
+  var PK = 'math-people-v1', GRADES = [{"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}];
+  function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
+  function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
+  function people() {
+    var j = get(PK); if (!obj(j) || !Array.isArray(j.pf)) return null;
+    var pf = j.pf.filter(function (p) { return obj(p) && typeof p.id === 'string' && typeof p.name === 'string' && p.name && !p.x; });
+    if (!pf.length) return null;
+    var cur = pf.some(function (p) { return p.id === j.cur; }) ? j.cur : pf[0].id;
+    return { pf: pf, cur: cur };
+  }
+  function right(g, pid) {
+    var n = 0, k, s = get('g' + g + 'math-v2');
+    if (obj(s)) { var r = obj(s.recs) ? s.recs[pid] : null, q = obj(r) && obj(r.q) ? r.q : {}; for (k in q) if (obj(q[k]) && q[k].ok === true) n++; return n; }
+    s = get('g' + g + 'math-v1');                       // answers from before people were added belong to the first person
+    if (pid === 'p1' && obj(s) && obj(s.ok)) for (k in s.ok) if (s.ok[k] === true) n++;
+    return n;
+  }
+  function name(p) { return Array.from(p.name.replace(/[<>\u0000-\u001f]/g, '')).slice(0, 10).join(''); }
+  function paint() {
+    var P = people(), box = document.getElementById('who'), chips = document.getElementById('chips');
+    box.hidden = !P; chips.textContent = '';
+    if (P) P.pf.forEach(function (p) {
+      var b = document.createElement('button'), a = document.createElement('span'), t = document.createElement('span'), nm = name(p);
+      b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(p.id === P.cur)); b.dataset.pid = p.id;
+      a.className = 'av c' + (p.c >= 0 && p.c <= 5 ? Math.floor(p.c) : 0); a.textContent = Array.from(nm)[0] || '？'; t.textContent = nm;
+      b.appendChild(a); b.appendChild(t); chips.appendChild(b);
+    });
+    var who = P ? P.pf.filter(function (p) { return p.id === P.cur; })[0] : null;
+    GRADES.forEach(function (G) {
+      var el = document.querySelector('[data-g="' + G.g + '"]'); if (!el) return;
+      var n = Math.min(G.total, right(G.g, who ? who.id : 'p1')), pg = el.querySelector('.pg'), bar = el.querySelector('.bar');
+      pg.hidden = bar.hidden = !n;
+      if (n) { pg.textContent = (who ? name(who) + '　' : '') + '答對 ' + n + ' / ' + G.total + ' 題'; bar.firstElementChild.style.width = Math.round(n / G.total * 100) + '%'; }
+    });
+  }
+  document.getElementById('chips').addEventListener('click', function (e) {
+    var b = e.target.closest('.chip'); if (!b) return;
+    var j = get(PK); if (!obj(j) || !Array.isArray(j.pf)) return;
+    j.cur = b.dataset.pid;
+    try { localStorage.setItem(PK, JSON.stringify(j)); } catch (err) { /* the browser refuses to store; the grade page will show its own first person */ }
+    paint();
+  });
+  window.addEventListener('pageshow', paint);
+  window.addEventListener('storage', paint);
+  paint();
+})();
+</script>
+</body>
+</html>
