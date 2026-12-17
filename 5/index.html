@@ -980,7 +980,7 @@ W.shear = (el, id) => {
     const bl = x0 + 5 * u, br = x0 + 11 * u, tl = bl + v.k * u, tr = br + v.k * u;
     s += PG([[bl, yb], [br, yb], [tr, yt], [tl, yt]], 'fa');
     if (tl < bl || tl > br) s += L(Math.min(tl, bl), yb, Math.max(tl, br), yb, 'ld');
-    s += L(tl, yt, tl, yb, 'lr ld') + T(tl + (v.k > 0 ? -8 : 8), (yt + yb) / 2 + 4, '高 4', 'tr', v.k > 0 ? 'end' : 'start') + T((bl + br) / 2, yb + 16, '底 6', 'tb');
+    s += L(tl, yt, tl, yb, 'lr ld') + T(tl + (v.k > 0 ? -8 : 8), (yt + yb) / 2 + 4, '高 4 格', 'tr', v.k > 0 ? 'end' : 'start') + T((bl + br) / 2, yb + 16, '底 6 格', 'tb');
     view.innerHTML = SVG(340, 140, '方格紙上的平行四邊形，底 6 格、高 4 格', s);
     out.innerHTML = `底 6 格 × 高 4 格 = <b>24</b> 格。` + (v.k === 0 ? '現在是長方形，往旁邊推推看。' : '形狀變斜了，可是底和高都沒有變，面積還是 24 格。');
   };
@@ -1017,7 +1017,7 @@ W.box = (el, id) => {
     for (let i = 1; i < v.l; i++) s += L(x + i * u, y, x + i * u, y + H, 'lg') + L(x + i * u, y, x + i * u + ox, y - oy, 'lg');
     for (let j = 1; j < v.h; j++) s += L(x, y + j * u, x + Lx, y + j * u, 'lg') + L(x + Lx, y + j * u, x + Lx + ox, y + j * u - oy, 'lg');
     for (let k = 1; k < v.w; k++) { const fx = k * u * 0.5, fy = k * u * 0.38; s += L(x + fx, y - fy, x + Lx + fx, y - fy, 'lg') + L(x + Lx + fx, y - fy, x + Lx + fx, y + H - fy, 'lg'); }
-    s += T(x + Lx / 2, y + H + 16, '長 ' + v.l, 'ts') + T(x - 6, y + H / 2 + 4, '高 ' + v.h, 'ts', 'end') + T(x + Lx + ox / 2 + 10, y + H - oy / 2 + 12, '寬 ' + v.w, 'ts', 'start');
+    s += T(x + Lx / 2, y + H + 16, '長 ' + v.l + ' 公分', 'ts') + T(x - 6, y + H / 2 + 4, '高 ' + v.h + ' 公分', 'ts', 'end') + T(x + Lx + ox / 2 + 14, y + H - oy / 2 + 12, '寬 ' + v.w + ' 公分', 'ts', 'start');
     view.innerHTML = SVG(340, y + H + 26, '由小方塊堆成的長方體', s);
     const A = v.l * v.w, B = v.l * v.h, Cc = v.w * v.h;
     out.innerHTML = sa ? `上面和下面各 ${v.l} × ${v.w} = ${A}，前面和後面各 ${v.l} × ${v.h} = ${B}，左面和右面各 ${v.w} × ${v.h} = ${Cc}。<br>表面積 = (${A} + ${B} + ${Cc}) × 2 = <b>${(A + B + Cc) * 2}</b> 平方公分。`
@@ -1045,9 +1045,9 @@ W.water = (el, id) => {
     s += R(x, bot - 8 * k, w, 8 * k, 'fd');
     if (rise) s += R(x, bot - (8 + rise) * k, w, rise * k, 'fb') + R(x + w / 2 - (20 + v.V / 20) / 2, bot - 6 - (12 + v.V / 40), 20 + v.V / 20, 12 + v.V / 40, 'fc', 8);
     s += `<polyline points="${x},14 ${x},${bot} ${x + w},${bot} ${x + w},14" class="ln lw"/>`;
-    s += L(x - 14, bot - (8 + rise) * k, x - 14, bot, 'lm') + L(x - 18, bot - (8 + rise) * k, x - 10, bot - (8 + rise) * k, 'lm') + L(x - 18, bot, x - 10, bot, 'lm') + T(x - 20, bot - (8 + rise) * k / 2 + 4, '水深 ' + (8 + rise), 'ts', 'end');
+    s += L(x - 14, bot - (8 + rise) * k, x - 14, bot, 'lm') + L(x - 18, bot - (8 + rise) * k, x - 10, bot - (8 + rise) * k, 'lm') + L(x - 18, bot, x - 10, bot, 'lm') + T(x - 20, bot - (8 + rise) * k / 2 + 4, '水深 ' + (8 + rise) + ' 公分', 'ts', 'end');
     s += T(x + w / 2, bot + 16, '長 20 公分、寬 10 公分', 'ts');
-    if (rise) s += T(x + w + 8, bot - (8 + rise / 2) * k + 4, '升高 ' + rise, 'tm', 'start');
+    if (rise) s += T(x + w + 6, bot - (8 + rise / 2) * k + 4, '升高 ' + rise + ' 公分', 'tm', 'start');
     view.innerHTML = SVG(340, 164, '水箱的正面，藍色是原來的水，黃色是升高的部分', s);
     out.innerHTML = v.V ? `水面升高 ${rise} 公分。升高的水：20 × 10 × ${rise} = <b>${v.V}</b> 立方公分，剛好就是放進去的東西的體積。` : '還沒放東西，水深 8 公分。把滑桿往右拉，放東西進去。';
   };
