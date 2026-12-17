@@ -879,7 +879,7 @@ const x_brace = (x1, x2, y, lab, c) => L(x1, y, x2, y, 'lm') + L(x1, y - 4, x1, 
 
 /* 和差、和倍、差倍：線段圖。data-mode = sd | sm | dm */
 W.bars = (el, id) => {
-  const mode = el.dataset.mode || 'sd', A = el.dataset.a || '大', B = el.dataset.b || '小', U = el.dataset.u || '';
+  const mode = el.dataset.mode || 'sd', A = el.dataset.a || '大', B = el.dataset.b || '小', U0 = (el.dataset.u || '').trim(), U = U0 ? ' ' + U0 : '';
   const a = ui(el, id, mode === 'sd'
     ? [{ k: 's', label: B + '的數', min: 1, max: 40, val: x_num(el, 's', 12) }, { k: 'd', label: '相差', min: 0, max: 30, val: x_num(el, 'd', 8) }]
     : [{ k: 's', label: '一份是', min: 1, max: 30, val: x_num(el, 's', 9) }, { k: 'd', label: A + '是' + B + '的幾倍', min: 2, max: 6, val: x_num(el, 'd', 3) }]);
@@ -1063,7 +1063,7 @@ W.venn = (el, id) => {
   const a = ui(el, id, [{ k: 'x', label: A, min: 1, max: 30, val: x_num(el, 'x', 18) }, { k: 'y', label: B, min: 1, max: 30, val: x_num(el, 'y', 15) }, { k: 'z', label: '兩樣都會', min: 0, max: v => Math.min(v.x, v.y), val: x_num(el, 'z', 7) }, { k: 'o', label: '兩樣都不會', min: 0, max: 10, val: x_num(el, 'o', 4) }]);
   a.draw = (v, view, out) => {
     const s = R(20, 8, 300, 124, 'fw', 8) + C(135, 70, 52, 'va') + C(205, 70, 52, 'vb') + T(105, 74, v.x - v.z, 'big') + T(170, 74, v.z, 'bigr') + T(235, 74, v.y - v.z, 'big')
-      + T(100, 24, A, 'ta') + T(240, 24, B, 'tm') + T(300, 124, v.o, 'big') + T(300, 104, '都不會', 'ts');
+      + T(26, 26, A, 'ta', 'start') + T(314, 26, B, 'tm', 'end') + T(300, 124, v.o, 'big') + T(300, 104, '都不會', 'ts');
     const any = v.x + v.y - v.z;
     view.innerHTML = SVG(340, 140, `兩個重疊的圈：只${A} ${v.x - v.z} 人、兩樣都會 ${v.z} 人、只${B} ${v.y - v.z} 人，圈外 ${v.o} 人`, s);
     out.innerHTML = `${A} ${v.x} 人、${B} ${v.y} 人，直接相加是 ${v.x + v.y} 人，可是兩樣都會的 ${v.z} 人被算了兩次，要減掉一次：${v.x} + ${v.y} − ${v.z} = <b>${any}</b> 人至少會一樣。再加上兩樣都不會的 ${v.o} 人，全部是 <b>${any + v.o}</b> 人。`;
@@ -1143,9 +1143,9 @@ W.pct = (el, id) => {
 W.rect = (el, id) => {
   const a = ui(el, id, [{ k: 'l', label: '長（公分）', min: 1, max: 12, val: x_num(el, 'l', 7) }, { k: 'w', label: '寬（公分）', min: 1, max: 8, val: x_num(el, 'w', 3) }]);
   a.draw = (v, view, out) => {
-    const u = 20, x0 = 170 - v.l * u / 2, y0 = 14; let s = '';
+    const u = 20, x0 = 185 - v.l * u / 2, y0 = 14; let s = '';
     for (let i = 0; i < v.l; i++) for (let j = 0; j < v.w; j++) s += R(x0 + i * u, y0 + j * u, u, u, 'fa');
-    s += R(x0, y0, v.l * u, v.w * u, 'lr lw') + T(170, y0 + v.w * u + 16, `長 ${v.l} 公分`, 'ts') + T(x0 - 6, y0 + v.w * u / 2 + 4, `${v.w}`, 'ts', 'end');
+    s += R(x0, y0, v.l * u, v.w * u, 'lr lw') + T(185, y0 + v.w * u + 16, `長 ${v.l} 公分`, 'ts') + T(x0 - 6, y0 + v.w * u / 2 + 4, `寬 ${v.w} 公分`, 'ts', 'end');
     view.innerHTML = SVG(340, v.w * u + 38, `長 ${v.l} 公分、寬 ${v.w} 公分的長方形，畫在每格 1 平方公分的方格上`, s);
     const P = 2 * (v.l + v.w), half = v.l + v.w, sq = Math.floor(half / 2), best = sq * (half - sq);
     out.innerHTML = `周長是繞一圈的長度：(${v.l} + ${v.w}) × 2 = <b>${P}</b> 公分。面積是裡面有幾格：${v.l} × ${v.w} = <b>${v.l * v.w}</b> 平方公分。周長一樣是 ${P} 公分（長 + 寬 = ${half}）的長方形裡，長和寬越接近，面積越大，邊長都是整數時最大是 ${half - sq} × ${sq} = ${best} 平方公分。`;
@@ -1282,7 +1282,7 @@ W.triarea = (el, id) => {
   const a = ui(el, id, [{ k: 'b', label: '底邊全長（公分）', min: 4, max: 12, val: x_num(el, 'b', 10) }, { k: 'h', label: '高（公分）', min: 2, max: 8, val: x_num(el, 'h', 6) }, { k: 'd', label: '分點離左端（公分）', min: 1, max: v => v.b - 1, val: x_num(el, 'd', 4) }]);
   a.draw = (v, view, out) => {
     const u = 22, x0 = 170 - v.b * u / 2, y0 = 16 + 8 * 14, top = [x0 + v.b * u * 0.42, y0 - v.h * 14], D = x0 + v.d * u;
-    const s = PG([[x0, y0], [D, y0], top], 'fa') + PG([[D, y0], [x0 + v.b * u, y0], top], 'fb') + L(top[0], top[1], top[0], y0, 'ld') + T(top[0] + 4, (top[1] + y0) / 2, `高 ${v.h}`, 'ts', 'start') + T((x0 + D) / 2, y0 + 14, v.d, 'ta') + T((D + x0 + v.b * u) / 2, y0 + 14, v.b - v.d, 'tm');
+    const s = PG([[x0, y0], [D, y0], top], 'fa') + PG([[D, y0], [x0 + v.b * u, y0], top], 'fb') + L(top[0], top[1], top[0], y0, 'ld') + T(top[0] + 4, (top[1] + y0) / 2, `高 ${v.h} 公分`, 'ts', 'start') + T((x0 + D) / 2, y0 + 15, `${v.d} 公分`, 'ta') + T((D + x0 + v.b * u) / 2, y0 + 15, `${v.b - v.d} 公分`, 'tm');
     view.innerHTML = SVG(340, y0 + 22, `一個大三角形從頂點連到底邊上的一點，分成底 ${v.d} 公分和底 ${v.b - v.d} 公分的兩個三角形，高都是 ${v.h} 公分`, s);
     const g = gcd(v.d, v.b - v.d);
     out.innerHTML = `兩個小三角形的高一樣，都是 ${v.h} 公分。左邊面積 = ${v.d} × ${v.h} ÷ 2 = <b>${f(v.d * v.h / 2)}</b> 平方公分，右邊面積 = ${v.b - v.d} × ${v.h} ÷ 2 = <b>${f((v.b - v.d) * v.h / 2)}</b> 平方公分。高一樣時，面積的比就是底的比：${v.d} : ${v.b - v.d}` + (g > 1 ? ` = ${v.d / g} : ${(v.b - v.d) / g}` : '') + `。分點在正中間時，兩邊面積就一樣大。`;
@@ -1322,9 +1322,9 @@ W.div3 = (el, id) => {
   const a = ui(el, id, [{ k: 'a', label: '百位', min: 1, max: 9, val: x_num(el, 'a', 4) }, { k: 'b', label: '十位', min: 0, max: 9, val: x_num(el, 'b', 7) }, { k: 'c', label: '個位', min: 0, max: 9, val: x_num(el, 'c', 1) }]);
   a.draw = (v, view, out) => {
     const n = v.a * 100 + v.b * 10 + v.c, ds = v.a + v.b + v.c; let s = '';
-    [[v.a, '百', 99], [v.b, '十', 9], [v.c, '個', 0]].forEach((d, i) => { const x = 70 + i * 100; s += R(x - 30, 10, 60, 40, 'fw', 6) + T(x, 38, d[0], 'big') + T(x, 66, d[2] ? `${d[0]} 個${d[1]} = ${d[0]} × ${d[2]} + ${d[0]}` : `${d[0]} 個一`, 'ts'); });
-    s += T(170, 92, `${n} = (3 的倍數) + ${v.a} + ${v.b} + ${v.c}`, 'tb');
-    view.innerHTML = SVG(340, 102, `三位數 ${n}，數字和是 ${ds}`, s);
+    [[v.a, '百', 99], [v.b, '十', 9], [v.c, '一', 0]].forEach((d, i) => { const x = 60 + i * 110; s += R(x - 30, 10, 60, 40, 'fw', 6) + T(x, 38, d[0], 'big') + T(x, 66, `${d[0]} 個${d[1]}`, 'ts') + (d[2] ? T(x, 82, `= ${d[0]} × ${d[2]} + ${d[0]}`, 'ts') : ''); });
+    s += T(170, 106, `${n} = (3 的倍數) + ${v.a} + ${v.b} + ${v.c}`, 'tb');
+    view.innerHTML = SVG(340, 116, `三位數 ${n}，數字和是 ${ds}`, s);
     out.innerHTML = `100 = 99 + 1、10 = 9 + 1，99 和 9 都是 3 的倍數，所以只要看剩下的數字和：${v.a} + ${v.b} + ${v.c} = <b>${ds}</b>。${ds} ÷ 3 = ${Math.floor(ds / 3)}${ds % 3 ? ' … ' + ds % 3 : ''}，所以 ${n} ` + (ds % 3 ? `<b>不是</b> 3 的倍數，除以 3 會餘 ${ds % 3}。` : `<b>是</b> 3 的倍數` + (ds % 9 ? '，但不是 9 的倍數。' : '，也是 9 的倍數（數字和是 9 的倍數）。')) + ` 另外，個位是 ${v.c}，` + (v.c % 2 ? '不是 2 的倍數' : '是 2 的倍數') + (v.c % 5 ? '，不是 5 的倍數。' : '，是 5 的倍數。');
   };
   a.redraw();
@@ -1336,7 +1336,7 @@ W.water = (el, id) => {
   a.draw = (v, view, out) => {
     const k = 11, x0 = 170 - v.l * k / 2, base = 132, top = 20, h0 = 5;
     const s = R(x0, base - (h0 + v.h) * k, v.l * k, v.h * k, 'fc') + R(x0, base - h0 * k, v.l * k, h0 * k, 'fd') + L(x0, top, x0, base, 'ln') + L(x0, base, x0 + v.l * k, base, 'ln') + L(x0 + v.l * k, top, x0 + v.l * k, base, 'ln') + R(x0 + v.l * k / 2 - 14, base - 22, 28, 20, 'fb', 4) + T(x0 + v.l * k / 2, base - 8, '石頭', 'tw')
-      + T(x0 + v.l * k + 6, base - (h0 + v.h / 2) * k + 4, `升 ${v.h}`, 'tr', 'start') + T(170, base + 15, `長 ${v.l} 公分（寬 ${v.w} 公分）`, 'ts');
+      + T(170, base - (h0 + v.h) * k - 6, `水面上升 ${v.h} 公分`, 'tr') + T(170, base + 15, `長 ${v.l} 公分（寬 ${v.w} 公分）`, 'ts');
     view.innerHTML = SVG(340, 152, `水箱正面：放進石頭以後水面上升 ${v.h} 公分，紅色那一層是多出來的`, s);
     out.innerHTML = `石頭完全沉進水裡，會把和自己一樣大的水擠上去。多出來的那一層水（紅色）是長方體：${v.l} × ${v.w} × ${v.h} = <b>${v.l * v.w * v.h}</b> 立方公分，這就是石頭的體積。石頭是什麼形狀都可以這樣量。`;
   };
@@ -1348,7 +1348,7 @@ W.telesc = (el, id) => {
   const a = ui(el, id, [{ k: 'n', label: '加到第幾項', min: 2, max: 9, val: x_num(el, 'n', 4) }]);
   a.draw = (v, view, out) => {
     const W0 = 300, x0 = 20; let s = R(x0, 30, W0, 26, 'fw');
-    for (let i = 1; i <= v.n; i++) { const xa = x0 + W0 * (1 - 1 / i), xb = x0 + W0 * (1 - 1 / (i + 1)); s += R(xa, 30, xb - xa, 26, i % 2 ? 'fa' : 'fb'); if (xb - xa > 22) s += T((xa + xb) / 2, 48, `1/${i * (i + 1)}`, 'tw'); }
+    for (let i = 1; i <= v.n; i++) { const xa = x0 + W0 * (1 - 1 / i), xb = x0 + W0 * (1 - 1 / (i + 1)); s += R(xa, 30, xb - xa, 26, i % 2 ? 'fa' : 'fb'); if (xb - xa > 34) s += T((xa + xb) / 2, 48, `1/${i * (i + 1)}`, 'tw'); }
     s += T(x0, 72, '0', 'ts') + T(x0 + W0, 72, '1', 'ts') + T(x0 + W0 * (1 - 1 / (v.n + 1)), 22, `${v.n}/${v.n + 1}`, 'tr') + L(x0 + W0 * (1 - 1 / (v.n + 1)), 26, x0 + W0 * (1 - 1 / (v.n + 1)), 60, 'lr');
     view.innerHTML = SVG(340, 80, `從 0 到 1 的長條，依序塗上 2 分之 1、6 分之 1、12 分之 1……，塗到 ${v.n + 1} 分之 ${v.n} 的地方`, s);
     const terms = []; for (let i = 1; i <= v.n; i++) terms.push(FR(1, `${i}×${i + 1}`));
