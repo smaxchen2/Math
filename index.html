@@ -53,6 +53,7 @@ h1 { font-size: 34px; }
 
 .who { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); padding: 14px 16px; margin-bottom: 18px; }
 .who p { font-size: 15px; color: var(--muted); margin-bottom: 8px; }
+.who p.how { margin: 10px 0 0; }
 .chips { display: flex; flex-wrap: wrap; gap: 8px; }
 .chip { display: inline-flex; align-items: center; gap: 8px; min-height: 48px; padding: 6px 16px 6px 8px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--paper); cursor: pointer; font-family: var(--kai); font-size: 19px; }
 .chip[aria-pressed="true"] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
@@ -83,11 +84,13 @@ h1 { font-size: 34px; }
     <h1>小學數學</h1>
     <p class="sub">互動教材：先看圖想一想，再動手練習</p>
   </header>
-  <section class="who" id="who" hidden>
+  <section class="who" id="who">
     <p>誰要練習？按名字換人</p>
     <div class="chips" id="chips"></div>
+    <p class="how">要新增使用者：先進到任何一個年級，再按右上角的名字。</p>
   </section>
   <nav class="grades" aria-label="選年級">
+    <a class="g" href="3/" data-g="3"><span class="num" aria-hidden="true">三</span><div><h2>小三數學</h2><p class="meta">上下學期　18 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
     <a class="g" href="4/" data-g="4"><span class="num" aria-hidden="true">四</span><div><h2>小四數學</h2><p class="meta">上下學期　20 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
     <a class="g" href="5/" data-g="5"><span class="num" aria-hidden="true">五</span><div><h2>小五數學</h2><p class="meta">上下學期　20 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
     <a class="g" href="6/" data-g="6"><span class="num" aria-hidden="true">六</span><div><h2>小六數學</h2><p class="meta">上下學期　15 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
@@ -102,7 +105,7 @@ h1 { font-size: 34px; }
    each grade page keeps its own answers (key gNmath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
@@ -121,15 +124,16 @@ h1 { font-size: 34px; }
   }
   function name(p) { return Array.from(p.name.replace(/[<>\u0000-\u001f]/g, '')).slice(0, 10).join(''); }
   function paint() {
-    var P = people(), box = document.getElementById('who'), chips = document.getElementById('chips');
-    box.hidden = !P; chips.textContent = '';
-    if (P) P.pf.forEach(function (p) {
+    /* before anyone has been added, every grade page starts with one person called 小朋友 (id p1) */
+    var P = people() || { pf: [{ id: 'p1', name: '小朋友', c: 0 }], cur: 'p1' }, chips = document.getElementById('chips');
+    chips.textContent = '';
+    P.pf.forEach(function (p) {
       var b = document.createElement('button'), a = document.createElement('span'), t = document.createElement('span'), nm = name(p);
       b.type = 'button'; b.className = 'chip'; b.setAttribute('aria-pressed', String(p.id === P.cur)); b.dataset.pid = p.id;
       a.className = 'av c' + (p.c >= 0 && p.c <= 5 ? Math.floor(p.c) : 0); a.textContent = Array.from(nm)[0] || '？'; t.textContent = nm;
       b.appendChild(a); b.appendChild(t); chips.appendChild(b);
     });
-    var who = P ? P.pf.filter(function (p) { return p.id === P.cur; })[0] : null;
+    var who = P.pf.filter(function (p) { return p.id === P.cur; })[0];
     GRADES.forEach(function (G) {
       var el = document.querySelector('[data-g="' + G.g + '"]'); if (!el) return;
       var n = Math.min(G.total, right(G.g, who ? who.id : 'p1')), pg = el.querySelector('.pg'), bar = el.querySelector('.bar');
