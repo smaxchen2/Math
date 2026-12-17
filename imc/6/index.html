@@ -432,7 +432,13 @@ svg text.en { font-size: 15px; }
 svg .hn { fill: var(--coral); font-weight: 700; }
 svg .hk { fill: var(--accent); font-weight: 700; }
 
-.hero h1 .nb { font-weight: inherit; white-space: nowrap; display: inline-block; }
+/* 首頁大標題：兩段各自不換行，放不下時只會在兩段中間換行 */
+.hero h1 { text-wrap: wrap; }
+.hero h1 span, .hero h1 .nb { display: inline-block; white-space: nowrap; }
+.hero h1 span { margin-right: .3em; }
+.hero h1 .nb { font-weight: inherit; }
+/* 頁首的「IMC小三」不拆成兩行 */
+.brand { white-space: nowrap; }
 
 </style>
 </head>
@@ -440,7 +446,7 @@ svg .hk { fill: var(--accent); font-weight: 700; }
 <header class="top"><div class="topin"><a class="brand" href="#s1">IMC<i>小六</i></a><button type="button" class="tbtn" id="themeBtn">換成黑板</button></div></header>
 <main>
 <section class="view" id="home">
-<div class="hero"><h1><span>IMC 初賽</span> <b class="nb">小六組題型練習</b></h1>
+<div class="hero"><h1><span>IMC 初賽</span><wbr><b class="nb">小六組題型練習</b></h1>
 <p>照 IMC 國際數學競賽台灣區初賽小六組歷屆考卷常出的題型，分成 10 個單元。每個單元都照同樣的三步走：先自己想出方法，再看圖弄懂為什麼，最後做同類型的題目確認學會了。</p></div>
 <ol class="how"><li><b>1 建構式</b>從一個小問題開始，一步一步自己發現解法。</li><li><b>2 圖像理解</b>看圖、按下一步、拉滑桿，看見為什麼。</li><li><b>3 練習題</b>每單元 8 題，填完馬上對答案。</li></ol>
 <div class="exam"><h2>初賽考卷長什麼樣子</h2>
