@@ -409,7 +409,7 @@ a.btn { display: inline-flex; align-items: center; text-decoration: none; color:
 .exam h2 { font-size: 19px; margin: 0 0 8px; }
 .exam ul { list-style: none; margin: 0; padding: 0; display: grid; gap: 4px 18px; grid-template-columns: repeat(auto-fit, minmax(240px, 1fr)); }
 .exam li { font-size: 15px; line-height: 1.6; }
-.exam li b { display: inline-block; min-width: 4.6em; color: var(--accent); }
+.exam li b { display: inline-block; min-width: 4.6em; margin-right: .7em; color: var(--accent); }
 .exam p { margin: 10px 0 0; font-size: 15px; color: var(--muted); }
 .en { font-family: Georgia, "Times New Roman", serif; font-size: 1.04em; letter-spacing: .01em; }
 /* 動手玩裡的大數字、卡片和表格 */
@@ -432,13 +432,15 @@ svg text.en { font-size: 15px; }
 svg .hn { fill: var(--coral); font-weight: 700; }
 svg .hk { fill: var(--accent); font-weight: 700; }
 
+.hero h1 .nb { font-weight: inherit; white-space: nowrap; display: inline-block; }
+
 </style>
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="#s1">IMC<i>小四</i></a><button type="button" class="tbtn" id="themeBtn">換成黑板</button></div></header>
 <main>
 <section class="view" id="home">
-<div class="hero"><h1><span>IMC 初賽</span>　小四組題型練習</h1>
+<div class="hero"><h1><span>IMC 初賽</span> <b class="nb">小四組題型練習</b></h1>
 <p>照 IMC 國際數學競賽台灣區初賽小四組歷屆考卷常出的題型，分成 10 個單元。每個單元都照同樣的三步走：先自己想出方法，再看圖弄懂為什麼，最後做同類型的題目確認學會了。</p></div>
 <ol class="how"><li><b>1 建構式</b>從一個小問題開始，一步一步自己發現解法。</li><li><b>2 圖像理解</b>看圖、按下一步、拉滑桿，看見為什麼。</li><li><b>3 練習題</b>每單元 8 題，填完馬上對答案。</li></ol>
 <div class="exam"><h2>初賽考卷長什麼樣子</h2>
@@ -1129,7 +1131,7 @@ W.pct = (el, id) => {
   const a = ui(el, id, [{ k: 'p', label: '定價（元）', min: 100, max: 2000, step: 100, val: x_num(el, 'p', 800) }, { k: 'r', label: '賣定價的百分之幾', min: 50, max: 100, step: 5, val: x_num(el, 'r', 75) }]);
   a.draw = (v, view, out) => {
     const sale = v.p * v.r / 100, w = 280; let s = R(30, 24, w, 30, 'fw') + R(30, 24, w * v.r / 100, 30, 'fa') + T(30 + w * v.r / 200, 44, `售價 ${sale} 元`, 'tb');
-    if (v.r < 100) s += T(30 + w * v.r / 100 + w * (100 - v.r) / 200, 44, v.r <= 85 ? `省 ${v.p - sale}` : '', 'tr');
+    if (v.r < 100) s += v.r <= 75 ? T(30 + w * v.r / 100 + w * (100 - v.r) / 200, 44, `省 ${v.p - sale} 元`, 'tr') : T(310, 16, `省 ${v.p - sale} 元`, 'tr', 'end');
     for (let i = 0; i <= 10; i++) s += L(30 + i * 28, 54, 30 + i * 28, i % 5 ? 58 : 62, 'lm') + (i % 5 ? '' : T(30 + i * 28, 76, i * 10 + '%', 'ts'));
     s += T(170, 16, `定價 ${v.p} 元是 100%`, 'ts');
     view.innerHTML = SVG(340, 84, `定價 ${v.p} 元的長條，塗色的 ${v.r}% 是售價 ${sale} 元`, s);
@@ -1257,7 +1259,8 @@ W.angle = (el, id) => {
     const t = (Bx - Ax) * Math.sin(rb) / Math.sin(ra + rb); let Cx = Ax + t * Math.cos(ra), Cy = By - t * Math.sin(ra), k = 1;
     if (By - Cy > 112) k = 112 / (By - Cy);
     const ax = 165 - (Bx - Ax) * k / 2, bx = ax + (Bx - Ax) * k, cx = ax + (Cx - Ax) * k, cy = By - (By - Cy) * k;
-    const s = PG([[ax, By], [bx, By], [cx, cy]], 'fa') + L(bx, By, bx + 50, By, 'ld') + T(ax + 20, By - 6, v.a + '°', 'tb') + T(bx - 22, By - 6, v.b + '°', 'tb') + T(cx, cy + 26, c + '°', 'tr') + T(bx + 30, By - 8, (180 - v.b) + '°', 'tm');
+    const la = Math.hypot(bx - cx, By - cy), lb = Math.hypot(ax - cx, By - cy), lc = bx - ax, ix = (la * ax + lb * bx + lc * cx) / (la + lb + lc), iy = (la * By + lb * By + lc * cy) / (la + lb + lc), dd = Math.hypot(ix - cx, iy - cy) || 1, kk = Math.min(1, 32 / dd), tx = cx + (ix - cx) * kk, ty = cy + (iy - cy) * kk;
+    const s = PG([[ax, By], [bx, By], [cx, cy]], 'fa') + L(bx, By, bx + 50, By, 'ld') + T(ax + 20, By - 6, v.a + '°', 'tb') + T(bx - 22, By - 6, v.b + '°', 'tb') + T(tx, ty + 4, c + '°', 'tr') + T(bx + 30, By - 8, (180 - v.b) + '°', 'tm');
     view.innerHTML = SVG(340, 146, `三角形，下面兩個角是 ${v.a} 度和 ${v.b} 度，上面的角是 ${c} 度`, s);
     out.innerHTML = `三角形三個角加起來是 180 度，上面的角 = 180 − ${v.a} − ${v.b} = <b>${c}</b> 度。右下角外面的角（把底邊延長）和 ${v.b} 度合成一直線：180 − ${v.b} = <b>${180 - v.b}</b> 度，剛好等於另外兩個角的和 ${v.a} + ${c}。` + (c === 90 || v.a === 90 || v.b === 90 ? '這是直角三角形。' : c > 90 || v.a > 90 || v.b > 90 ? '有一個角比 90 度大，是鈍角三角形。' : '三個角都比 90 度小，是銳角三角形。');
   };
@@ -1282,7 +1285,7 @@ W.triarea = (el, id) => {
   const a = ui(el, id, [{ k: 'b', label: '底邊全長（公分）', min: 4, max: 12, val: x_num(el, 'b', 10) }, { k: 'h', label: '高（公分）', min: 2, max: 8, val: x_num(el, 'h', 6) }, { k: 'd', label: '分點離左端（公分）', min: 1, max: v => v.b - 1, val: x_num(el, 'd', 4) }]);
   a.draw = (v, view, out) => {
     const u = 22, x0 = 170 - v.b * u / 2, y0 = 16 + 8 * 14, top = [x0 + v.b * u * 0.42, y0 - v.h * 14], D = x0 + v.d * u;
-    const s = PG([[x0, y0], [D, y0], top], 'fa') + PG([[D, y0], [x0 + v.b * u, y0], top], 'fb') + L(top[0], top[1], top[0], y0, 'ld') + T(top[0] + 4, (top[1] + y0) / 2, `高 ${v.h} 公分`, 'ts', 'start') + T((x0 + D) / 2, y0 + 15, `${v.d} 公分`, 'ta') + T((D + x0 + v.b * u) / 2, y0 + 15, `${v.b - v.d} 公分`, 'tm');
+    const s = PG([[x0, y0], [D, y0], top], 'fa') + PG([[D, y0], [x0 + v.b * u, y0], top], 'fb') + L(top[0], top[1], top[0], y0, 'ld') + T(top[0] + 4, y0 - v.h * 14 * 0.28, `高 ${v.h} 公分`, 'ts', 'start') + T((x0 + D) / 2, y0 + 15, `${v.d} 公分`, 'ta') + T((D + x0 + v.b * u) / 2, y0 + 15, `${v.b - v.d} 公分`, 'tm');
     view.innerHTML = SVG(340, y0 + 22, `一個大三角形從頂點連到底邊上的一點，分成底 ${v.d} 公分和底 ${v.b - v.d} 公分的兩個三角形，高都是 ${v.h} 公分`, s);
     const g = gcd(v.d, v.b - v.d);
     out.innerHTML = `兩個小三角形的高一樣，都是 ${v.h} 公分。左邊面積 = ${v.d} × ${v.h} ÷ 2 = <b>${f(v.d * v.h / 2)}</b> 平方公分，右邊面積 = ${v.b - v.d} × ${v.h} ÷ 2 = <b>${f((v.b - v.d) * v.h / 2)}</b> 平方公分。高一樣時，面積的比就是底的比：${v.d} : ${v.b - v.d}` + (g > 1 ? ` = ${v.d / g} : ${(v.b - v.d) / g}` : '') + `。分點在正中間時，兩邊面積就一樣大。`;
