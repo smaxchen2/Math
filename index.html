@@ -104,12 +104,12 @@ h1 { font-size: 34px; }
     <a class="g" href="6/" data-g="6"><span class="num" aria-hidden="true">六</span><div><h2>小六數學</h2><p class="meta">上下學期　15 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
   <h2 class="sec">IMC 國際數學競賽</h2>
-  <p class="secsub">照初賽、複賽常出的題型自己編的練習題，沒有收錄正式考題。</p>
+  <p class="secsub">照初賽、複賽、決賽常出的題型自己編的練習題，沒有收錄正式考題。</p>
   <nav class="grades" aria-label="選 IMC 的年級組">
-    <a class="g imc" href="imc/3/" data-g="imc3"><span class="num" aria-hidden="true">三</span><div><h2>IMC 小三組</h2><p class="meta">初賽 10 個、複賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g imc" href="imc/4/" data-g="imc4"><span class="num" aria-hidden="true">四</span><div><h2>IMC 小四組</h2><p class="meta">初賽 10 個、複賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g imc" href="imc/5/" data-g="imc5"><span class="num" aria-hidden="true">五</span><div><h2>IMC 小五組</h2><p class="meta">初賽 10 個、複賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g imc" href="imc/6/" data-g="imc6"><span class="num" aria-hidden="true">六</span><div><h2>IMC 小六組</h2><p class="meta">初賽 10 個、複賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g imc" href="imc/3/" data-g="imc3"><span class="num" aria-hidden="true">三</span><div><h2>IMC 小三組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g imc" href="imc/4/" data-g="imc4"><span class="num" aria-hidden="true">四</span><div><h2>IMC 小四組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g imc" href="imc/5/" data-g="imc5"><span class="num" aria-hidden="true">五</span><div><h2>IMC 小五組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g imc" href="imc/6/" data-g="imc6"><span class="num" aria-hidden="true">六</span><div><h2>IMC 小六組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
@@ -121,7 +121,7 @@ h1 { font-size: 34px; }
    each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 128}, {"g": "imc4", "total": 128}, {"g": "imc5", "total": 128}, {"g": "imc6", "total": 128}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
