@@ -19,7 +19,7 @@
 /* same paper, ink and type as the grade pages; one centred column */
 :root {
   --paper: #f6f7f2; --card: #ffffff; --ink: #1f2d2a; --muted: #5d6b67; --rule: #d5dcd6; --grid: rgba(44, 110, 88, .07);
-  --accent: #2c6e58; --accent-soft: #d6ebe1; --amber-soft: #fbe6bd; --coral-soft: #f8d9d0; --sky: #2f6aa3; --sky-soft: #d9e8f6;
+  --accent: #2c6e58; --accent-soft: #d6ebe1; --amber-soft: #fbe6bd; --coral-soft: #f8d9d0; --sky: #2f6aa3; --sky-soft: #d9e8f6; --brick: #a4492f;
   --shadow: 0 1px 0 rgba(31, 45, 42, .06), 0 6px 18px -12px rgba(31, 45, 42, .35);
   --kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", serif;
   --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
@@ -28,7 +28,7 @@
 @media (prefers-color-scheme: dark) {
   :root {
     --paper: #16221e; --card: #1d2c27; --ink: #eef2ea; --muted: #a5b3ac; --rule: #33453e; --grid: rgba(238, 242, 234, .045);
-    --accent: #8fd3b4; --accent-soft: #254a3c; --amber-soft: #56451c; --coral-soft: #5a2c23; --sky: #9cc8f0; --sky-soft: #233d55;
+    --accent: #8fd3b4; --accent-soft: #254a3c; --amber-soft: #56451c; --coral-soft: #5a2c23; --sky: #9cc8f0; --sky-soft: #233d55; --brick: #f0a68e;
     --shadow: 0 1px 0 rgba(0, 0, 0, .3), 0 8px 20px -14px rgba(0, 0, 0, .8);
     color-scheme: dark;
   }
@@ -79,6 +79,10 @@ h1 { font-size: 34px; }
 .g.imc:hover { border-color: var(--sky); }
 .g.imc .go { color: var(--sky); }
 .g.imc .bar i { background: var(--sky); }
+.g.wego .num { background: var(--brick); font-size: 30px; }
+.g.wego:hover { border-color: var(--brick); }
+.g.wego .go { color: var(--brick); }
+.g.wego .bar i { background: var(--brick); }
 .note { margin-top: 22px; color: var(--muted); font-size: 15px; }
 .note p + p { margin-top: 6px; }
 @media (max-width: 420px) { h1 { font-size: 28px; } .num { width: 52px; height: 52px; font-size: 28px; } .g { gap: 12px; padding: 14px; } .g h2 { font-size: 21px; } }
@@ -111,6 +115,11 @@ h1 { font-size: 34px; }
     <a class="g imc" href="imc/5/" data-g="imc5"><span class="num" aria-hidden="true">五</span><div><h2>IMC 小五組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
     <a class="g imc" href="imc/6/" data-g="imc6"><span class="num" aria-hidden="true">六</span><div><h2>IMC 小六組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
+  <h2 class="sec">國中入學考</h2>
+  <p class="secsub">照公開資料推測的題型自己編的練習題，不是學校的考題，也不是學校做的網頁。</p>
+  <nav class="grades" aria-label="選國中入學考">
+    <a class="g wego" href="wego/" data-g="wego"><span class="num" aria-hidden="true">考</span><div><h2>薇閣國中入學考練習</h2><p class="meta">數學 16 個、英文 10 個、國文 10 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+  </nav>
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
     <p>iPad 和 iPhone 請用 Safari 分享選單裡的「加入主畫面」，以後從主畫面打開。很多天沒打開的網站，Safari 可能會清掉它存的資料，加入主畫面可以避免。</p>
@@ -118,10 +127,10 @@ h1 { font-size: 34px; }
 </main>
 <script>
 /* Shows who is practising and how far that person is in each grade. People are shared by the grade pages (key math-people-v1);
-   each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2). This page only reads those and changes who is practising. */
+   each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2, the entrance-test page gwegomath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 288}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
