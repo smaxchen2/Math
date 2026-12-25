@@ -9,7 +9,7 @@ export function boardSvg(kind, n, c, coords = true) {
     const M = 78, W = (n - 1) * 100 + 2 * M, stars = n === 19 ? [3, 9, 15] : n === 13 ? [3, 6, 9] : [2, 4, 6]; let s = `<rect width="${W}" height="${W}" fill="url(#wood)"/>${grain(W, W, c.line)}`, d = '';
     for (let i = 0; i < n; i++) d += `M${M} ${M + i * 100}H${W - M}M${M + i * 100} ${M}V${W - M}`;
     s += `<path d="${d}" stroke="${c.line}" stroke-width="${n > 13 ? 3.4 : 2.6}"/><rect x="${M}" y="${M}" width="${W - 2 * M}" height="${W - 2 * M}" fill="none" stroke="${c.line}" stroke-width="6"/>`;
-    for (const x of stars) for (const y of stars) if (n !== 13 || (x === 6) === (y === 6)) s += `<circle cx="${M + x * 100}" cy="${M + y * 100}" r="${n > 13 ? 12 : 9}" fill="${c.line}"/>`;
+    for (const x of stars) for (const y of stars) if (n > 13 || (x === stars[1]) === (y === stars[1])) s += `<circle cx="${M + x * 100}" cy="${M + y * 100}" r="${n > 13 ? 12 : 9}" fill="${c.line}"/>`;
     return { W, H: W, M, s };
   }
   if (kind === 'xiangqi') {
