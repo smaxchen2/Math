@@ -120,9 +120,9 @@ h1 { font-size: 34px; }
     <a class="g imc" href="imc/6/" data-g="imc6"><span class="num" aria-hidden="true">六</span><div><h2>IMC 小六組</h2><p class="meta">初賽 10 個、複賽 6 個、決賽 6 個題型</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
   <h2 class="sec">國中入學考</h2>
-  <p class="secsub">照公開資料推測的題型自己編的練習題，不是學校的考題，也不是學校做的網頁。</p>
+  <p class="secsub">題目都是自己編的，不是學校的考題，也不是學校做的網頁。題目旁邊的「原題」會打開學校官網的考卷。</p>
   <nav class="grades" aria-label="選國中入學考">
-    <a class="g wego" href="wego/" data-g="wego"><span class="num" aria-hidden="true">考</span><div><h2>薇閣國中入學考練習</h2><p class="meta">數學 16 個、英文 10 個、國文 10 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g wego" href="wego/" data-g="wego"><span class="num" aria-hidden="true">考</span><div><h2>私立國中入學考練習</h2><p class="meta">20 間學校的同型卷 2337 題、薇閣題型 36 個單元</p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
   <h2 class="sec">打字練習</h2>
   <p class="secsub">用電腦，或接上鍵盤的平板最好練。</p>
@@ -144,7 +144,7 @@ h1 { font-size: 34px; }
    each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2, the entrance-test page gwegomath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 288}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 4911}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
