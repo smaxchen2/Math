@@ -121,6 +121,7 @@ html.playing body{display:flex;flex-direction:column}
 #hands .lit{fill:var(--gold);stroke:var(--ink);stroke-width:3}
 #rescue{background:none;text-decoration:underline;min-height:34px;font-size:15px;color:var(--soft)}
 #cap{position:fixed;left:0;top:0;width:1px;height:1px;opacity:0;border:0;padding:0;font-size:16px}
+@media (min-width:1000px){#stages{grid-template-columns:repeat(6,minmax(0,1fr))}}
 @media (min-height:620px) and (min-width:700px){#hands{display:block}}
 @media (max-height:600px){.playing #scene{min-height:40px}}
 @media (max-width:699px){
@@ -258,6 +259,7 @@ html.playing body{display:flex;flex-direction:column}
 
 <script>
 {
+if (/^#(dark|light)$/.test(location.hash)) document.documentElement.dataset.theme = location.hash.slice(1);   // 網址加 #dark 或 #light 可以固定深淺色
 const $ = id => document.getElementById(id);
 const now = () => performance.now();
 
