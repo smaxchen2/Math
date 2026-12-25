@@ -1,0 +1,13 @@
+// The opening picture of the second theme: a small arena, light beams, a star screen and light sticks.
+import { idolFigure } from './idols.js';
+import { grad } from './draw.js';
+export function stage() {
+  const [d, u] = grad([[0, '#5b1f5e'], [0.5, '#c23a83'], [1, '#ff9ab8']]), [d2, u2] = grad([[0, '#ffd1e2'], [1, '#ff7fab']]), [d3, u3] = grad([[0, '#fff6c9', 0.75], [1, '#fff6c9', 0]]); let crowd = '', lights = '';
+  for (let i = 0; i < 46; i++) { const x = i * 27 - 10, y = 596 + ((i * 37) % 22), c = ['#4fe0c0', '#ffe066', '#ff6fa6', '#9fd8ff'][i % 4], t = ((i * 53) % 30) - 15; crowd += `<g transform="translate(${x} ${y}) rotate(${t})"><path d="M0 6V-30" stroke="${c}" stroke-width="7" stroke-linecap="round"/><path d="M0 26V4" stroke="#3a1440" stroke-width="9" stroke-linecap="round"/></g><circle cx="${x + 12}" cy="${y + 34}" r="20" fill="#3a1440"/>`; }
+  for (const [x, a] of [[120, 24], [330, 12], [600, 0], [870, -12], [1080, -24]]) lights += `<g transform="translate(${x} -10) rotate(${a})"><path d="M-16 0L-120 520H120L16 0Z" fill="${u3}"/><rect x="-22" y="-8" width="44" height="26" rx="8" fill="#3a1440"/></g>`;
+  const star = (x, y, r, c, o = 1) => { let p = ''; for (let i = 0; i < 10; i++) { const a = -Math.PI / 2 + (i * Math.PI) / 5, q = i % 2 ? r * 0.5 : r; p += (i ? 'L' : 'M') + (x + Math.cos(a) * q).toFixed(1) + ' ' + (y + Math.sin(a) * q).toFixed(1); } return `<path d="${p}Z" fill="${c}" opacity="${o}" stroke="${c}" stroke-width="${r * 0.16}" stroke-linejoin="round"/>`; };
+  const who = (k, x, y, s) => `<g transform="translate(${x} ${y}) scale(${s})">${idolFigure(k)}</g>`;
+  return `<svg class="scene" viewBox="0 0 1200 620" preserveAspectRatio="xMidYMax slice" aria-hidden="true">${d}${d2}${d3}<rect width="1200" height="620" fill="${u}"/><rect x="330" y="70" width="540" height="330" rx="24" fill="#fff0f6"/><rect x="346" y="86" width="508" height="298" rx="14" fill="#ff5f9c"/>${star(600, 238, 172, '#ff8fb8')}${star(600, 238, 122, '#ffd1e2')}` +
+    [[70, 150, 16], [220, 90, 11], [980, 110, 14], [1140, 170, 17], [160, 300, 10], [1050, 300, 11], [250, 210, 8], [945, 220, 8]].map(([x, y, r]) => star(x, y, r, '#fff', 0.8)).join('') + lights + `<path d="M-20 470C300 430 900 430 1220 470V640H-20Z" fill="${u2}"/><path d="M-20 470C300 430 900 430 1220 470" fill="none" stroke="#fff" stroke-width="8"/>${Array.from({ length: 24 }, (_, i) => `<circle cx="${25 + i * 50}" cy="${484 - Math.sin((i / 23) * Math.PI) * 30}" r="7" fill="${i % 2 ? '#ffe066' : '#fff'}"/>`).join('')}` +
+[['fei', 264, 0.74, 196], ['mo', 936, 0.74, 196], ['xing', 426, 0.79, 190], ['guo', 774, 0.79, 190], ['tang', 600, 0.84, 184]].map(([k, x, z, y]) => who(k, x - 200 * z, y, z)).join('') + crowd + '</svg>';
+}
