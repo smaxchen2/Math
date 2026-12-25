@@ -5,6 +5,9 @@ set -e
 P="$(cd "$(dirname "$0")/.." && pwd)"; B="${1:?path to the site}/boardgames"; SERVER="$2"
 [ -f "$B/README.md" ] || { echo "no $B" >&2; exit 1; }
 cp -r "$P/site/." "$B/"
+# Files that the game no longer has go from the copy too. Everything else in boardgames/ belongs to the copy itself.
+for d in js css img data; do [ -d "$B/$d" ] && (cd "$B" && find "$d" -type f) | while read -r f; do [ -e "$P/site/$f" ] || rm -- "$B/$f"; done; done
+mkdir -p "$B/source/art3d/tex"; cp "$P"/art3d/*.py "$P"/art3d/*.sh "$P/art3d/README.md" "$B/source/art3d/"; cp "$P"/art3d/tex/* "$B/source/art3d/tex/"
 mkdir -p "$B/source/go-engine" "$B/source/tools" "$B/source/tests" "$B/source/server"
 (cd "$P/go-engine" && cp build.sh check.ts net.c net.ts search.ts worker.ts "$B/source/go-engine/")
 cp "$P"/tools/* "$B/source/tools/"; cp "$P"/tests/*.mjs "$B/source/tests/"; cp -r "$P/server/." "$B/source/server/"
@@ -13,7 +16,7 @@ sed -i 's#\.\./site/#../../#g' "$B"/source/tests/*.mjs "$B"/source/tools/*.mjs "
 cp "$P/site/js/room-logic.js" "$P/site/js/llm-prompt.js" "$B/source/server/src/"; cp "$P/LICENSE.txt" "$B/source/server/"
 sed -i 's#\.\./\.\./site/js/#./#g' "$B"/source/server/src/*.js
 sed -i 's#site/data/famous.json#data/famous.json#' "$B/source/tools/build-famous.mjs"
-sed -i 's#(go-engine/ in the source)#(source/go-engine/)#; s#Loader modified 2026-12-25\.#Loader modified 2026-12-25 with source/tools/patch-ffish.mjs.#' "$B/THIRD-PARTY.txt"
+sed -i 's#(go-engine/ in the source)#(source/go-engine/)#; s#Loader modified 2026-12-25\.#Loader modified 2026-12-25 with source/tools/patch-ffish.mjs.#; s#^\( *\)art3d/#\1source/art3d/#' "$B/THIRD-PARTY.txt"
 python3 -I - "$B/index.html" "$SERVER" <<'PY'
 import re, sys
 p, server = sys.argv[1], sys.argv[2]

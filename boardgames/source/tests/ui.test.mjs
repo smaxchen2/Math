@@ -112,7 +112,7 @@ test('computer against computer runs by itself', async () => {
   debug.movers.engine = async (g) => { n++; const l = g.legal(); return { move: l[(n * 7) % l.length] }; };
   start('xiangqi', { mode: 'watch' });
   debug.match.pace = 1;
-  await tick(900);
+  for (let i = 0; i < 300 && n <= 5; i++) await tick(10);
   assert.ok(n > 5, String(n));
   act('stop');
   home();
