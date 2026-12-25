@@ -18,7 +18,7 @@ python3 -I - "$B/index.html" "$SERVER" <<'PY'
 import re, sys
 p, server = sys.argv[1], sys.argv[2]
 s = open(p).read()
-head = '''<meta name="description" content="圍棋、象棋、西洋棋三合一：四級電腦對手、兩個人同一台輪流下、自動留棋譜，還有 21 盤名局。三國武將和韓風女團兩套畫面可以切換。">
+head = '''<meta name="description" content="圍棋、象棋、西洋棋三合一：四級電腦對手、兩個人同一台輪流下或用房號連線、自動留棋譜，還有 21 盤名局。三國武將和韓風女團兩套畫面可以切換。">
 <link rel="up" href="../" title="回小學練功房">
 <link rel="code-repository" href="https://github.com/smaxchen2/Math/tree/main/boardgames">
 <link rel="icon" type="image/png" href="../icon-180.png">
