@@ -532,7 +532,7 @@ function serveNext() {
 }
 // 球的大小：電腦上盡量排成一列，手機上最多兩列
 function ballSize(groups) {
-  const wide = innerWidth >= 700, room = innerWidth - 24, gap = wide ? 26 : 24, cap = innerHeight < 480 ? 38 : wide ? 58 : 46;
+  const wide = innerWidth >= 700, room = innerWidth - (wide ? 64 : 24), gap = wide ? 26 : 24, cap = innerHeight < 480 ? 38 : wide ? 58 : 46;
   const rows = b => { let n = 1, x = 0; for (const k of groups) { const g = k * b + (k - 1) * 6; if (g + 20 > room) return 99; if (x && x + gap + g > room) { n++; x = g; } else x += (x ? gap : 0) + g; } return n; };
   for (const most of wide ? [1, 2, 9] : [2, 9]) for (let b = most < 9 ? cap : Math.min(cap, 36); b >= (most < 9 ? (wide ? 34 : 28) : 20); b--) if (rows(b) <= most) return b;
   return 20;
@@ -556,12 +556,12 @@ function aim() {
   if (key.f === 'T1') $('hands').querySelectorAll('.thumb').forEach(e => e.classList.add('lit')); else $(key.f).classList.add('lit');
 }
 function flash(code, cls) { const e = keyEl(code); if (!e) return; e.classList.add(cls); setTimeout(() => e.classList.remove(cls), cls === 'miss' ? 260 : 110); }
-function press(code, shift, caps, src) {
+function press(code, up, src) {          // up：大寫，或要按 Shift 的符號
   if (!G || G.over) return;
   lastInput = src; if (src === 'key') $('rescue').hidden = true;
   if (G.paused) { resume(); return; }
   if (!G.last) G.last = now();
-  const k = G.seq[G.pos], letter = /^Key/.test(code), up = letter ? shift !== caps : shift;
+  const k = G.seq[G.pos];
   if (code === k.code && (!k.shift || up)) {
     G.good++; flash(code, 'hit'); tone(480 + 40 * Math.min(G.pos, 10)); G.pos++; G.slip = false;
     anim($('cook'), 'nod');
@@ -660,7 +660,9 @@ addEventListener('keydown', e => {
   if (!code || inPause) return;
   e.preventDefault(); keyAt = now();
   if (e.repeat) return;
-  press(code, e.shiftKey, !!e.getModifierState?.('CapsLock'), 'key');
+  const up = !/^Key/.test(code) ? e.shiftKey || e.key === KEY[code].up
+    : /^[A-Z]$/.test(e.key) || !/^[a-z]$/.test(e.key) && e.shiftKey !== !!e.getModifierState?.('CapsLock');
+  press(code, up, 'key');
 }, true);
 addEventListener('keyup', e => { if (view === 'play' && e.code === 'Space' && !e.target.closest?.('#pause')) e.preventDefault(); }, true);
 // 備用路：平板上實體鍵盤的按鍵只送進輸入框時，從輸入框（含注音組字）收字
@@ -669,7 +671,7 @@ function fromBox(text) {
   const fresh = text.startsWith(capHad) ? text.slice(capHad.length) : text.slice(-1);
   capHad = text;
   if (view !== 'play' || now() - keyAt < 60) return;
-  for (const c of fresh) { const h = CHAR[c]; if (h) press(h.code, h.shift, false, 'key'); }
+  for (const c of fresh) { const h = CHAR[c]; if (h) press(h.code, h.shift, 'key'); }
 }
 $('cap').addEventListener('compositionupdate', e => fromBox(e.data || ''));
 $('cap').addEventListener('compositionend', () => { capHad = ''; setTimeout(() => { $('cap').value = ''; }); });
@@ -685,7 +687,7 @@ function tap(code) {
   wake();
   if (/^Shift/.test(code)) { G.shift = !G.shift; keyEl('ShiftLeft').classList.toggle('hit', G.shift); keyEl('ShiftRight').classList.toggle('hit', G.shift); return; }
   const s = G.shift; G.shift = false; keyEl('ShiftLeft').classList.remove('hit'); keyEl('ShiftRight').classList.remove('hit');
-  press(code, s, false, 'touch');
+  press(code, s, 'touch');
 }
 
 /* ---------- 按鈕 ---------- */
