@@ -1,0 +1,51 @@
+// The board of 三國暗棋: nine by five points, and under it one row for each player with the pieces taken and those still to go.
+import { back } from '../table/list.js';
+import { men, spot } from '../table/men.js';
+import { ask } from '../table/think.js';
+import { act } from '../table/ui.js';
+import { reach, team, low, ix, sq, nameOf, label, NEED } from './rules.js';
+import { piece, sign, gap, SIDE } from './man.js';
+const M = 56, W = 800 + 2 * M, BH = 400 + 2 * M, ROW = 76, LEAST = BH + 3 * ROW + 14, MOST = BH + 3 * 142, at = (i) => [M + (i % 9) * 100, M + ((i / 9) | 0) * 100], ORDER = 'krncpab', KINDS = [...'KkPp', ...'RNCAB', ...'rncab'];
+const defs = (c) => `<defs><radialGradient id="disc" cx=".38" cy=".3" r=".85"><stop offset="0" stop-color="${c.disc[0]}"/><stop offset=".7" stop-color="${c.disc[1]}"/><stop offset="1" stop-color="${c.disc[2]}"/></radialGradient><linearGradient id="wood" x1="0" y1="0" x2="1" y2="1">${(c.goWood || c.wood).map((x, i) => `<stop offset="${i / 2}" stop-color="${x}"/>`).join('')}</linearGradient></defs>`;
+function ground(c) { let d = ''; for (let i = 0; i < 9; i++) d += `M${M + i * 100} ${M}V${M + 400}`; for (let i = 0; i < 5; i++) d += `M${M} ${M + i * 100}H${W - M}`; return `${defs(c)}<rect width="${W}" height="${BH}" rx="16" fill="url(#wood)"/><path d="${d}" stroke="${c.line}" stroke-width="4" fill="none"/><rect x="${M - 9}" y="${M - 9}" width="818" height="418" fill="none" stroke="${c.line}" stroke-width="5"/>`; }
+const plays = (v, s) => !v.done.includes(s) && !v.fell.includes(s), order = (v) => [(v.seat + 1) % 3, (v.seat + 2) % 3, v.seat], need = (v, s) => NEED[v.side[s]] ?? 10;
+const place = (v, s) => (v.end ? v.end.rank.indexOf(s) + 1 : v.done.indexOf(s) + 1), state = (v, s) => (v.done.includes(s) ? `第 ${place(v, s)} 名` : v.fell.includes(s) ? '被吃光了' : '');
+function draw(el, v, x) {
+  const c = x.T.colors; if (el._look !== x.theme || !el.querySelector('.d3')) { el._look = x.theme; el._size = 0; el.innerHTML = `<svg class="board d3" role="application" aria-label="三國暗棋棋盤"><g>${ground(c)}</g><g class="tray"></g><g class="under"></g><g class="men"></g><g class="over"></g></svg>`; }
+  // The rows under the board take the height that is there.
+  const st = el.parentNode, h = Math.round(Math.max(LEAST, Math.min(MOST, st?.clientWidth ? (st.clientHeight / st.clientWidth) * W : LEAST))), row = (h - BH - 14) / 3, talk = row > 112; if (el._size !== h) { el._size = h; el.querySelector('.d3').setAttribute('viewBox', `0 0 ${W} ${h}`); st?.style.setProperty('--ratio', W / h); }
+  const q = (k) => el.querySelector('.' + k), want = new Map(); v.bd.forEach((p, i) => { if (p) { const [a, b] = at(i); want.set(sq(i), { x: a, y: b, id: p, art: p === 'x' ? back(c) : piece(p) }); } }); men(q('men'), want, x.ev === 'move' && v.last?.from ? { from: v.last.from, to: v.last.to } : null);
+  q('tray').innerHTML = order(v).map((s, k) => {
+    const y = BH + 14 + k * row, mid = y + (talk ? 40 + (row - 40) / 2 : row / 2), n = v.side[s] < 0 ? 0 : Math.max(need(v, s), v.took[s].length), step = (W - 100) / 12, r = Math.min(step / 98, (talk ? row - 46 : row - 8) / 98), got = v.took[s].slice().sort((a, b) => ORDER.indexOf(low(a)) - ORDER.indexOf(low(b)) || team(a) - team(b)), me = s === v.seat && !x.many;
+    const line = v.side[s] < 0 ? '還沒決定是哪一方' : state(v, s) || `吃了 ${got.length} 顆，還差 ${need(v, s) - got.length} 顆`;
+    return `<g opacity="${plays(v, s) || v.end ? 1 : 0.55}"><g transform="translate(44 ${mid}) scale(${talk ? 0.74 : 0.68})" >${sign(v.side[s], c.text)}</g>${talk ? `<text x="92" y="${y + 32}" font-size="31" font-weight="700" fill="${c.text}">${x.esc(me ? '你' : x.players[s].name)}<tspan dx="16" font-weight="400" opacity=".85">${line}</tspan></text>` : ''}${Array.from({ length: n }, (_, i) => `<g transform="translate(${92 + step * (i + 0.5)} ${mid}) scale(${r.toFixed(3)})">${got[i] ? piece(got[i]) : gap(c)}</g>`).join('')}${n || talk ? '' : `<text x="92" y="${mid + 11}" font-size="31" fill="${c.text}" opacity=".85">${line}</text>`}</g>`;
+  }).join('');
+  let u = '', o = ''; const ring = (i, col, r = 48, w = 7) => `<circle cx="${at(i)[0]}" cy="${at(i)[1]}" r="${r}" fill="none" stroke="${col}" stroke-width="${w}"/>`, spotAt = (i) => `<circle cx="${at(i)[0]}" cy="${at(i)[1]}" r="54" fill="${c.last}" opacity=".85"/>`;
+  if (v.last) for (const s of v.last.turned ? [v.last.turned] : [v.last.from, v.last.to]) u += v.bd[ix(s)] ? spotAt(ix(s)) : ring(ix(s), c.lastLine || c.last, 18, 7);
+  if (x.u.sel != null && v.bd[x.u.sel]) { o += ring(x.u.sel, c.pick, 50, 8); for (const t of reach(v.bd, x.u.sel)) o += v.bd[t] ? ring(t, c.target, 50, 9) : `<circle cx="${at(t)[0]}" cy="${at(t)[1]}" r="18" fill="${c.target}" stroke="#fff" stroke-width="4"/>`; }
+  if (x.u.hint) { const m = x.u.hint; if (m.length === 2) o += ring(ix(m), c.hint, 46, 12); else { const [a, b] = at(ix(m)), [e, f] = at(ix(m.slice(2))), L = Math.hypot(e - a, f - b), i = (e - a) / L, j = (f - b) / L; o += `<path d="M${a} ${b}L${e - i * 34} ${f - j * 34}" stroke="${c.hint}" stroke-width="16" stroke-linecap="round" opacity=".85"/><path d="M${e} ${f}L${e - i * 46 - j * 27} ${f - j * 46 + i * 27}L${e - i * 46 + j * 27} ${f - j * 46 - i * 27}Z" fill="${c.hint}"/>`; } } q('under').innerHTML = u; q('over').innerHTML = o;
+}
+function tap(x, e, el) {
+  const p = spot(el.querySelector('svg'), e), v = x.view; if (!p || !x.can) return; const a = Math.round((p[0] - M) / 100), b = Math.round((p[1] - M) / 100); if (a < 0 || b < 0 || a > 8 || b > 4 || p[1] > BH) return; const i = b * 9 + a, mine = v.side[x.seat], c = v.bd[i], own = c && c !== 'x' && team(c) === mine, sel = x.u.sel;
+  if (sel != null && reach(v.bd, sel).includes(i)) return x.send(sq(sel) + sq(i)); if (c === 'x') { x.u.sel = null; return x.send(sq(i)); }
+  if (sel != null && c && !own) x.toast(`${nameOf(v.bd[sel])}吃不到那顆${nameOf(c)}`); else if (sel != null && !c) x.toast(`${nameOf(v.bd[sel])}不能走到那裡`); else if (c && !own) x.toast(mine < 0 ? '先翻一顆棋' : `這是${SIDE[team(c)]}的棋，你是${SIDE[mine]}`);
+  x.u.hint = null; x.u.sel = own && sel !== i ? i : null; x.paint(); if (x.u.sel != null && !reach(v.bd, i).length) x.toast(`這顆${nameOf(c)}現在走不動`);
+}
+// What just happened, for the line under the board and for the records.
+const news = (v, p) => { const l = v.last; if (!l) return ''; const who = (s) => p[s].name; return [`${who(l.seat)}：${label(l)}`, ...l.got.map((s) => `${who(s)}是${SIDE[v.side[s]]}`), ...l.done.map((s) => `${who(s)}吃滿了，第 ${place(v, s)} 名`), ...l.out.map((s) => `${who(s)}的棋被吃光了`), ...l.skip.map((s) => `${who(s)}沒有棋可以走，跳過`)].join('。'); };
+export const def = {
+  kind: 'dark3', name: '三國暗棋', secret: true, hint: true, keepSides: true, modes: { ai: '對電腦', two: '<span class="nb">三人</span><span class="nb">同一台</span>', watch: '<span class="nb">看電腦</span><span class="nb">對電腦</span>', net: '連線對打' }, defaults: { side: '0', till: 'last' },
+  fields: [{ name: 'side', title: '你第幾個翻', options: { 0: '第一個', 1: '第二個', 2: '第三個', r: '隨機' }, cls: 'duo', when: (s) => s.mode === 'ai' || s.mode === 'net' }, { name: 'till', title: '玩到什麼時候', options: { last: '排完名次', first: '有人贏就結束' }, cls: 'duo' }], level: (s) => (s.mode === 'ai' ? '對手' : s.mode === 'watch' ? '電腦的程度' : ''), opts: (s) => ({ till: s.till }),
+  stage: () => W / LEAST, draw, tap, follow: false, think: (v, level) => ask('dark3', v, level, level === 'max' ? 900 : level === 'hard' ? 400 : 200), pace: 750, replayPace: 1000, out: (v, i) => v.fell.includes(i),
+  info: (v, i) => (v.side[i] < 0 ? '還沒定' : state(v, i) || `吃了 ${v.took[i].length} 顆`), chip: (v, i) => `<svg class="chip san-chip" viewBox="-50 -50 100 100" aria-label="${SIDE[v.side[i]] || '還沒定'}">${sign(v.side[i])}</svg>`,
+  say: news, noise: (v) => ({ kind: 'xiangqi', took: !!v.last?.took }),
+  tell: (v, x) => {
+    const s = v.due[0], mine = v.side[x.seat], turn = x.many ? `輪到${x.esc(x.players[s].name)}${v.side[s] < 0 ? '，翻一顆棋' : `（${SIDE[v.side[s]]}）`}` : !x.can ? `等${x.esc(x.players[s].name)}` : mine < 0 ? '輪到你，翻一顆棋' : x.u.sel != null ? '點亮起來的地方' : `輪到你，你是${SIDE[mine]}`, gone = !x.many && !x.room && x.players[v.seat].type === 'human' && !plays(v, v.seat);
+    return `<span>${v.last ? x.esc(news(v, x.players)) + '。' : ''}${v.moves || !x.can ? (gone ? '你可以看他們下完。' : turn) : '點一顆棋把它翻開，翻到哪一方的棋，你就是那一方'}</span>${v.calm > v.limit - 16 ? `<span>再 ${v.limit - v.calm} 步沒吃沒翻就比分數</span>` : ''}`;
+  },
+  acts: (v, x) => act('left', 'info', '還蓋著的') + (plays(v, v.seat) || x.room ? '' : act('reallygive', 'flag', '先結束')), noGive: (v) => !plays(v, v.seat), giveTip: (x) => (x.room ? '電腦會接著幫你下。' : '這盤到這裡結束，你算最後一名。'),
+  on: { left: (x) => { const v = x.view, c = x.T.colors; x.sheet(`<h2>還沒翻開的棋子</h2><svg class="d3-left" viewBox="0 0 740 480" aria-hidden="true">${defs(c)}${KINDS.map((p, i) => { const r = i < 4 ? 0 : i < 9 ? 1 : 2, k = v.left[p] || 0, n = i - [0, 4, 9][r]; return `<g transform="translate(${190 + n * 118} ${58 + r * 160})" opacity="${k ? 1 : 0.25}">${piece(p)}<text y="82" font-size="34" font-weight="700" text-anchor="middle" fill="${c.text}">${k}</text></g>`; }).join('')}${[0, 1, 2].map((t) => `<text x="0" y="${70 + t * 160}" font-size="36" font-weight="700" fill="${c.text}">${SIDE[t]}</text>`).join('')}</svg><button class="btn go" data-do="shut">知道了</button>`); } },
+  verdict: (e, p) => (e.winner == null ? `和棋：${e.why}` : `${p[e.winner].name}第一名：${e.why}`), brief: (g) => (g.result ? (g.result.winner == null ? '和棋' : `${g.names[g.result.winner]}贏`) : '沒玩完'),
+  score: (v, x) => v.end.rank.map((s, i) => `<span>第 ${i + 1} 名<b class="st-name">${x.esc(x.players[s].name)}</b>${SIDE[v.side[s]] || ''}${/比分數/.test(v.end.why) ? ` ${v.end.pts[s]} 分` : ''}</span>`).join(''),
+  rules: `<p>三個人玩的暗棋。象棋的 32 顆棋子全部蓋著，分成四堆，擺在半張棋盤的四個角，放在線的交叉點上。輪到你時，<b>翻一顆棋</b>，或<b>走一步自己的棋</b>。</p><ul><li><b>三方：</b>帥方是將、帥和所有的兵、卒，共 12 顆。紅方是其他的紅棋，黑方是其他的黑棋，各 10 顆。</li><li><b>你是哪一方：</b>看你翻到什麼。翻到別人已經選走的，下次再翻。兩個人定了，第三個人就是剩下的那一方。</li><li><b>走法：</b>將、帥、車走直線，多遠都可以。兵和卒走一格，哪個方向都行，不能斜走。士斜走一格，象斜走兩格，馬走日。象和馬可以跳過別的棋。沒有九宮，也沒有河。</li><li><b>炮和包：</b>走法跟車一樣，吃的時候要剛好隔一顆棋。中間那顆蓋著的也算。</li><li><b>吃：</b>不分大小，走得到就能吃。只能吃翻開的，不能吃蓋著的。</li><li><b>贏：</b>先吃滿跟自己一樣多的棋就是第一名。帥方要吃 12 顆，紅方和黑方要吃 10 顆。把另外兩方都吃光也贏。</li><li><b>第二名：</b>第一名把自己的棋收走，剩下兩個人繼續，先吃滿或吃光對方的是第二名。</li><li><b>比分數：</b>同樣的盤面出現三次，或每人連走 20 步都沒有翻棋也沒有吃棋，就算分數。每人從 300 分開始，加上吃到的，扣掉被吃的。將、帥、車 50 分，馬和炮 35 分，兵 20 分，士和象 15 分。</li></ul>`,
+};

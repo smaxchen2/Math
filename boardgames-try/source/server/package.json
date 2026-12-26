@@ -1,0 +1,15 @@
+{
+  "name": "qi-feng-dui-shou-server",
+  "private": true,
+  "type": "module",
+  "license": "GPL-3.0-or-later",
+  "scripts": { "dev": "wrangler dev", "deploy": "wrangler deploy" },
+  "cloudflare": { "bindings": {
+    "ORIGINS": { "description": "可以使用這個伺服器的網站，照預設就好" },
+    "DAILY_MOVES": { "description": "每天最多問 AI 模型幾步，照預設就好" },
+    "CLAUDE_MODEL": { "description": "照預設就好" },
+    "GEMINI_MODEL": { "description": "照預設就好" }
+  } },
+  "dependencies": { "@anthropic-ai/sdk": "^1.25.0" },
+  "devDependencies": { "wrangler": "^4.177.0" }
+}
