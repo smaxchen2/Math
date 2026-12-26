@@ -66,7 +66,7 @@ export const pts = (n) => (n < 0 ? '−' + -n : n) + ' 分';
 export const windBadge = (v, seat, x, y, p, size) => { const w = windOf(v, seat); return badge(x, y, w ? '東南西北'[w] : '莊', w ? p.panel : p.hot, w ? p.ink : p.onmain, size); };
 function column(v, ui, seat, c, L, people, p, over) {
   const q = people[seat], on = !over && (v.turn === seat && v.phase === 'play'), d = c.headH - 8, sz = c.w < 125 ? 14 : 16, x = c.x + d + 9, fl = v.flowers[seat].length; let s = `<g ${hit('who', `${q.name}，${pts(v.scores[seat])}，看他的牌`, `data-v="${seat}"`)}><rect x="${r1(c.x)}" y="${c.y}" width="${r1(c.w)}" height="${c.headH}" rx="10" fill="${p.panel}" fill-opacity=".72" stroke="${on ? p.main : 'none'}" stroke-width="2.5"/>`;
-  s += face(q, 'mjc' + seat, c.x + 4, c.y + 4, d, on ? p.main : p.line) + text(x, c.y + (L.flat ? 14 : 17), q.name, sz, { fill: p.ink, title: true }) + text(x, c.y + c.headH - (L.flat ? 5 : 7), pts(v.scores[seat]) + (fl ? `・花${fl}` : ''), 12.5, { fill: p.soft }) + windBadge(v, seat, c.x + d - 10, c.y + d - 11, p, 11) + (v.ready[seat] ? badge(c.x + c.w - 22, c.y + 3, '聽', p.main, p.onmain, 13) : '') + '</g>';
+  s += face(q, 'mjc' + seat, c.x + 4, c.y + 4, d, on ? p.main : p.line) + text(x, c.y + (L.flat ? 14 : 17), q.name, sz, { fill: p.ink, title: true }) + text(x, c.y + c.headH - (L.flat ? 5 : 7), q.off ? '離線' : pts(v.scores[seat]) + (fl ? `・花${fl}` : ''), 12.5, { fill: p.soft }) + windBadge(v, seat, c.x + d - 10, c.y + d - 11, p, 11) + (v.ready[seat] ? badge(c.x + c.w - 22, c.y + 3, '聽', p.main, p.onmain, 13) : '') + '</g>';
   // sets on the table
   const { perRow } = c; v.melds[seat].forEach((m, i) => { const col = i % perRow, row = Math.floor(i / perRow), x0 = c.x + col * (c.mw * 3 + 4), y0 = c.y + c.headH + 3 + row * (c.mw * H + 3), ks = m.ids.length ? m.ids.map(kindOf) : [null, null, null, null]; [0, 1, 2].forEach((j) => (s += tile(m.t === 'hid' ? null : ks[j], r1(x0 + j * c.mw), r1(y0), r1(c.mw)))); if (ks.length === 4) s += tile(ks[3], r1(x0 + c.mw), r1(y0 - c.mw * 0.3), r1(c.mw)); });
   if (over && v.hands) { const l = v.hands[seat], won = v.result?.winner === seat && v.result.id != null && !v.result.self ? [...l, v.result.id] : l, n = Math.max(L.river.n, Math.ceil(won.length / Math.max(1, Math.floor(c.riverH / L.river.h)))), w = Math.min(c.w / n, L.river.w); won.slice().sort((a, b) => a - b).forEach((t, i) => (s += tile(kindOf(t), r1(c.x + (i % n) * w), r1(c.riverY + Math.floor(i / n) * (w * H + 2)), r1(w - 1)) + (t === v.result?.id && v.result.winner === seat ? ring(c.x + (i % n) * w, c.riverY + Math.floor(i / n) * (w * H + 2), w - 1, p) : ''))); return s; }
@@ -94,7 +94,8 @@ export function advice(v) { // what the hint line knows, from what this player c
 const count = (l) => l.map(({ k, n }) => ({ k, n: `${n}張` }));
 export function tellLine(v, ui, L, people, p) {
   const t = L.tell, a = ui.hint && v.phase !== 'over' && v.phase !== 'done' ? advice(v) : null, o = v.legal; let parts = [], more = false;
-  if (v.phase === 'over' || v.phase === 'done') parts = [v.phase === 'done' ? '這一場打完了。' : '這一局結束了。'];
+  if (v.phase === 'over' || v.phase === 'done') parts = [ui.line || (v.phase === 'done' || v.final ? '這一場打完了。' : '這一局結束了。')];
+  else if (ui.gone != null && !o) { parts = [`${ui.goneName}離線了，按這裡處理。`]; more = true; }
   else if (o && !o.play) { parts = [`${people[v.last.seat].name}${v.phase === 'rob' ? '要加槓 ' : '打 '}`, { k: kindOf(v.last.id) }, ui.chi ? '要用哪兩張吃？' : o.win ? '可以胡！' : '你要嗎？']; }
   else if (o?.play) {
     const k = ui.sel == null ? null : kindOf(ui.sel);
@@ -104,7 +105,7 @@ export function tellLine(v, ui, L, people, p) {
   } else if (a?.waits?.length) { parts = [v.passed ? '過水，先不能胡別人。聽 ' : '你在聽 ', ...count(a.waits)]; more = true; }
   else parts = [v.phase === 'claim' || v.phase === 'rob' ? '等一下…' : `${people[v.turn].name}在想…`, ...(a?.away ? [`　你還差 ${a.away} 張聽牌。`] : [])];
   const h = t.h, bg = `<rect x="${r1(t.x)}" y="${r1(t.y)}" width="${r1(t.w)}" height="${h}" rx="9" fill="#000" fill-opacity=".22"/>`, body = line(parts, t.x + 10, t.y, h, L.small ? 13.5 : L.flat ? 14 : 16, p, t.w - 20 - (more ? 24 : 0));
-  return more ? `<g ${hit('waits', '看聽牌說明')}>${bg}${body}<circle cx="${r1(t.x + t.w - 17)}" cy="${r1(t.y + h / 2)}" r="10" fill="none" stroke="${p.main}" stroke-width="2"/>${text(t.x + t.w - 17, t.y + h / 2 + 5, '?', 14, { fill: p.main, anchor: 'middle' })}</g>` : bg + body;
+  return more ? `<g ${ui.gone != null && !o ? hit('who', '離線的人', `data-v="${ui.gone}"`) : hit('waits', '看聽牌說明')}>${bg}${body}<circle cx="${r1(t.x + t.w - 17)}" cy="${r1(t.y + h / 2)}" r="10" fill="none" stroke="${p.main}" stroke-width="2"/>${text(t.x + t.w - 17, t.y + h / 2 + 5, '?', 14, { fill: p.main, anchor: 'middle' })}</g>` : bg + body;
 }
 export function hand(v, ui, L, p) {
   const h = L.hand, o = v.legal?.play ? v.legal : null, a = ui.hint && o && !v.ready[v.seat] ? new Set(o.ready.map((r) => r.k)) : new Set(), over = v.phase === 'over', extra = over && v.result?.winner === v.seat && !v.result.self && v.result.id != null ? v.result.id : null, tiles = extra == null ? v.hand : [...v.hand, extra], drawn = extra ?? (v.drawn != null && v.hand.includes(v.drawn) ? v.drawn : null);
@@ -116,7 +117,7 @@ export function hand(v, ui, L, p) {
 // A thin line under the sets that are on the table, so that they do not look like tiles one can throw.
 function setMarks(v, L, p) { const h = L.hand; return places(L, v.melds[v.seat], [], null).filter((_, i) => i % 3 === 0).map((t) => `<rect x="${t.x}" y="${r1(t.y + h.th + 1)}" width="${r1(h.u * 3 - 7)}" height="3" rx="1.5" fill="${p.main}"/>`).join(''); }
 export function buttons(v, ui) {
-  const o = v.legal; if (v.phase === 'over') return [{ go: 'result', t: '看算台' }, { go: 'next', t: '下一局', main: true }]; if (v.phase === 'done') return [{ go: 'menu', t: '回麻將' }, { go: 'begin', t: '再打一場', main: true }]; if (!o) return [];
+  const o = v.legal; if (v.phase === 'over') return [{ go: 'result', t: '看算台' }, { go: 'next', t: ui.next || '下一局', main: true, off: ui.waits }]; if (v.phase === 'done') return [{ go: 'menu', t: '回麻將' }, { go: 'begin', t: '再打一場', main: true }]; if (!o) return [];
   if (!o.play) { if (ui.chi) return [{ go: 'nochi', t: '返回' }, ...o.chi.map((f) => ({ go: 'chi', v: f, tiles: [0, 1, 2].map((i) => f + i), main: true, t: '吃' + [0, 1, 2].map((i) => nameOf(f + i)).join('') }))]; return [{ go: 'pass', t: '過' }, ...(o.chi ? [{ go: o.chi.length > 1 ? 'askchi' : 'chi', v: o.chi[0], t: '吃' }] : []), ...(o.pon ? [{ go: 'pon', t: '碰' }] : []), ...(o.kan ? [{ go: 'kan', t: '槓' }] : []), ...(o.win ? [{ go: 'win', t: '胡', main: true }] : [])]; }
   if (v.ready[v.seat] && !o.win && !o.hid.length && !o.add.length) return []; const k = ui.sel == null ? null : kindOf(ui.sel), out = [...o.hid.map((x) => ({ go: 'hid', v: x, t: '槓', k: x })), ...o.add.map((x) => ({ go: 'add', v: x, t: '槓', k: x }))].slice(0, 2);
   if (!v.ready[v.seat] && k != null && o.ready.some((r) => r.k === k)) out.push({ go: 'ready', t: '聽', sub: '宣告聽牌' }); out.push({ go: 'throw', t: k == null ? (v.ready[v.seat] ? '打出去' : '打出') : `打${nameOf(k)}`, main: !o.win, off: k == null && !v.ready[v.seat] }); if (o.win) out.push({ go: 'win', t: '胡', main: true }); return out;
