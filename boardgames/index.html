@@ -6,7 +6,7 @@
 <title>棋逢對手</title>
 <meta name="description" content="圍棋、象棋、西洋棋和數獨：四級電腦對手、兩個人同一台輪流下或用房號連線、自動留棋譜，還有 21 盤名局。數獨有四宮、六宮、九宮和對角線，提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
 <link rel="up" href="../" title="回小學練功房">
-<link rel="code-repository" href="https://github.com/smaxchen2/Math/tree/main/boardgames">
+<link rel="code-repository" href="source.html">
 <link rel="icon" type="image/png" href="../icon-180.png">
 <link rel="apple-touch-icon" href="../icon-180.png">
 <meta name="game-server" content="https://qi-feng-dui-shou.smax-chen5.workers.dev">
@@ -18,7 +18,7 @@
 <script type="importmap">{"imports":{"./js/app.js":"./js/app.js?v=f6c0ee0b4c","./js/art/glyphs.js":"./js/art/glyphs.js?v=3f9db401d9","./js/art/heroes.js":"./js/art/heroes.js?v=baba913a53","./js/art/idols.js":"./js/art/idols.js?v=d9963445c7","./js/art/pieces.js":"./js/art/pieces.js?v=c2d6561073","./js/art/portrait.js":"./js/art/portrait.js?v=6b52fb2dbe","./js/board.js":"./js/board.js?v=527bec1bf9","./js/engines.js":"./js/engines.js?v=ace5a7bfc1","./js/llm-prompt.js":"./js/llm-prompt.js?v=de6ceaf825","./js/llm.js":"./js/llm.js?v=52d7c269d2","./js/match.js":"./js/match.js?v=c5f8dfc267","./js/records.js":"./js/records.js?v=9686f3699b","./js/room-logic.js":"./js/room-logic.js?v=57a645f035","./js/room-sudoku.js":"./js/room-sudoku.js?v=4e20ad01b7","./js/rooms.js":"./js/rooms.js?v=c57860b309","./js/rules-fish.js":"./js/rules-fish.js?v=4cf9266dc5","./js/rules-go.js":"./js/rules-go.js?v=62304f34a3","./js/scenes.js":"./js/scenes.js?v=330cc7516a","./js/sound.js":"./js/sound.js?v=baf2639668","./js/storage.js":"./js/storage.js?v=3a64e62b8f","./js/sudoku/bank.js":"./js/sudoku/bank.js?v=1bfa5122c5","./js/sudoku/game.js":"./js/sudoku/game.js?v=f3a5d79026","./js/sudoku/grid.js":"./js/sudoku/grid.js?v=35538bfec8","./js/sudoku/lessons.js":"./js/sudoku/lessons.js?v=c2e38a52f7","./js/sudoku/look.js":"./js/sudoku/look.js?v=16fd40be8a","./js/sudoku/teacher.js":"./js/sudoku/teacher.js?v=8a477a9954","./js/sudoku/thumb.js":"./js/sudoku/thumb.js?v=3a903c3b6d","./js/sudoku/ui.js":"./js/sudoku/ui.js?v=bb78a1819d","./js/sudoku/words.js":"./js/sudoku/words.js?v=af3e0a4f84","./js/themes.js":"./js/themes.js?v=e4afb6e723"}}</script>
 <script>
 (() => {
-  const mine = '8c998e3d4a', began = Date.now(), calm = () => Date.now() - began < 4000 || document.querySelector('#app .boot, #app .hero');
+  const mine = '3cf183bc83', began = Date.now(), calm = () => Date.now() - began < 4000 || document.querySelector('#app .boot, #app .hero');
   const look = async () => {
     try {
       const { v } = await (await fetch('version.json?t=' + Date.now(), { cache: 'no-store' })).json();

@@ -23,7 +23,7 @@ p, server = os.path.abspath(sys.argv[1]), sys.argv[2]
 s = open(p).read()
 head = '''<meta name="description" content="圍棋、象棋、西洋棋和數獨：四級電腦對手、兩個人同一台輪流下或用房號連線、自動留棋譜，還有 21 盤名局。數獨有四宮、六宮、九宮和對角線，提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
 <link rel="up" href="../" title="回小學練功房">
-<link rel="code-repository" href="https://github.com/smaxchen2/Math/tree/main/boardgames">
+<link rel="code-repository" href="source.html">
 <link rel="icon" type="image/png" href="../icon-180.png">
 <link rel="apple-touch-icon" href="../icon-180.png">'''
 if server: head += '\n<meta name="game-server" content="%s">' % server
@@ -61,4 +61,36 @@ assert s.count(a) == 1
 s = s.replace(a, '<script type="module" src="%s">' % mods['./js/app.js'])
 open('version.json', 'w').write(json.dumps({'v': v}) + '\n')
 open(p, 'w').write(s)
+PY
+# The page behind "看原始碼和授權" and its download. Players stay on the site: the source is offered in the same place as the game
+# (GPL-3.0, section 6d). Do not link to the GitHub project from the game.
+python3 -I - "$P" "$B" <<'PY'
+import glob, os, sys, zipfile
+root, out = os.path.abspath(sys.argv[1]), os.path.abspath(sys.argv[2])
+os.chdir(root)
+want = ['README.md', 'LICENSE.txt', 'art3d/README.md'] + glob.glob('art3d/q*.py') + ['go-engine/' + f for f in ('build.sh', 'check.ts', 'net.c', 'net.ts', 'search.ts', 'worker.ts')]
+for d in ('site', 'server', 'tools', 'tests'): want += glob.glob(d + '/**/*', recursive=True)
+want = sorted(f for f in set(want) if os.path.isfile(f) and 'node_modules' not in f and not f.startswith('site/img/') and (not f.startswith('site/vendor/') or f.endswith('.txt')))
+note = """棋逢對手的原始碼，GPL-3.0，全文見 LICENSE.txt。
+
+這份壓縮檔沒有放兩樣大的東西，都在遊戲網站的同名資料夾裡：
+- site/vendor/ 的電腦對手引擎檔，來源和版本見 site/THIRD-PARTY.txt
+- site/img/ 的圖片，由 art3d/ 裡的程式畫出來
+
+從 README.md 開始看。
+"""
+with zipfile.ZipFile(out + '/source.zip', 'w', zipfile.ZIP_DEFLATED, compresslevel=9) as z:
+    def add(name, data):
+        i = zipfile.ZipInfo('qi-feng-dui-shou/' + name, (2026, 1, 1, 0, 0, 0)); i.compress_type = zipfile.ZIP_DEFLATED; i.external_attr = 0o644 << 16
+        z.writestr(i, data)
+    add('READ-ME-FIRST.txt', note.encode())
+    for f in want:
+        b = open(f, 'rb').read()
+        if f == 'server/README.md': b = ''.join('（部署按鈕：把這個資料夾放進自己的 GitHub 專案，再照 Cloudflare 的 Deploy to Cloudflare 說明做一個。）\n' if 'deploy.workers.cloudflare.com' in l else l for l in b.decode().splitlines(True)).encode()
+        add(f, b)
+kb = round(os.path.getsize(out + '/source.zip') / 1024)
+t = open('tools/source-page.html').read()
+assert t.count('__SIZE__') == 1
+open(out + '/source.html', 'w').write(t.replace('__SIZE__', '%d KB' % kb))
+print('source.zip: %d files, %d KB' % (len(want) + 1, kb))
 PY
