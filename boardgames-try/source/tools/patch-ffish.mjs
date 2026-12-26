@@ -1,0 +1,8 @@
+// ffish.js builds small functions from text, which strict pages forbid. This rewrites those three places as closures.
+// Usage: node patch-ffish.mjs original.js patched.js
+import fs from 'node:fs'; const [, , from, to] = process.argv; let s = fs.readFileSync(from, 'utf8');
+const swap = (a, b, text) => { const i = s.indexOf(a), j = s.indexOf(b, i); if (i < 0 || j < 0 || s.indexOf(a, i + 1) >= 0) throw new Error('not found once: ' + a); s = s.slice(0, i) + text + s.slice(j + b.length); };
+swap('return new Function("body",', '"};\\n")(body)', 'return Object.defineProperty(function(){return body.apply(this,arguments)},"name",{value:name})');
+swap('var args=[];for(var i=1;i<signature.length;++i){args.push("a"+i)}', '(dynCall,rawFunction)', 'return function(...a){return dynCall(rawFunction,...a)}');
+swap('var argsList="";var argsListWired="";', 'return invokerFunction}', 'return function(...a){if(a.length!==argCount-2){throwBindingError("function "+humanName+" called with "+a.length+" arguments, expected "+(argCount-2)+" args!")}var d=needsDestructorStack?[]:null,w=[];if(isClassMethodFunc)w.push(argTypes[1].toWireType(d,this));for(var i=0;i<argCount-2;++i)w.push(argTypes[i+2].toWireType(d,a[i]));var rv=cppInvokerFunc(cppTargetFunc,...w);if(needsDestructorStack)runDestructors(d);else for(var i=isClassMethodFunc?1:2;i<argTypes.length;++i){var x=argTypes[i].destructorFunction;if(x!==null)x(w[isClassMethodFunc?i-1:i-2])}if(returns)return argTypes[0].fromWireType(rv)}}');
+fs.writeFileSync(to, '/* ffish-es6 0.7.10 (Fairy-Stockfish, GPL-3.0). Modified 2026-12-25: no functions built from text; see tools/patch-ffish.mjs. */\n' + s);
