@@ -20,7 +20,8 @@ const more = (d, n) => { const e = d.querySelector('.cards'), f = d.querySelecto
     const [w, h] = s.split('x').map(Number), f = document.createElement('iframe'); f.style.width = w + 'px'; f.style.height = h + 'px'; f.title = s; f.srcdoc = t.replace('<head>', () => `<head><base href="${base}"><script>${inside}<\/script>`); document.body.append(f);
     const d = () => f.contentDocument; for (let i = 0; i < 100 && !d()?.querySelector('.front'); i++) await wait(100);
     if (q.get('n')) more(d(), +q.get('n'));
-    for (const g of (q.get('go') || '').split(',').filter(Boolean)) { const [act, a, b] = g.split(':'); const x = d().querySelector(act === 'setup' ? `[data-do=setup][data-kind=${a}]` : act === 'set' ? `[data-name=${a}][data-v="${b}"]` : `[data-do=${act}]`); x ? x.click() : (log.textContent += `${s} no ${g}\n`); await wait(500); }
+    const quiet = () => d().querySelectorAll('.thumb svg, .foes svg').forEach((e) => { e.setAttribute('aria-hidden', 'true'); e.removeAttribute('role'); }); quiet();
+    for (const g of (q.get('go') || '').split(',').filter(Boolean)) { const [act, a, b] = g.split(':'); const x = d().querySelector(act === 'setup' ? `[data-do=setup][data-kind=${a}]` : act === 'set' ? `[data-name=${a}][data-v="${b}"]` : `[data-do=${act}]`); x ? x.click() : (log.textContent += `${s} no ${g}\n`); await wait(500); quiet(); }
     await wait(400); const a = d().querySelector('#app'), b = d().querySelector('.start'), y = b && Math.round(b.getBoundingClientRect().bottom), wide = [...d().querySelectorAll('button, .btn')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim());
     log.textContent += `${s}: page ${a.scrollHeight} of ${a.clientHeight}${b ? `, start ends at ${y}` : ''}${wide.length ? ', too wide: ' + wide.join(' / ') : ''}\n`;
   }));
