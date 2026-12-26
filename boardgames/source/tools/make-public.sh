@@ -7,7 +7,7 @@ P="$(cd "$(dirname "$0")/.." && pwd)"; B="${1:?path to the site}/boardgames"; SE
 cp -r "$P/site/." "$B/"
 # Files that the game no longer has go from the copy too. Everything else in boardgames/ belongs to the copy itself.
 for d in js css img data; do [ -d "$B/$d" ] && (cd "$B" && find "$d" -type f) | while read -r f; do [ -e "$P/site/$f" ] || rm -- "$B/$f"; done; done
-mkdir -p "$B/source/art3d/tex"; cp "$P"/art3d/*.py "$P"/art3d/*.sh "$P/art3d/README.md" "$B/source/art3d/"; cp "$P"/art3d/tex/* "$B/source/art3d/tex/"
+rm -rf "$B/source/art3d"; mkdir -p "$B/source/art3d"; cp "$P"/art3d/q*.py "$P/art3d/README.md" "$B/source/art3d/"
 mkdir -p "$B/source/go-engine" "$B/source/tools" "$B/source/tests" "$B/source/server"
 (cd "$P/go-engine" && cp build.sh check.ts net.c net.ts search.ts worker.ts "$B/source/go-engine/")
 cp "$P"/tools/* "$B/source/tools/"; cp "$P"/tests/*.mjs "$B/source/tests/"; cp -r "$P/server/." "$B/source/server/"
