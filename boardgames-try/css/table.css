@@ -10,7 +10,7 @@
 /* A room asks for a code and a name as well, so these stand closer together on a phone. */
 @media (max-width: 620px) { .set .nick { grid-template-columns: auto minmax(0, 1fr); align-items: center; gap: 12px; } }
 @media (max-width: 620px) and (max-height: 720px) { .set.net { gap: 8px; } .set.net .pick button, .set.net input, .set.net .links .btn { min-height: 43px; } }
-@media (max-width: 620px) and (max-height: 600px) { .set.net { gap: 6px; } .set.net .field { gap: 4px; } .set.net .field > h3 { font-size: 15px; line-height: 1.2; } .set.net .tip { display: none; } .set.net > .btn.go { min-height: 46px; } }
+@media (max-width: 620px) and (max-height: 600px) { .set .field .tip { display: none; } .set.net { gap: 5px; } .set.net .field { gap: 3px; } .set.net .field > h3 { font-size: 15px; line-height: 1.2; } .set.net .pick button, .set.net input, .set.net .links .btn, .set.net .join .btn { min-height: 39px; padding-block: 2px; } .set.net > .btn.go { min-height: 44px; } }
 .item .tb-open { grid-template-columns: 1fr; }
 /* 24 點: three lines for the sums, the cards, the signs. Heights are shares of the space between the two players (cqh), so nothing ever scrolls. */
 .m24 { height: 100%; display: grid; align-content: center; gap: min(3.4cqh, 24px); padding: 0 18px; max-width: 520px; margin: 0 auto; width: 100%; }
