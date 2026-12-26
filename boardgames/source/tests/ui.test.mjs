@@ -1,7 +1,7 @@
 // Drives the real screens with a scripted opponent in place of the engines.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { errors, debug, read, tick, $, $$, text, press, act, tapAt, start, home } from './page.mjs';
+import { errors, debug, read, tick, $, $$, text, press, act, tapAt, start, setup, home } from './page.mjs';
 
 test('home shows four games and the opening picture', () => {
   assert.equal($$('.card').length, 4);
@@ -53,14 +53,15 @@ test('chess: the opponent answers, undo, mate, replay, go on from a move', async
   act('set', '[data-name=mode][data-v=two]');
   act('begin');
   assert.equal(debug.match.g.moves.length, 6);
-  home();
-  act('mine');
-  assert.ok($$('.item').length >= 1);
+  home(); assert.match(text(), /接著下上一盤西洋棋/); setup('go'); assert.ok(!$('[data-do=resume]')); home(); setup('chess'); assert.match($('[data-do=resume]').textContent, /下了 6 手/);
+  act('mine'); assert.match($('.bar').textContent, /我的西洋棋棋譜/);
+  assert.ok($$('.item').length >= 1); act('back'); assert.match($('.bar').textContent, /^西洋棋$/);
+  home(); setup('go'); act('mine'); const go = $$('.item').length; assert.ok(go || /還沒有圍棋棋譜。下完一盤圍棋/.test(text()));
   home();
 });
 
 test('chess promotion asks which piece', () => {
-  act('mine'); act('import');
+  setup('chess'); act('mine'); act('import');
   $('#in').value = '[SetUp "1"]\n[FEN "7k/P7/8/8/8/8/8/K7 w - - 0 1"]\n\n*';
   act('doimport'); act('fork');
   act('set', '[data-name=mode][data-v=two]');
@@ -135,15 +136,13 @@ test('a failed engine says so and can be retried; an unfinished game can be resu
 });
 
 test('famous games: all open and step to the end', async () => {
-  act('famous');
-  await tick(20);
   let seen = 0;
   for (const k of ['go', 'xiangqi', 'chess']) {
-    act('fkind', `[data-v=${k}]`);
+    setup(k); act('famous'); await tick(20); assert.ok(!$('[data-do=fkind]'));
     const c = $$('.item .open').length;
     for (let i = 0; i < c; i++) {
       press($$('.item .open')[i]);
-      const r = debug.replay;
+      const r = debug.replay; assert.equal(r.rec.kind, k);
       act('jump', `[data-v="${Math.min(10, r.rec.moves.length)}"]`);
       while (r.i < r.rec.moves.length) act('next');
       act('first');
@@ -151,13 +150,14 @@ test('famous games: all open and step to the end', async () => {
       act('back');
       seen++;
     }
+    act('back'); assert.ok($('[data-name=mode]'), 'back on the page of that game'); home();
   }
   assert.equal(seen, 21);
   home();
 });
 
 test('exported text reads back; a bad import explains itself; a record can be removed', async () => {
-  act('famous');
+  setup('xiangqi'); act('famous');
   await tick(5);
   press($$('.item .open')[0]);
   const rec = debug.replay.rec;
@@ -165,17 +165,17 @@ test('exported text reads back; a bad import explains itself; a record can be re
   await tick(5);
   assert.deepEqual(read($('#out').value).moves, rec.moves);
   act('shut'); home();
-  act('mine'); act('import');
+  setup('chess'); act('mine'); const before = $$('.item').length; act('import');
   $('#in').value = '1. e4 e5 2. Ke3';
   act('doimport');
   assert.match($('#inerr').textContent, /第 3 步/);
   $('#in').value = '1. 炮二平五 炮8平5';
-  act('doimport');
+  act('doimport'); assert.match($('#layer').textContent, /這是一份象棋棋譜.*從首頁進「象棋」，按「我的棋譜」/); assert.equal($$('.item').length, before, 'not in the chess list'); act('seeother');
   assert.equal(debug.replay.rec.moves.length, 2);
-  act('back');
+  act('back'); assert.match($('.bar').textContent, /我的象棋棋譜/);
   const n = $$('.item').length;
   act('drop'); act('yesdrop');
-  assert.equal($$('.item').length, n - 1);
+  assert.equal($$('.item').length, n - 1); assert.match($('.bar').textContent, /我的象棋棋譜/);
   home();
 });
 

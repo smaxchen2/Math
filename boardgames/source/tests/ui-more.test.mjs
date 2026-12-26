@@ -1,7 +1,7 @@
 // The second look, two devices in one room, and language model players, on the real screens.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { errors, debug, tick, $, $$, text, press, act, tapAt, start, home, w } from './page.mjs';
+import { errors, debug, tick, $, $$, text, press, act, tapAt, start, online, setup, home, w } from './page.mjs';
 import { DbRooms } from '../../js/rooms.js';
 
 const docs = new Map(), subs = new Map(), clone = (v) => structuredClone(v);
@@ -17,12 +17,12 @@ test('switching the look: every screen redraws, a saved game keeps going with th
   act('looks'); act('theme', '[data-v=sanguo]'); home();
 });
 
-test('without a connection there is no button for it, and the page says so', () => { assert.ok(!$('[data-do=rooms]')); window.claude = {}; act('looks'); home(); act('rooms'); assert.match(text(), /還沒接上連線服務/); home(); });
+test('without a connection there is no button for it, and the page says so', () => { setup('go'); assert.ok(!$('[data-v=net]')); assert.match($('[data-v=watch]').textContent, /^看電腦對電腦$/); home(); assert.ok(!$('[data-do=rooms]')); window.claude = {}; online('go'); assert.match(text(), /還沒接上連線服務/); assert.ok(!$('[data-do=begin]')); act('mine'); act('back'); home(); });
 
 test('a room: open, wait, play, ask to undo, refuse a draw, resign, play again with sides swapped', async () => {
   debug.net.rooms = new DbRooms(db); const B = new DbRooms(db); B.id = 'friend';
-  act('rooms'); fill('#nick', '小明'); act('set', '[data-name=kind][data-v=xiangqi]'); act('set', '[data-name=side][data-v="0"]'); assert.equal($('#nick').value, '小明'); act('host'); await tick(20);
-  const code = $('.code').textContent; assert.match(code, /^\d{6}$/); let seen; const b = await B.open(code, { name: '<b>小華</b>' }, (s) => (seen = s)); await tick(20);
+  online('xiangqi'); assert.ok(!$('[data-name=size]')); assert.ok(!$('[data-do=begin]')); fill('#nick', '小明'); act('set', '[data-name=side][data-v="0"]'); assert.equal($('#nick').value, '小明'); act('host'); await tick(20);
+  assert.match(text(), /進「象棋」，選「連線對打」，輸入房號/); const code = $('.code').textContent; assert.match(code, /^\d{6}$/); act('back'); assert.match($('.bar').textContent, /^象棋$/); act('reenter'); await tick(20); assert.equal($('.code').textContent, code); let seen; const b = await B.open(code, { name: '<b>小華</b>' }, (s) => (seen = s)); await tick(20);
   assert.ok($('.play')); assert.match(text(), /小華/); assert.ok(!$('.play b b')); assert.equal(seen.seats[0].name, '小明');
   tapAt('h3'); tapAt('e3'); await tick(10); assert.deepEqual(seen.moves, ['h3e3']); assert.match(text(), /對方在想/);
   tapAt('b3'); assert.equal(debug.match.g.moves.length, 1, 'not my turn'); await b.act({ t: 'move', ply: 1, m: 'h10g8' }); await tick(10); assert.deepEqual(debug.match.g.moves, ['h3e3', 'h10g8']);
@@ -31,15 +31,20 @@ test('a room: open, wait, play, ask to undo, refuse a draw, resign, play again w
   act('resign'); act('yesresign'); await tick(560); assert.equal(seen.ended.winner, 1); assert.match($('#layer').textContent, /再接再厲/); act('again'); await tick(10); await b.act({ t: 'answer', yes: true }); await tick(20);
   assert.equal(debug.match.players[0].type, 'remote'); assert.equal(debug.match.g.moves.length, 0); assert.equal($('#layer').textContent, '');
   await b.act({ t: 'move', ply: 0, m: 'h3e3' }); await tick(10); act('flip'); tapAt('h10'); tapAt('g8'); await tick(10); assert.deepEqual(seen.moves, ['h3e3', 'h10g8']);
-  home(); act('rooms'); act('reenter'); await tick(20); assert.deepEqual(debug.match.g.moves, ['h3e3', 'h10g8']); b.leave(); home();
+  home(); assert.match($('[data-do=reenter]').textContent, new RegExp('回到象棋房間 ' + code)); act('reenter'); await tick(20); assert.deepEqual(debug.match.g.moves, ['h3e3', 'h10g8']); act('resign'); act('yesresign'); await tick(560); act('shut'); home(); assert.ok(!$('[data-do=reenter]'), 'a finished room is not offered'); b.leave();
 });
 
 test('a room of go: both mark dead stones and agree; a wrong code explains itself', async () => {
   debug.movers.dead = async () => new Set(); const B = new DbRooms(db); B.id = 'friend'; let seen; const code = await B.create({ kind: 'go', size: 9, side: 1 }, { name: '乙' }), b = await B.open(code, { name: '乙' }, (s) => (seen = s));
-  act('rooms'); fill('#code', '999999'); act('enter'); await tick(20); assert.match(document.body.textContent, /找不到這間房/); fill('#code', '１２'); act('enter'); assert.match(document.body.textContent, /六位數字/);
-  fill('#code', code); act('enter'); await tick(20); tapAt('ee'); await tick(10); await b.act({ t: 'move', ply: 1, m: 'aa' }); await tick(10); act('pass'); await tick(10); await b.act({ t: 'move', ply: 3, m: 'pass' }); await tick(30);
+  online('chess'); fill('#code', '999999'); act('enter'); await tick(20); assert.match(document.body.textContent, /找不到這間房/); assert.equal($('#code').value, '999999'); assert.match($('.bar').textContent, /^西洋棋$/); fill('#code', '１２'); act('enter'); assert.match(document.body.textContent, /六位數字/);
+  fill('#code', code); act('enter'); await tick(20); assert.equal(debug.match.kind, 'go', 'a room of go from the page of chess'); tapAt('ee'); await tick(10); await b.act({ t: 'move', ply: 1, m: 'aa' }); await tick(10); act('pass'); await tick(10); await b.act({ t: 'move', ply: 3, m: 'pass' }); await tick(30);
   assert.ok(debug.match.g.counting); assert.ok(Array.isArray(seen.dead)); tapAt('aa'); await tick(10); assert.deepEqual(seen.dead, seen.dead.length ? [0] : []); if (!seen.dead.length) { tapAt('aa'); await tick(10); } assert.deepEqual(seen.dead, [0]);
   act('okcount'); await tick(10); assert.ok(!debug.match.result); await b.act({ t: 'count' }); await tick(560); assert.equal(debug.match.result.winner, 0); assert.equal(seen.ended.winner, 0); assert.match($('#layer').textContent, /你贏了/); act('shut'); b.leave(); home();
+});
+
+test('the size and side chosen for a room count; a record cannot go on over the internet', async () => {
+  online('go'); act('set', '[data-name=size][data-v="13"]'); act('set', '[data-name=side][data-v=r]'); act('host'); await tick(20); assert.equal(debug.room.s.opts.size, 13); assert.equal(debug.room.s.seats.filter(Boolean).length, 1); act('back'); assert.equal($('[data-name=mode][aria-pressed=true]').dataset.v, 'net'); home();
+  setup('xiangqi'); act('famous'); await tick(20); press($$('.item .open')[0]); act('next'); act('fork'); assert.ok(!$('[data-v=net]')); assert.ok(!$('[data-do=famous]')); assert.ok($('[data-do=begin]')); act('back'); act('back'); act('back'); home();
 });
 
 test('Claude as opponent: asked with legal moves, wrong answers corrected, a refusal explained', async () => {

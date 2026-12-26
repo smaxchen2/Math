@@ -38,5 +38,6 @@ export function start(kind, sets = {}) {
   for (const [k, v] of Object.entries(sets)) act('set', `[data-name=${k}][data-v="${v}"]`);
   act('begin');
 }
+export const setup = (kind) => act('setup', `[data-kind=${kind}]`), online = (kind) => { setup(kind); act('set', '[data-name=mode][data-v=net]'); };
 export const home = () => { while (!$('.home')) act('back'); };
 

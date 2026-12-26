@@ -7,7 +7,7 @@
 ## 上線（由帳號的主人來做）
 
 1. 按上面的按鈕，登入或註冊 Cloudflare，連上自己的 GitHub，其他照預設，按部署
-2. 部署完會有一個 `workers.dev` 結尾的網址。把它放進網頁的 `<head>`：`<meta name="game-server" content="網址">`，首頁就會出現「連線對打」
+2. 部署完會有一個 `workers.dev` 結尾的網址。把它放進網頁的 `<head>`：`<meta name="game-server" content="網址">`，每個遊戲的「怎麼玩」就會出現「連線對打」
 3. 想要 AI 模型對手，到這個 Worker 的 Settings → Variables and Secrets，用 Secret 類型加上 `PLAY_PASS`（自己取的通關密語），再加 `ANTHROPIC_API_KEY` 或 `GEMINI_API_KEY`。金鑰只放在那裡，不要寫進檔案
 
 每天最多問 AI 模型幾步，是 `DAILY_MOVES`。每月花費上限要到 AI 公司的後台設定。`ORIGINS` 是可以使用這個伺服器的網站，多個用逗號分開。
