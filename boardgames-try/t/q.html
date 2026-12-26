@@ -7,7 +7,7 @@
 // between two or three frames, each with a memory of its own. It also keeps everything the server sends, to look for hidden things in it.
 // Put it beside the public copy. ?only=ai-dark,room-star picks jobs, ?fit=1 measures every screen at three phone sizes instead.
 // The three mahjong room jobs need a copy of the site whose js/held.js does not say mahjong-rooms.
-const base = new URL(new URLSearchParams(location.search).get('p') || '../', location.href).href, WIRE = [[], [], []], ERR = [];
+const base = new URL(new URLSearchParams(location.search).get('p') || '../../boardgames/', location.href).href, WIRE = [[], [], []], ERR = [];
 const inside = (no) => `(() => { const say = (k, x) => { const t = k + ': ' + ((x && x.stack) || x); parent.ERR.push(t); parent.document.getElementById('log').textContent += t + '\\n'; };
   addEventListener('error', (e) => say('error', e.error || e.message || e.target?.src || e.target?.href), true); addEventListener('unhandledrejection', (e) => say('promise', e.reason));
   const W = WebSocket; window.WebSocket = class extends W { constructor(...a) { super(...a); this.addEventListener('message', (e) => parent.WIRE[${no}].push(e.data)); } };

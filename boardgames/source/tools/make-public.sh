@@ -22,7 +22,7 @@ python3 -I - "$B/index.html" "$SERVER" <<'PY'
 import glob, hashlib, json, os, re, sys
 p, server = os.path.abspath(sys.argv[1]), sys.argv[2]
 s = open(p).read()
-head = '''<meta name="description" content="圍棋、象棋、西洋棋、五子棋、黑白棋、暗棋、跳棋、24 點、台灣麻將和數獨：四級電腦對手、大家同一台輪流玩或用房號連線、自動留棋譜，還有 21 盤名局。跳棋最多六個人，麻將會算台、教聽牌，數獨的提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
+head = '''<meta name="description" content="圍棋、象棋、西洋棋、五子棋、黑白棋、暗棋、三國棋、三國暗棋、跳棋、24 點、大老二、十三支、台灣麻將和數獨：四級電腦對手、大家同一台輪流玩或用房號連線、自動留棋譜，還有 21 盤名局。跳棋最多六個人，麻將會算台、教聽牌，數獨的提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
 <link rel="up" href="../" title="回小學練功房">
 <link rel="code-repository" href="source.html">
 <link rel="icon" type="image/png" href="../icon-180.png">
