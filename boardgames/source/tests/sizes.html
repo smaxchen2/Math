@@ -1,0 +1,28 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>版面測試頁（暫放）</title>
+<style>body{margin:0;background:#888;display:flex;gap:10px;align-items:flex-start}iframe{border:0;background:#fff;flex:none}pre{position:fixed;left:0;bottom:0;margin:0;background:#fff;font:12px monospace;z-index:9}</style></head>
+<body><pre id="log"></pre>
+<script>
+// The game in frames of the given sizes, each with a memory of its own. ?s=430x740,390x660 sizes; look=idol; n=16 fills the first screen up
+// with copies; go=setup:go,set:mode:net presses those buttons in every frame. The log says how much is left below the edge.
+const q = new URLSearchParams(location.search), base = new URL('../../', location.href).href, log = document.getElementById('log'), wait = (ms) => new Promise((r) => setTimeout(r, ms));
+const prefs = JSON.stringify({ theme: q.get('look') === 'idol' ? 'idol' : 'sanguo', sound: false, setup: {} });
+const inside = `(() => { const say = (k, x) => { parent.document.getElementById('log').textContent += k + ': ' + ((x && x.stack) || x) + '\\n'; };
+  addEventListener('error', (e) => say('error', e.error || e.message || e.target?.src || e.target?.href), true); addEventListener('unhandledrejection', (e) => say('promise', e.reason));
+  const m = new Map([['qfds.prefs', ${JSON.stringify(prefs)}]]); Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } } }); })();`;
+const rowsOf = (n) => [n < 7 ? 2 : n < 12 ? 3 : Math.ceil(n / 4), n < 6 ? 1 : n < 13 ? 2 : Math.ceil(n / 6)];
+const shares = (n, rows) => Array.from({ length: rows }, (_, i) => Math.floor(n / rows) + (i >= rows - (n % rows))).flatMap((k) => Array(k).fill(k));
+const names = ['五子棋', '黑白棋', '暗棋', '24 點', '跳棋', '三國棋', '大老二', '十三支', '麻將', '拼圖', '骰子', '接龍'];
+const more = (d, n) => { const e = d.querySelector('.cards'), f = d.querySelector('.front'), [r, R] = rowsOf(n), k = shares(n, r), K = shares(n, R); for (let i = 4; i < n; i++) { const c = e.children[i % 4].cloneNode(true); c.querySelector('b').textContent = names[i - 4]; e.append(c); } [...e.children].forEach((c, i) => c.setAttribute('style', `--k:${k[i]};--K:${K[i]}`)); f.className = f.className.replace(/r\d/, 'r' + r); f.setAttribute('style', `--r:${r};--R:${R}`); };
+(async () => {
+  const t = await (await fetch(base + 'index.html', { cache: 'no-cache' })).text();
+  await Promise.all((q.get('s') || '430x740,390x660,375x550').split(',').map(async (s) => {
+    const [w, h] = s.split('x').map(Number), f = document.createElement('iframe'); f.style.width = w + 'px'; f.style.height = h + 'px'; f.title = s; f.srcdoc = t.replace('<head>', () => `<head><base href="${base}"><script>${inside}<\/script>`); document.body.append(f);
+    const d = () => f.contentDocument; for (let i = 0; i < 100 && !d()?.querySelector('.front'); i++) await wait(100);
+    if (q.get('n')) more(d(), +q.get('n'));
+    for (const g of (q.get('go') || '').split(',').filter(Boolean)) { const [act, a, b] = g.split(':'); const x = d().querySelector(act === 'setup' ? `[data-do=setup][data-kind=${a}]` : act === 'set' ? `[data-name=${a}][data-v="${b}"]` : `[data-do=${act}]`); x ? x.click() : (log.textContent += `${s} no ${g}\n`); await wait(500); }
+    await wait(400); const a = d().querySelector('#app'), b = d().querySelector('.start'), y = b && Math.round(b.getBoundingClientRect().bottom), wide = [...d().querySelectorAll('button, .btn')].filter((e) => e.scrollWidth > e.clientWidth + 1).map((e) => e.textContent.trim());
+    log.textContent += `${s}: page ${a.scrollHeight} of ${a.clientHeight}${b ? `, start ends at ${y}` : ''}${wide.length ? ', too wide: ' + wide.join(' / ') : ''}\n`;
+  }));
+})();
+</script></body></html>
