@@ -77,6 +77,13 @@ const jobs = {
     const at = mjv(0).moves, half = { v: false }, g = mjPerson(0, half); await until(() => mjv(0).moves > at + 8 || mjv(0).end, 'moves without the second person', 90); half.v = true; await g; say(`  電腦代打了，一共走到第 ${mjv(0).moves} 步`); await press(1, '[data-do=reenter]'); await until(() => M[1].R?.s.view && $(1, '.mj-table'), 'the way back'); await until(() => !mjr(0).seats[seat].bot, 'the person in the seat again'); say(`  二號回來，位子還給他，手上 ${mjv(1).hand.length} 張`); const k = await mjHand([0, 1]); say(`  第二局打完，兩個人又按了 ${k} 次，${$(1, '.mj-sheet h2').textContent.trim()}。${mjWire([0, 1])}`);
   },
   'room-mahjong3': async () => { const c = await mjRoom([0, 1, 2]), n = await mjHand([0, 1, 2]); say(`麻將房間 ${c}，三個人加一個電腦：三個人一共按了 ${n} 次，${$(2, '.mj-sheet').textContent.replace(/\s+/g, ' ').trim().slice(0, 120)}\n  ${mjWire([0, 1, 2])}`); },
+  // The counting after twenty hands that the computers play out at once, at three phone sizes.
+  'fit-counting': async () => {
+    const f = F[0], A = await mod(0, 'js/mahjong/mind.js'), R = await mod(0, 'js/mahjong/game.js'); for (const [w, h] of [[430, 740], [390, 660], [375, 550]]) {
+      f.style.width = w + 'px'; f.style.height = h + 'px'; await nap(300); await mjMenu(0); await mj(0, 'set', '[data-name=mode][data-v=ai]'); await until(() => $(0, '[data-go=begin]'), 'the page'); await mj(0, 'begin'); if ($(0, '[data-go=reallybegin]')) await mj(0, 'reallybegin'); await until(() => $(0, '.mj-table'), 'the table'); const seen = [];
+      for (let n = 0; n < 20; n++) { const { s } = M[0].G; for (let k = 0; s.phase !== 'over' && k < 2000; k++) for (let i = 0; i < 4; i++) if (R.legal(s, i)) R.act(s, i, A.decide(R.view(s, i), 'normal')); W(0).dispatchEvent(new (W(0).Event)('resize')); await nap(60); await mj(0, 'result'); await until(() => $(0, '.mj-sheet .mj-pay'), 'the counting'); await nap(60); const m = $(0, '.mj-mid'); seen.push([$$(0, '.mj-many button').length, Math.max(0, m.scrollHeight - m.clientHeight), !!$(0, '.mj-extra')]); await mj(0, 'next'); await nap(420); if ($(0, '.mj-sheet [data-go=menu]')) { await mj(0, 'begin'); await nap(100); } }
+      say(`算台頁 ${w}×${h}，20 局：不用下拉的 ${seen.filter((x) => !x[1]).length} 局；要下拉的（幾項／多高）：${seen.filter((x) => x[1]).map((x) => `${x[0]}／${x[1]}${x[2] ? '，莊家多給' : ''}`).join('、') || '沒有'}`); await home(0); }
+  },
   // The pages of a mahjong room at three phone sizes.
   'fit-mahjong': async () => {
     let n = 0, bad = 0; const f = F[0]; for (const look of ['sanguo', 'idol']) { await home(0); await press(0, '[data-do=looks]'); await press(0, `[data-do=theme][data-v=${look}]`);
