@@ -10,8 +10,8 @@ for d in js css img data; do [ -d "$B/$d" ] && (cd "$B" && find "$d" -type f) | 
 rm -rf "$B/source/art3d"; mkdir -p "$B/source/art3d"; cp "$P"/art3d/q*.py "$P/art3d/README.md" "$B/source/art3d/"
 mkdir -p "$B/source/go-engine" "$B/source/tools" "$B/source/tests" "$B/source/server"
 (cd "$P/go-engine" && cp build.sh check.ts net.c net.ts search.ts worker.ts "$B/source/go-engine/")
-cp "$P"/tools/* "$B/source/tools/"; cp "$P"/tests/*.mjs "$B/source/tests/"; cp -r "$P/server/." "$B/source/server/"
-sed -i 's#\.\./site/#../../#g' "$B"/source/tests/*.mjs "$B"/source/tools/*.mjs "$B/source/go-engine/build.sh"
+cp "$P"/tools/* "$B/source/tools/"; cp "$P"/tests/*.mjs "$P"/tests/*.html "$B/source/tests/"; cp -r "$P/server/." "$B/source/server/"
+sed -i 's#\.\./site/#../../#g' "$B"/source/tests/*.mjs "$B"/source/tests/*.html "$B"/source/tools/*.mjs "$B/source/go-engine/build.sh"
 # The server folder must stand alone, because Cloudflare copies it into a repository of its own.
 cp "$P/site/js/room-logic.js" "$P/site/js/room-sudoku.js" "$P/site/js/llm-prompt.js" "$B/source/server/src/"; cp "$P/LICENSE.txt" "$B/source/server/"
 sed -i 's#\.\./\.\./site/js/#./#g' "$B"/source/server/src/*.js
