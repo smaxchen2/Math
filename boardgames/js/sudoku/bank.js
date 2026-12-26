@@ -17,7 +17,7 @@ export function reshuffle(G, cells, seed) {
   return seq.flatMap((y) => seq.map((x) => names[turn ? cells[cols[x] * n + rows[y]] : cells[rows[y] * n + cols[x]]]));
 }
 let data = null;
-export const loadBank = async (url = new URL('../../data/sudoku.json', import.meta.url)) => (data ??= await (await fetch(url)).json());
+export const loadBank = async (url = new URL('../../data/sudoku.json?v=61225c42db', import.meta.url)) => (data ??= await (await fetch(url)).json());
 export const useBank = (d) => (data = d);
 export const cleanCode = (s) => String(s).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, '').slice(0, 7);
 export const known = (code) => /^[1-9]\d{6}$/.test(code) && +code.slice(1, 4) < (data?.sets[code[0]]?.length || 0);

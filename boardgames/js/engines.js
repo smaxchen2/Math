@@ -50,7 +50,7 @@ export class GoEngine {
 }
 const made = {};
 function uci(kind) {
-  const f = kind === 'chess' ? here('workers/stockfish.js') + '#' + encodeURIComponent(here('../vendor/stockfish/stockfish-19-lite-single.wasm')) : here('workers/kuihuafish.js');
+  const f = kind === 'chess' ? here('workers/stockfish.js?v=630b9ccdc5') + '#' + encodeURIComponent(here('../vendor/stockfish/stockfish-19-lite-single.wasm')) : here('workers/kuihuafish.js?v=bbe7728818');
   const w = new Worker(f); return new UciEngine(kind, { send: (s) => w.postMessage(s), listen: (f2) => { w.onmessage = (e) => typeof e.data === 'string' && f2(e.data); w.onerror = (e) => f2('fatal ' + (e.message || '引擎載入失敗')); } });
 }
 export function engineFor(kind) { return (made[kind] ??= kind === 'go' ? new GoEngine(new Worker(here('../vendor/go/go-worker.js'))) : uci(kind)); }
