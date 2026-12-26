@@ -77,11 +77,13 @@ function moved() {
   if (G) keep(); paint(); if (Object.keys(ui.shout).length) { const mark = (ui.shoutNo = (ui.shoutNo || 0) + 1); setTimeout(() => { if (ui.shoutNo === mark && K.screen === 'mj-play') { ui.shout = {}; paint(); } }, 1100); } step();
 }
 function step() {
-  if (R) return roomStep(); const { s } = G, pace = +opt().pace; if (s.phase === 'over') { if (!ui.shown) { ui.shown = true; soon(() => { K.knock(K.prefs.sound, 'end'); result(); }, 1200); } return; } ui.shown = false;
+  if (R) return roomStep(); const { s } = G, pace = +opt().pace; if (s.phase === 'over') return counted(); ui.shown = false;
   const mine = legal(s, ME); if (mine?.play && s.ready[ME] && !mine.win && !mine.hid.length && !mine.add.length) return soon(() => { act(s, ME, { a: 'discard', id: s.drawn }); moved(); }, pace);
   const who = [1, 2, 3].filter((i) => legal(s, i)); if (!who.length) return; const asked = s.phase === 'claim' || s.phase === 'rob';
   soon(() => { for (const i of who) if (legal(s, i)) { act(s, i, decide(view(s, i), G.level)); if (!asked) break; } moved(); }, asked ? Math.max(350, pace * 0.7) : pace + (Object.keys(ui.shout).length ? 500 : 0));
 }
+// The counting opens by itself once. In a room every message starts the wait again, so it counts as shown only when it stands there.
+function counted() { if (!ui.shown) soon(() => { if (ui.shown) return; K.knock(K.prefs.sound, 'end'); result(); }, 1200); }
 function mine(m) { if (R) return send(m); ui.sel = null; ui.chi = false; if (act(G.s, ME, m)) moved(); }
 // A press right after the buttons changed was meant for what stood there before.
 const early = () => performance.now() - ui.since < 350;
@@ -91,9 +93,9 @@ function throwIt(ready = false) { const v = now(), o = v.legal; if (!o?.play) re
 const sorted = (l) => l.slice().sort((a, b) => a - b), signed = (n) => (n > 0 ? '+' + n : n < 0 ? '−' + -n : '0');
 function winningHand(s, r) { const w = r.winner, hand = sorted(s.hands[w].filter((t) => t !== r.id)).map(kindOf), melds = s.melds[w], cuts = []; let n = 0; for (const m of melds) { cuts.push(n); n += meldTiles(m).length; } const part = (cap, ks, gaps = []) => (ks.length ? `<span><small>${cap}</small>${row(ks, { w: 23, gaps })}</span>` : ''); return `<div class="mj-tiles">${part('桌上的', melds.flatMap(meldTiles), cuts.slice(1))}${r.id == null ? '' : part('手上的', hand) + part(r.self ? '自摸' : r.rob ? '搶槓' : `${called(r.from)}打的`, [kindOf(r.id)])}${part('花牌', sorted(s.flowers[w].map(kindOf)))}</div>`; }
 function result() {
-  const s = now(), r = s.result; if (!r) return; const says = roomSays(s), foot = `<div class="mj-foot">${btn('look', '看牌桌')}${btn('next', says.next || '下一局', 'btn go', says.waits ? 'disabled' : '')}</div>`, scores = `<div class="mj-pay">${[0, 1, 2, 3].map((i) => `<div>${called(i)}<b class="${r.change[i] > 0 ? 'up' : ''}">${signed(r.change[i])}</b><small>共 ${signed(s.scores[i]).replace('+', '')} 分</small></div>`).join('')}</div>`;
+  const s = now(), r = s.result; if (!r) return; ui.shown = true; const says = roomSays(s), foot = `<div class="mj-foot">${btn('look', '看牌桌')}${btn('next', says.next || '下一局', 'btn go', says.waits ? 'disabled' : '')}</div>`, scores = `<div class="mj-pay">${[0, 1, 2, 3].map((i) => `<div>${called(i)}<b class="${r.change[i] > 0 ? 'up' : ''}">${signed(r.change[i])}</b><small>共 ${signed(s.scores[i]).replace('+', '')} 分</small></div>`).join('')}</div>`;
   if (r.type === 'draw') { const l = [0, 1, 2, 3].filter((i) => r.waits[i].length); return sheet(`<h2>流局</h2><p>牌摸完了，沒有人胡。${called(s.dealer)}繼續做莊。</p>${l.map((i) => `<div class="mj-tiles"><span><small>${called(i)}在聽</small>${row(r.waits[i], { w: 28 })}</span></div>`).join('')}${scores}${foot}`); }
-  const w = r.winner, isDealer = w === s.dealer, items = r.items.map((i) => ({ ...i })), t = s.tai; if (isDealer) { if (t.dealer) items.push({ id: 'dealer', name: '莊家', n: t.dealer, why: `${called(w)}是莊家。` }); if (s.streak && t.streak) items.push({ id: 'streak', name: `連莊（連${s.streak}）`, n: t.streak * Math.min(10, s.streak), why: `連了 ${s.streak} 次莊，每次 ${t.streak} 台。` }); }
+  const w = r.winner, isDealer = w === s.dealer, items = r.items.map((i) => ({ ...i, why: w === my() ? i.why : i.why.replace('你這裡', '你那裡').replaceAll('你', () => called(w)) })), t = s.tai; if (isDealer) { if (t.dealer) items.push({ id: 'dealer', name: '莊家', n: t.dealer, why: `${called(w)}是莊家。` }); if (s.streak && t.streak) items.push({ id: 'streak', name: `連莊（連${s.streak}）`, n: t.streak * Math.min(10, s.streak), why: `連了 ${s.streak} 次莊，每次 ${t.streak} 台。` }); }
   const total = items.reduce((a, b) => a + b.n, 0), extra = r.pay.find((p) => p.extra && !isDealer), how = r.self ? '自摸，三家都給分' : `${called(r.from)}${r.rob ? '加槓被搶' : r.flowers ? '拿著最後一張花' : '打出來的'}，由${called(r.from)}給分`;
   sheet(`<div class="mj-head">${K.face(heroes()[w])}<div><h2>${called(w)}胡了，${total} 台</h2><small>${how}</small></div></div><!--mid-->${winningHand(s, r)}
   <div class="mj-tais">${items.length ? items.map((i) => `<button ${go('about', `data-v="${i.id}"`)}><b>${i.name}</b><em>${i.n} 台</em><small>${i.why}</small></button>`).join('') : '<p>這一把沒有台，只拿底分。</p>'}</div>
@@ -124,7 +126,7 @@ function room(n, s, on) {
   paint(); if (v.phase === 'over' && $('.mj-sheet [data-go=next]')) result(); roomStep();
 }
 function roomStep() {
-  const v = now(), pace = Math.max(500, +opt().pace); help(); if (v.phase === 'over') { if (!ui.shown) { ui.shown = true; soon(() => { K.knock(K.prefs.sound, 'end'); result(); }, 1200); } return; } ui.shown = false;
+  const v = now(), pace = Math.max(500, +opt().pace); help(); if (v.phase === 'over') return counted(); ui.shown = false;
   const o = v.legal; if (o?.play && v.ready[v.seat] && !o.win && !o.hid.length && !o.add.length) soon(() => send({ a: 'discard', id: now().drawn }), pace);
 }
 // Where no server plays the empty seats, such as on the trial page, the first person who is connected asks for their moves.
