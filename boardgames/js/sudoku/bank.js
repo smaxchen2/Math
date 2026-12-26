@@ -23,9 +23,10 @@ export const cleanCode = (s) => String(s).replace(/[０-９]/g, (c) => String.fr
 export const known = (code) => /^[1-9]\d{6}$/.test(code) && +code.slice(1, 4) < (data?.sets[code[0]]?.length || 0);
 const pad = (x) => String(x).padStart(3, '0');
 export const codeOf = (set, i, k) => set + pad(i) + pad(k);
-export function randomCode(set, avoid = [], rnd = Math.random) { const many = data.sets[set].length; let c; for (let i = 0; i < 30; i++) { c = codeOf(set, Math.floor(rnd() * many), Math.floor(rnd() * 1000)); if (!avoid.some((a) => a.slice(0, 4) === c.slice(0, 4))) break; } return c; }
+export const sizeOf = (set) => data.sets[set].length;
+export const randomCode = (set, rnd = Math.random) => codeOf(set, Math.floor(rnd() * sizeOf(set)), Math.floor(rnd() * 1000));
 export function puzzle(code) { if (!known(code)) throw new Error('沒有這個題號'); const set = setOf(code), G = grid(set.n, set.dia), base = unpack(data.sets[set.id][+code.slice(1, 4)]), given = code.endsWith('000') ? base : reshuffle(G, base, +code); return { code, set, G, given, sol: answers(G, given, 1)[0] }; }
 export const lessonData = () => data.lessons;
 // One puzzle a day, the same for everybody: a small one, and a big one that gets harder through the week.
 export const today = (d = new Date()) => `${d.getFullYear()}-${pad(d.getMonth() + 1).slice(1)}-${pad(d.getDate()).slice(1)}`;
-export function daily(day, small = false) { const [y, m, d] = day.split('-').map(Number), r = dice(y * 10000 + m * 100 + d + (small ? 5e8 : 0)), set = small ? '2' : '7334455'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; for (let i = 0; i < 5; i++) r(); return randomCode(set, [], r); }
+export function daily(day, small = false) { const [y, m, d] = day.split('-').map(Number), r = dice(y * 10000 + m * 100 + d + (small ? 5e8 : 0)), set = small ? '2' : '7334455'[new Date(Date.UTC(y, m - 1, d)).getUTCDay()]; for (let i = 0; i < 5; i++) r(); return randomCode(set, r); }
