@@ -1,0 +1,37 @@
+<!DOCTYPE html>
+<html lang="zh-Hant-TW"><head><meta charset="utf-8"><meta name="robots" content="noindex"><title>自己下完幾盤的測試頁</title>
+<style>body{margin:0;background:#888;display:flex;gap:10px;align-items:flex-start}iframe{border:0;background:#fff;flex:none;width:390px;height:664px}pre{position:fixed;left:0;bottom:0;margin:0;background:#fff;font:12px monospace;z-index:9}</style></head>
+<body><iframe title="一號"></iframe><iframe title="二號"></iframe><pre id="log"></pre>
+<script>
+// Plays whole games by pressing what a person would press: reversi against the computer, then rooms for gomoku, reversi, chess and Chinese chess between the two frames.
+// Needs a page with a room server; put beside the public copy. What happened shows at the right.
+// The game twice on one page, each at phone size and with a memory of its own, so that the two act as two devices. Errors show at the bottom.
+const base = new URL('../', location.href).href;
+const inside = `(() => { const say = (k, x) => { parent.document.getElementById('log').textContent += k + ': ' + ((x && x.stack) || x) + '\\n'; };
+  addEventListener('error', (e) => say('error', e.error || e.message || e.target?.src || e.target?.href), true); addEventListener('unhandledrejection', (e) => say('promise', e.reason));
+  const m = new Map(); Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } } }); })();`;
+fetch(base + 'index.html', { cache: 'no-cache' }).then((r) => r.text()).then((t) => { for (const f of document.querySelectorAll('iframe')) f.srcdoc = t.replace('<head>', () => `<head><base href="${base}"><script>${inside}<\/script>`); });
+</script>
+<script>
+const F = document.querySelectorAll('iframe'), out = document.createElement('pre'); out.id = 'said'; out.style.cssText = 'position:static;flex:1;height:660px;overflow:auto;padding:8px;font-size:14px;white-space:pre-wrap'; document.body.append(out);
+const say = (t) => { out.textContent += t + '\n'; }, nap = (ms) => new Promise((r) => setTimeout(r, ms)), D = (i) => F[i].contentDocument, $ = (i, q) => D(i).querySelector(q);
+const until = async (f, what, s = 40) => { const t = Date.now(); for (;;) { let v = null; try { v = f(); } catch { /* the frame is loading */ } if (v) return v; if (Date.now() - t > s * 1000) throw new Error('waited for ' + what); await nap(60); } };
+const press = async (i, q) => { (await until(() => $(i, q), q)).click(); await nap(30); };
+const label = (i, t, axis) => +[...D(i).querySelectorAll('.board .names text')].find((e) => e.textContent === t).getAttribute(axis);
+// Where a point of the board is, read from the letters and numbers at its edge, so that a turned board works too.
+const spot = (i, kind, s) => { const x = kind === 'xiangqi' ? label(i, String(s.charCodeAt(0) - 96), 'x') : label(i, kind === 'gomoku' ? s[0].toUpperCase() : s[0], 'x'); if (kind !== 'xiangqi') return [x, label(i, s.slice(1), 'y')]; const [, , , H] = $(i, '.board').getAttribute('viewBox').split(' ').map(Number), turned = label(i, '1', 'x') > label(i, '9', 'x'), r = +s.slice(1) - 1; return [x, H / 2 + (4.5 - r) * 100 * (turned ? -1 : 1)]; };
+const hit = async (i, [x, y]) => { const b = $(i, '.board'), r = b.getBoundingClientRect(), W = +b.getAttribute('viewBox').split(' ')[2], k = r.width / W; b.dispatchEvent(new F[i].contentWindow.MouseEvent('click', { bubbles: true, clientX: r.left + x * k, clientY: r.top + y * k })); await nap(30); };
+const mine = (i) => $(i, '.side.me.on'), over = (i) => $(i, '.acts [data-do=again]'), word = (i) => $(i, '.tell').textContent.trim();
+const reversi = async (who) => { let n = 0; for (;;) { const i = await until(() => { const e = who.find(over); return e !== undefined ? 'end' : who.map((k) => mine(k) && $(k, '.over circle[r="15"]') ? 'p' + k : '').find(Boolean); }, 'a turn', 60); if (i === 'end') return n; const k = +i[1], l = [...D(k).querySelectorAll('.over circle[r="15"]')], c = l[(n * 7 + 3) % l.length], b = word(k); await hit(k, [+c.getAttribute('cx'), +c.getAttribute('cy')]); n++; await until(() => word(k) !== b, 'the move to show'); } };
+const room = async (kind, first = '') => { for (const i of [0, 1]) { for (let j = 0; j < 4 && !$(i, `[data-do=setup][data-kind=${kind}]`); j++) { if ($(i, '[data-do=shut]')) $(i, '[data-do=shut]').click(); await nap(80); const b = $(i, '.bar [data-do=back]'); if (b) b.click(); await nap(200); if ($(i, '#layer .btn')) [...D(i).querySelectorAll('#layer .btn')].at(-1).click(); await nap(200); } await press(i, `[data-do=setup][data-kind=${kind}]`); await press(i, '[data-name=mode][data-v=net]'); } if (first) await press(0, first); await press(0, '[data-name=side][data-v="0"]'); await press(0, '[data-do=host]'); const code = await until(() => /^\d{6}$/.test($(0, '.code')?.textContent.trim()) && $(0, '.code').textContent.trim(), 'the code'); $(1, '#code').value = code; await press(1, '[data-do=enter]'); await until(() => $(0, '.board') && $(1, '.board'), 'both boards'); return code; };
+const moves = async (kind, list) => { for (const [n, m] of list.entries()) { const i = n % 2; await until(() => mine(i), `turn ${n + 1}`); const b = word(i); if (kind === 'gomoku') { await hit(i, spot(i, kind, m)); await hit(i, spot(i, kind, m)); } else { const [, f, t] = m.match(/^([a-i](?:10|\d))([a-i](?:10|\d))/); await hit(i, spot(i, kind, f)); await hit(i, spot(i, kind, t)); } await until(() => word(i) !== b, `move ${m}`); } };
+const ends = async () => { await until(() => over(0) && over(1), 'the end on both sides'); return word(0) + ' / ' + word(1); };
+const only = new URLSearchParams(location.search).get('only'), jobs = {
+  ai: async () => { await press(0, '[data-do=setup][data-kind=othello]'); await press(0, '[data-do=begin]'); await until(() => $(0, '.board'), 'the board'); const n = await reversi([0]); say(`黑白棋對電腦：我下了 ${n} 手，${word(0)}`); },
+  gomoku: async () => { const c = await room('gomoku', '[data-name=rule][data-v=free]'); await moves('gomoku', ['H8', 'H9', 'I8', 'I9', 'J8', 'J9', 'K8', 'K9', 'L8']); say(`五子棋房間 ${c}：${await ends()}`); },
+  othello: async () => { const c = await room('othello'), n = await reversi([0, 1]); say(`黑白棋房間 ${c}：兩邊一共下了 ${n} 手，${await ends()}`); },
+  chess: async () => { const c = await room('chess'); await moves('chess', ['f2f3', 'e7e5', 'g2g4', 'd8h4']); say(`西洋棋房間 ${c}：${await ends()}`); },
+  xiangqi: async () => { const c = await room('xiangqi'); await moves('xiangqi', ['h3e3', 'h10g8', 'h1g3', 'i10h10', 'i1h1', 'b10c8', 'e3e7']); await press(1, '[data-do=resign]'); await press(1, '[data-do=yesresign]'); say(`象棋房間 ${c}：${await ends()}`); },
+};
+(async () => { await until(() => $(0, '[data-do=setup]') && $(1, '[data-do=setup]'), 'both pages', 90); for (const [k, f] of Object.entries(jobs)) { if (only && !only.split(',').includes(k)) continue; try { await f(); } catch (e) { say(`${k} 停住了：${e.message}`); if (k !== 'ai') break; } } say('全部跑完'); })();
+</script></body></html>
