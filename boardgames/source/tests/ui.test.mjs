@@ -3,8 +3,8 @@ import test from 'node:test';
 import assert from 'node:assert/strict';
 import { errors, debug, read, tick, $, $$, text, press, act, tapAt, start, home } from './page.mjs';
 
-test('home shows three games and the opening picture', () => {
-  assert.equal($$('.card').length, 3);
+test('home shows four games and the opening picture', () => {
+  assert.equal($$('.card').length, 4);
   assert.ok($('.hero svg.scene'));
   assert.match(text(), /棋逢對手/);
 });

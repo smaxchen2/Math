@@ -87,6 +87,8 @@ h1 { font-size: 34px; }
 .g.typing:hover { border-color: #cf3327; }
 .g.boardgames .num { background: #7a4a1e; color: #fff; font-size: 30px; }
 .g.boardgames:hover { border-color: #7a4a1e; }
+.g.sudoku .num { background: #0f6b57; color: #fff; font-size: 30px; }
+.g.sudoku:hover { border-color: #0f6b57; }
 .note { margin-top: 22px; color: var(--muted); font-size: 15px; }
 .note p + p { margin-top: 6px; }
 @media (max-width: 420px) { h1 { font-size: 28px; } .num { width: 52px; height: 52px; font-size: 28px; } .g { gap: 12px; padding: 14px; } .g h2 { font-size: 21px; } }
@@ -129,10 +131,11 @@ h1 { font-size: 34px; }
   <nav class="grades" aria-label="選打字練習">
     <a class="g typing" href="typing/"><span class="num" aria-hidden="true">打</span><div><h2>打字夜市</h2><p class="meta">注音和英文各 12 關，加 60 秒挑戰</p></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
-  <h2 class="sec">棋類遊戲</h2>
-  <p class="secsub">可以跟電腦下，也可以兩個人用同一台輪流下。</p>
-  <nav class="grades" aria-label="選棋類遊戲">
+  <h2 class="sec">棋類和數獨</h2>
+  <p class="secsub">可以自己玩，也可以兩個人用房號連線一起玩。</p>
+  <nav class="grades" aria-label="選棋類遊戲或數獨">
     <a class="g boardgames" href="boardgames/"><span class="num" aria-hidden="true">棋</span><div><h2>棋逢對手</h2><p class="meta">圍棋、象棋、西洋棋，四級電腦對手和 21 盤名局</p></div><span class="go" aria-hidden="true">→</span></a>
+    <a class="g sudoku" href="boardgames/#sudoku"><span class="num" aria-hidden="true">數</span><div><h2>數獨</h2><p class="meta">四宮、六宮、九宮和對角線，每日一題，提示會一步一步教</p></div><span class="go" aria-hidden="true">→</span></a>
   </nav>
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>

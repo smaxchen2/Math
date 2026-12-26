@@ -1,10 +1,11 @@
 // What may happen in a two-player room. One plain function, used by the page and by the server alike,
 // so both always agree. It checks seats and turns; whether a move is legal is checked by the rules in each page.
+import { newSudoku, stepSudoku } from './room-sudoku.js';
 export const KINDS = ['go', 'xiangqi', 'chess'];
 const MOVE = { go: /^(pass|[a-s]{2})$/, xiangqi: /^[a-i]([1-9]|10)[a-i]([1-9]|10)$/, chess: /^[a-h][1-8][a-h][1-8][qrbn]?$/ };
 const text = (s, n) => String(s ?? '').replace(/[\u0000-\u001f\u007f<>]/g, '').slice(0, n), no = (why) => ({ error: why });
-export function newRoom({ kind, size, side, host }) {
-  if (!KINDS.includes(kind)) return no('沒有這種棋'); if (kind === 'go' && ![9, 13, 19].includes(+size)) return no('棋盤大小不對'); const seat = side === 1 ? 1 : 0;
+export function newRoom({ kind, size, side, mode, puzzle, host }) {
+  if (kind === 'sudoku') return newSudoku({ mode, puzzle, host }); if (!KINDS.includes(kind)) return no('沒有這種棋'); if (kind === 'go' && ![9, 13, 19].includes(+size)) return no('棋盤大小不對'); const seat = side === 1 ? 1 : 0;
   const seats = [null, null]; seats[seat] = { id: host.id, name: text(host.name, 16) || '玩家', hero: text(host.hero, 20) };
   return { v: 1, kind, opts: kind === 'go' ? { size: +size, komi: 7.5 } : {}, seats, moves: [], ended: null, dead: null, ok: [], ask: null, round: 1, n: 1 };
 }
@@ -12,6 +13,7 @@ export const seatOf = (s, id) => s.seats.findIndex((p) => p?.id === id);
 const passes = (s) => s.kind === 'go' && s.moves.length > 1 && s.moves.at(-1) === 'pass' && s.moves.at(-2) === 'pass';
 // Returns the next state, or {error}. `id` is who sent it. The given state is never changed.
 export function step(old, a, id) {
+  if (old.kind === 'sudoku') return stepSudoku(old, a, id);
   const s = structuredClone(old), me = seatOf(s, id), turn = s.moves.length % 2, done = () => { s.n++; return s; };
   if (a.t === 'join') { if (me >= 0) return old; const free = s.seats.indexOf(null); if (free < 0) return no('這間房已經有兩個人了'); s.seats[free] = { id, name: text(a.name, 16) || '玩家', hero: text(a.hero, 20) }; return done(); }
   if (me < 0) return no('你不在這間房裡');

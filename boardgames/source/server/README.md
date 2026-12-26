@@ -15,4 +15,4 @@
 ## 檔案
 
 - `src/index.js` 網址和檢查；`src/room.js` 每個房號一個房間（Durable Object）；`src/meter.js` 每日上限；`src/models.js` 問 Claude 或 Gemini
-- `room-logic.js` 房間規則和 `llm-prompt.js` 提示詞，跟網頁用的是同一份
+- `room-logic.js`（三種棋）和 `room-sudoku.js`（數獨）是房間規則，`llm-prompt.js` 是提示詞，跟網頁用的是同一份

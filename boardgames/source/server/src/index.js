@@ -21,8 +21,8 @@ export default {
       if (url.pathname === '/rooms' && req.method === 'POST') {
         const o = await body(req, 1000); if (!o || typeof o.key !== 'string' || !/^[0-9a-f]{24}$/.test(o.key)) return send({ error: '看不懂這個要求' }, 400);
         if (!(await meter('rooms:' + ip).take(60))) return send({ error: '今天開太多房間了，明天再試' }, 429);
-        const bad = newRoom({ kind: o.kind, size: o.size, side: o.side, host: { id: 'x' } }).error; if (bad) return send({ error: bad }, 400);
-        for (let i = 0; i < 6; i++) { const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); if (await env.ROOM.get(env.ROOM.idFromName(code)).create(code, { kind: o.kind, size: o.size, side: o.side === 1 ? 1 : 0, key: o.key, name: o.name, hero: o.hero })) return send({ code }); }
+        const bad = newRoom({ kind: o.kind, size: o.size, side: o.side, mode: o.mode, puzzle: o.puzzle, host: { id: 'x' } }).error; if (bad) return send({ error: bad }, 400);
+        for (let i = 0; i < 6; i++) { const code = String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000)); if (await env.ROOM.get(env.ROOM.idFromName(code)).create(code, { kind: o.kind, size: o.size, side: o.side === 1 ? 1 : 0, mode: o.mode, puzzle: o.puzzle, key: o.key, name: o.name, hero: o.hero })) return send({ code }); }
         return send({ error: '房號都用完了，請再試一次' }, 503);
       }
       const m = url.pathname.match(/^\/rooms\/(\d{6})$/);

@@ -13,7 +13,7 @@ const cross = (G, list) => { const S = new Set(list), n = G.n, out = []; for (co
 // v: digits. given: which are printed. o: sel, focus digit, bad cells, notes, by (who wrote it), show (a part of a hint), cover.
 export function boardSvg(G, v, given, C, o = {}) {
   const n = G.n, W = n * 100, X = (s) => (s % n) * 100, Y = (s) => Math.floor(s / n) * 100, sq = (s, fill, x = '') => `<rect x="${X(s)}" y="${Y(s)}" width="100" height="100" fill="${fill}" ${x}/>`, h = o.show || {}, off = new Map(h.off || []), set = (l) => new Set(l || []), bad = set(o.bad), out = [];
-  const cols = n === 4 ? 2 : 3, rows = n === 9 ? 3 : 2, fs = n === 9 ? 29 : 32, inset = (x) => 50 + (x - 50) * 0.93, nx = (d) => inset((((d - 1) % cols) + 0.5) * (100 / cols)), ny = (d) => inset((Math.floor((d - 1) / cols) + 0.5) * (100 / rows));
+  const cols = n === 4 ? 2 : 3, rows = n === 9 ? 3 : 2, fs = n === 9 ? 29 : 32, inset = (x) => 50 + (x - 50) * 0.9, nx = (d) => inset((((d - 1) % cols) + 0.5) * (100 / cols)), ny = (d) => inset((Math.floor((d - 1) / cols) + 0.5) * (100 / rows));
   out.push(`<rect width="${W}" height="${W}" fill="${C.paper}"/>`); if (G.dia) for (const u of G.units) if (u.k === 'dia') for (const s of u.s) out.push(sq(s, C.dia));
   if (o.sel != null && !o.show) { for (const p of G.peers[o.sel]) out.push(sq(p, C.near)); }
   const d0 = o.digit || (o.sel != null && !o.show ? v[o.sel] : 0); if (d0 && !o.show) v.forEach((x, s) => x === d0 && out.push(sq(s, C.same)));
@@ -21,7 +21,7 @@ export function boardSvg(G, v, given, C, o = {}) {
   let thin = '', thick = ''; for (let i = 1; i < n; i++) { if (i % G.bw) thin += `M${i * 100} 0V${W}`; else thick += `M${i * 100} 0V${W}`; if (i % G.bh) thin += `M0 ${i * 100}H${W}`; else thick += `M0 ${i * 100}H${W}`; }
   out.push(`<path d="${thin}" stroke="${C.line}" stroke-width="2" fill="none"/><path d="${thick}" stroke="${C.thick}" stroke-width="7" fill="none"/>`);
   if (G.dia) out.push(`<path d="M0 0L${W} ${W}M${W} 0L0 ${W}" stroke="${C.thick}" stroke-opacity=".28" stroke-width="4" fill="none"/>`);
-  for (const s of set(h.on)) out.push(`<rect x="${X(s) + 5}" y="${Y(s) + 5}" width="90" height="90" rx="10" fill="none" stroke="${s === h.hub ? C.ring : C.hint}" stroke-width="8"/>`);
+  for (const s of set(h.on)) out.push(`<rect x="${X(s) + 3}" y="${Y(s) + 3}" width="94" height="94" rx="10" fill="none" stroke="${s === h.hub ? C.ring : C.hint}" stroke-width="7"/>`);
   v.forEach((x, s) => {
     const cx = X(s) + 50, cy = Y(s);
     if (h.at === s) return out.push(`<text x="${cx}" y="${cy + 73}" font-size="66" font-weight="700" fill="${C.on}">${h.d ?? ''}</text>`);

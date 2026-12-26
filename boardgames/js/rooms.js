@@ -2,7 +2,7 @@
 import { newRoom, step } from './room-logic.js';
 import { load, save } from './storage.js';
 export const myId = () => { let i = load('pid', null); if (!i) { i = [...crypto.getRandomValues(new Uint8Array(12))].map((b) => b.toString(16).padStart(2, '0')).join(''); save('pid', i); } return i; };
-const same = (a, b) => a.moves.join() === b.moves.join() && ['ended', 'ask', 'dead', 'ok', 'round'].every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k])) && a.seats.every((p, i) => p?.id === b.seats[i]?.id);
+const same = (a, b) => a.moves.join() === b.moves.join() && ['ended', 'ask', 'dead', 'ok', 'round', 'done', 'cells'].every((k) => JSON.stringify(a[k]) === JSON.stringify(b[k])) && a.seats.every((p, i) => p?.id === b.seats[i]?.id);
 const code6 = () => String(100000 + (crypto.getRandomValues(new Uint32Array(1))[0] % 900000));
 export const cleanCode = (s) => String(s).replace(/[０-９]/g, (c) => String.fromCharCode(c.charCodeAt(0) - 65248)).replace(/\D/g, '').slice(0, 6);
 // Shared storage of a Claude artifact: one document for each room. For devices that can open this same page.
