@@ -36,7 +36,7 @@ function best(q, rnd = Math.random) {
   }
   if (!L.spread) return { move: l[0], score: marks[0] }; const top = Math.max(...marks), w = marks.map((x) => Math.exp((x - top) / L.spread)); let r = rnd() * w.reduce((x, y) => x + y, 0); for (let i = 0; i < l.length; i++) if ((r -= w[i]) <= 0) return { move: l[i], score: marks[i] }; return { move: l[0], score: marks[0] };
 }
-return { LEVEL, best };
+return { best };
 })();
 const M_othello_worker_js = (() => {
 const { best } = M_othello_mind_js;

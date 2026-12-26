@@ -50,7 +50,7 @@ class GomokuGame {
   label(m) { return 'ABCDEFGHIJKLMNOPQRS'[L.indexOf(m[0])] + (this.n - L.indexOf(m[1])); }
   free() {}
 }
-return { WHY, run, five, forbidden, GomokuGame };
+return { forbidden };
 })();
 const M_gomoku_mind_js = (() => {
 // The computer opponent for 五子棋, written for this game. It keeps, for every empty point and both colours, what a stone there would make
@@ -132,7 +132,7 @@ function best(q, rnd = Math.random) {
   if (L.spread && Math.abs(score) < WIN - 100) { const top = marks[0], l = list.filter((_, i) => top - marks[i] < L.spread * 4); return out(draw(l, l.map((_, i) => marks[i]), L.spread), score); }
   return out(pick, score);
 }
-return { Mind, LEVEL, best };
+return { best };
 })();
 const M_gomoku_worker_js = (() => {
 const { best } = M_gomoku_mind_js;

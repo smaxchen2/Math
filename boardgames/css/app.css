@@ -34,7 +34,7 @@ svg { display: block; } .ic { width: 24px; height: 24px; fill: none; stroke: cur
 .card { --c: var(--k); width: calc((100% - (var(--c) - 1) * var(--gap)) / var(--c) - .1px); height: var(--h); background: var(--panel); border: var(--edge2) solid var(--main); border-radius: 14px; padding: 4px; display: flex; flex-direction: column; align-items: center; justify-content: center; gap: 3px; }
 .card .thumb { flex: none; width: min(100%, calc(var(--h) - var(--name) * 1.2 - 20px)); aspect-ratio: 1; overflow: hidden; border-radius: 8px; } .card .thumb svg { width: 100%; height: 100%; }
 .card b { font: 700 var(--name)/1.2 var(--title); white-space: nowrap; }
-.flat { --low: 60px; } .flat .cards { --name: clamp(17px, calc((var(--h) - 20px) / 3.3), 46px); } .flat .card { flex-direction: row; padding: 0; gap: 0; overflow: hidden; }
+.flat { --low: 56px; } .card b i { font-style: normal; } .front:not(.flat) .card b i { margin-right: .2em; } .flat .card b i { text-combine-upright: all; -webkit-text-combine: horizontal; letter-spacing: 0; } .flat .cards { --name: clamp(17px, calc((var(--h) - 20px) / 3.3), 46px); } .flat .card { flex-direction: row; padding: 0; gap: 0; overflow: hidden; }
 .flat .card .thumb { width: min(calc(100% - var(--name) * 1.4), calc(var(--h) - 2 * var(--edge2))); border-radius: 0; } .flat .card b { flex: 1; height: 100%; display: grid; place-items: center; writing-mode: vertical-rl; letter-spacing: .04em; }
 .links { display: grid; grid-template-columns: repeat(auto-fit, minmax(150px, 1fr)); gap: 12px; }
 .again { display: grid; grid-auto-flow: column; grid-auto-columns: minmax(0, 1fr); gap: 10px; } .again .btn { height: 52px; padding: 4px 10px; line-height: 1.2; }

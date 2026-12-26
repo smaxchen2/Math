@@ -6,7 +6,7 @@
 // Plays whole games by pressing what a person would press: reversi against the computer, then rooms for gomoku, reversi, chess and Chinese chess between the two frames.
 // Needs a page with a room server; put beside the public copy. What happened shows at the right.
 // The game twice on one page, each at phone size and with a memory of its own, so that the two act as two devices. Errors show at the bottom.
-const base = new URL('../', location.href).href;
+const base = new URL('../../boardgames/', location.href).href;
 const inside = `(() => { const say = (k, x) => { parent.document.getElementById('log').textContent += k + ': ' + ((x && x.stack) || x) + '\\n'; };
   addEventListener('error', (e) => say('error', e.error || e.message || e.target?.src || e.target?.href), true); addEventListener('unhandledrejection', (e) => say('promise', e.reason));
   const m = new Map(); Object.defineProperty(window, 'localStorage', { value: { getItem: (k) => (m.has(k) ? m.get(k) : null), setItem: (k, v) => { m.set(k, String(v)); }, removeItem: (k) => { m.delete(k); }, clear: () => m.clear(), key: (i) => [...m.keys()][i] ?? null, get length() { return m.size; } } }); })();`;

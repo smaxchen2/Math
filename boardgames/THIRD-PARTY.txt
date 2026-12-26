@@ -10,6 +10,8 @@ vendor/go           Network g170-b6c96 from the KataGo project, CC0, converted t
                     helpers from Web KaTrain, MIT (WEB-KATRAIN-LICENSE.txt there), https://github.com/Sir-Teo/web-katrain
                     The network runner and the search are part of this project (source/go-engine/).
 js/art/glyphs.js    Outlines of 18 characters from LXGW WenKai TC Bold, SIL Open Font License 1.1 (GLYPHS-OFL.txt there).
+js/mahjong/glyphs.js and js/mahjong/thumb.js
+                    Outlines of the characters on the mahjong tiles, from the same font under the same licence.
 data/sudoku.json    Our own puzzles, made by tools/build-sudoku.mjs and checked by tools/check-sudoku.mjs. No puzzle of
                     another collection was used.
 data/famous.json    Move lists of old games. Go: checked against and taken from tasuki/vitwiki (CC BY-SA 4.0), comments
