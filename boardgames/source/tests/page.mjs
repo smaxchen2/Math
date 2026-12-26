@@ -30,7 +30,7 @@ export const act = (a, x = '') => press(`[data-do="${a}"]${x}`);
 export function tapAt(sq) {
   const svg = $('.stage svg'), [, , W, H] = svg.getAttribute('viewBox').split(' ').map(Number), kind = debug.match.kind;
   svg.getBoundingClientRect = () => ({ left: 0, top: 0, width: W / 4, height: H / 4 });
-  const x = sq.charCodeAt(0) - 97, y = kind === 'go' ? sq.charCodeAt(1) - 97 : (kind === 'chess' ? 8 : 10) - +sq.slice(1), M = kind === 'go' ? 78 : 90;
+  const stones = kind === 'go' || kind === 'gomoku', x = sq.charCodeAt(0) - 97, y = stones ? sq.charCodeAt(1) - 97 : kind === 'othello' ? +sq[1] - 1 : (kind === 'chess' ? 8 : 10) - +sq.slice(1), M = stones ? 78 : 90;
   svg.dispatchEvent(new w.MouseEvent('click', { bubbles: true, clientX: (M + x * 100) / 4, clientY: (M + y * 100) / 4 }));
 }
 export function start(kind, sets = {}) {

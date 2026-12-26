@@ -7,6 +7,8 @@ P="$(cd "$(dirname "$0")/.." && pwd)"; B="${1:?path to the site}/boardgames"; SE
 cp -r "$P/site/." "$B/"
 # Files that the game no longer has go from the copy too. Everything else in boardgames/ belongs to the copy itself.
 for d in js css img data; do [ -d "$B/$d" ] && (cd "$B" && find "$d" -type f) | while read -r f; do [ -e "$P/site/$f" ] || rm -- "$B/$f"; done; done
+# Games the user has not said yes to stay hidden: their names stand in HOLD-GAMES.txt.
+HELD="$(cat "$P/HOLD-GAMES.txt" 2>/dev/null || true)"; { echo "// Games that are not open on this copy of the site."; echo "export const HELD = [$(for g in $HELD; do printf "'%s', " "$g"; done)];"; } > "$B/js/held.js"
 rm -rf "$B/source/art3d"; mkdir -p "$B/source/art3d"; cp "$P"/art3d/q*.py "$P/art3d/README.md" "$B/source/art3d/"
 mkdir -p "$B/source/go-engine" "$B/source/tools" "$B/source/tests" "$B/source/server"
 (cd "$P/go-engine" && cp build.sh check.ts net.c net.ts search.ts worker.ts "$B/source/go-engine/")
@@ -21,7 +23,7 @@ python3 -I - "$B/index.html" "$SERVER" <<'PY'
 import glob, hashlib, json, os, re, sys
 p, server = os.path.abspath(sys.argv[1]), sys.argv[2]
 s = open(p).read()
-head = '''<meta name="description" content="圍棋、象棋、西洋棋和數獨：四級電腦對手、兩個人同一台輪流下或用房號連線、自動留棋譜，還有 21 盤名局。數獨有四宮、六宮、九宮和對角線，提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
+head = '''<meta name="description" content="圍棋、象棋、西洋棋、五子棋、黑白棋和數獨：四級電腦對手、兩個人同一台輪流下或用房號連線、自動留棋譜，還有 21 盤名局。數獨有四宮、六宮、九宮和對角線，提示會分三步教。三國武將和韓風女團兩套畫面可以切換。">
 <link rel="up" href="../" title="回小學練功房">
 <link rel="code-repository" href="source.html">
 <link rel="icon" type="image/png" href="../icon-180.png">

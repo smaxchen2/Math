@@ -25,7 +25,7 @@ export class Match {
   canUndo() { return !this.room && this.g.moves.length > (this.players[this.g.first ?? 0].type === 'human' ? 0 : 1); }
   undo() {
     if (!this.canUndo()) return false; this.turnNo++; this.thinking = false; this.ended = null; this.dead = null; this.g.undo();
-    if (this.players.some((p) => p.type === 'human')) while (this.g.moves.length && this.now.type !== 'human') this.g.undo(); this.change('undo'); this.step(); return true;
+    if (this.players.some((p) => p.type === 'human')) while (this.g.moves.length && (this.now.type !== 'human' || this.g.mustPass)) this.g.undo(); this.change('undo'); this.step(); return true;
   }
   resign(side = this.players.findIndex((p) => p.type === 'human'), why = '對方認輸') { if (this.result) return; this.turnNo++; this.thinking = false; this.ended = { winner: 1 - side, why }; this.change('end'); }
   toggle(sq) { const g = this.g, i = g.i(sq); if (!g.counting || !g.bd[i]) return; const s = g.group(g.bd, i).stones, on = !this.dead.has(i); s.forEach((k) => (on ? this.dead.add(k) : this.dead.delete(k))); this.turnNo++; this.change('count'); return this.dead; }

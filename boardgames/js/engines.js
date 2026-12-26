@@ -48,14 +48,20 @@ export class GoEngine {
   async move(g, level) { const r = await this.ask('move', GoEngine.q(g, { level, ms: level === 'max' ? 2000 : 250 })); return { move: this.name(g, r.move), win: r.winrate, lead: r.lead }; }
   async dead(g) { const { own } = await this.ask('own', GoEngine.q(g)), d = new Set(), done = new Set(); g.bd.forEach((v, i) => { if (!v || done.has(i)) return; const gr = g.group(g.bd, i).stones; gr.forEach((s) => done.add(s)); const a = gr.reduce((t, s) => t + own[s], 0) / gr.length; if (v === 1 ? a < -0.4 : a > 0.4) gr.forEach((s) => d.add(s)); }); return d; }
 }
-const made = {};
+// The opponents written for this game: a plain worker that answers one question at a time.
+export class OwnMind {
+  constructor(worker) { this.go = new GoEngine(worker); }
+  ask(op, q) { return this.go.ask(op, q); }
+  async move(g, level) { const r = await this.ask('move', { ...g.ask(), level, ms: level === 'max' ? 1400 : 700 }); return { move: g.name(r.move), score: r.score }; }
+}
+const OWN = { gomoku: () => new Worker(here('workers/gomoku.js?v=209eff5ecb')), othello: () => new Worker(here('workers/othello.js?v=046abb841d')) }, made = {};
 function uci(kind) {
   const f = kind === 'chess' ? here('workers/stockfish.js?v=630b9ccdc5') + '#' + encodeURIComponent(here('../vendor/stockfish/stockfish-19-lite-single.wasm')) : here('workers/kuihuafish.js?v=bbe7728818');
   const w = new Worker(f); return new UciEngine(kind, { send: (s) => w.postMessage(s), listen: (f2) => { w.onmessage = (e) => typeof e.data === 'string' && f2(e.data); w.onerror = (e) => f2('fatal ' + (e.message || '引擎載入失敗')); } });
 }
-export function engineFor(kind) { return (made[kind] ??= kind === 'go' ? new GoEngine(new Worker(here('../vendor/go/go-worker.js'))) : uci(kind)); }
+export function engineFor(kind) { return (made[kind] ??= OWN[kind] ? new OwnMind(OWN[kind]()) : kind === 'go' ? new GoEngine(new Worker(here('../vendor/go/go-worker.js'))) : uci(kind)); }
 export function forget(kind) { delete made[kind]; }
-export async function warm(kind) { const e = engineFor(kind); return kind === 'go' ? e.ask('load') : e.ready(); }
+export async function warm(kind) { const e = engineFor(kind); return kind === 'go' || OWN[kind] ? e.ask('load') : e.ready(); }
 // Ask for a move in a running game, whatever the game is.
-export async function think(g, level) { const e = engineFor(g.kind); return g.kind === 'go' ? e.move(g, level) : e.move({ fen: g.start, moves: g.moves.slice() }, level); }
-export async function advise(g) { const e = engineFor(g.kind); if (g.kind === 'go') return e.move(g, 'max'); return e.search({ fen: g.start, moves: g.moves.slice() }, { ms: 900 }); }
+export async function think(g, level) { const e = engineFor(g.kind); return g.kind === 'go' || OWN[g.kind] ? e.move(g, level) : e.move({ fen: g.start, moves: g.moves.slice() }, level); }
+export async function advise(g) { const e = engineFor(g.kind); if (g.kind === 'go' || OWN[g.kind]) return e.move(g, 'max'); return e.search({ fen: g.start, moves: g.moves.slice() }, { ms: 900 }); }
