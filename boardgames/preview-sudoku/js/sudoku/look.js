@@ -30,6 +30,6 @@ export function boardSvg(G, v, given, C, o = {}) {
   });
   for (const s of set(h.ring)) out.push(`<circle cx="${X(s) + 50}" cy="${Y(s) + 50}" r="42" fill="none" stroke="${C.ring}" stroke-width="7"/>`);
   if (h.zone) out.push(`<path d="${cross(G, h.zone)}" stroke="${C.hint}" stroke-width="13" stroke-linecap="square" fill="none"/>`);
-  if (o.cover) out.push(`<rect width="${W}" height="${W}" fill="${C.paper}"/><text x="${W / 2}" y="${W / 2 + 18}" font-size="${n * 8}" font-weight="700" fill="${C.given}">${o.cover}</text>`);
+  if (o.cover) { const size = String(o.cover).length === 1 ? W * 0.4 : W * 0.1; out.push(`<rect width="${W}" height="${W}" fill="${C.paper}"/><text x="${W / 2}" y="${W / 2 + size * 0.36}" font-size="${size}" font-weight="700" fill="${C.given}">${o.cover}</text>`); }
   return `<svg class="sdk" xmlns="http://www.w3.org/2000/svg" viewBox="-8 -8 ${W + 16} ${W + 16}" text-anchor="middle" ${o.still ? 'role="img"' : 'tabindex="0" role="application"'} aria-label="${o.label || '數獨盤面'}"><rect x="-8" y="-8" width="${W + 16}" height="${W + 16}" rx="12" fill="${C.edge}"/>${out.join('')}</svg>`;
 }
