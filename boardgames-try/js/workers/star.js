@@ -21,7 +21,7 @@ function dice(text) {
 }
 function shuffle(list, rnd) { const l = list.slice(); for (let i = l.length - 1; i > 0; i--) { const j = Math.floor(rnd() * (i + 1)); [l[i], l[j]] = [l[j], l[i]]; } return l; }
 const newSeed = () => [...crypto.getRandomValues(new Uint8Array(16))].map((b) => b.toString(16).padStart(2, '0')).join('');
-return { TableGame, dice, shuffle, newSeed };
+return { TableGame };
 })();
 const M_star_rules_js = (() => {
 // 跳棋 on the six-pointed star: 121 holes, ten marbles each, two, three, four or six players. No screens in here.
@@ -66,7 +66,7 @@ class StarGame extends TableGame {
   give(s) { const rest = Array.from({ length: this.n }, (_, i) => i).filter((i) => i !== s && !this.done.includes(i)).sort((a, b) => this.left(a) - this.left(b)), rank = [...this.done.filter((i) => i !== s), ...rest, s]; this.end = { winner: rank[0], why: '對方不玩了', rank }; }
   view(seat) { return { kind: 'star', n: this.n, seat: seat < 0 ? 0 : seat, due: this.due(), moves: this.moves.length, end: this.end, bd: this.bd.slice(), last: this.last, before: this.before.slice(), done: this.done.slice(), home: Array.from({ length: this.n }, (_, i) => this.inGoal(i)), left: Array.from({ length: this.n }, (_, i) => this.left(i)) }; }
 }
-return { AXIS, HOLES, STEP, CORNER, PLACES, homeOf, FAR, reach, movesOf, read, StarGame };
+return { HOLES, STEP, CORNER, CELLS, FAR, AXIS, homeOf, goalOf };
 })();
 const M_star_mind_js = (() => {
 // The computer players of 跳棋. A position is worth the way that is still to go, with more weight on marbles that lag behind.
@@ -114,7 +114,7 @@ function best(v, level = 'normal', ms = 800, rnd = Math.random) {
   for (let d = 2; d <= L.deep; d++) { const got = []; for (const m of list) { if (performance.now() > end) break; const w = M.go(s, m[0], m[1]); got.push([m, after(M, s, rest, d - 1, L.wide, end) + SOON * m[2] * d - (m[2] < 0.5 ? 0.8 : 0) + rnd() * 0.02]); M.back(s, m[0], m[1], w); } if (got.length < list.length && d > 2) break; got.sort((a, b) => b[1] - a[1]); list = got.map((g) => g[0]); pick = list[0]; }
   return say(pick);
 }
-return { LEVEL, best };
+return { best };
 })();
 const M_star_worker_js = (() => {
 const { best } = M_star_mind_js;

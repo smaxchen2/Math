@@ -54,7 +54,7 @@ export class OwnMind {
   ask(op, q) { return this.go.ask(op, q); }
   async move(g, level) { const r = await this.ask('move', { ...g.ask(), level, ms: level === 'max' ? 1400 : 700 }); return { move: g.name(r.move), score: r.score }; }
 }
-const OWN = { gomoku: () => new Worker(here('workers/gomoku.js?v=209eff5ecb')), othello: () => new Worker(here('workers/othello.js?v=046abb841d')) }, made = {};
+const OWN = { gomoku: () => new Worker(here('workers/gomoku.js?v=11564c0d56')), othello: () => new Worker(here('workers/othello.js?v=bf313138a1')) }, made = {};
 function uci(kind) {
   const f = kind === 'chess' ? here('workers/stockfish.js?v=630b9ccdc5') + '#' + encodeURIComponent(here('../vendor/stockfish/stockfish-19-lite-single.wasm')) : here('workers/kuihuafish.js?v=bbe7728818');
   const w = new Worker(f); return new UciEngine(kind, { send: (s) => w.postMessage(s), listen: (f2) => { w.onmessage = (e) => typeof e.data === 'string' && f2(e.data); w.onerror = (e) => f2('fatal ' + (e.message || '引擎載入失敗')); } });
