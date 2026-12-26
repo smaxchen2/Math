@@ -40,7 +40,7 @@ function begin(code, o = {}) { S = new Sudoku(code, o.saved); if (o.pace) S.pace
 const unfinished = () => K.load('sd.open', []).filter((g) => known(g.code));
 function resume(code, o) { const l = unfinished(), n = l.find((g) => g.code === code) || l[0]; if (!n) return menu(); begin(n.code, { saved: n, pace: n.pace, day: n.day, ...o }); }
 // The daily puzzle, a number typed in or one from the records may be waiting half finished: then it goes on from there, it is not wiped.
-const start = (code, o) => (unfinished().some((g) => g.code === code) ? (resume(code, o), K.toast('這一題還沒解完，接著上次的。')) : begin(code, o)), begun = () => S.v.some((x, i) => x !== S.given[i] || S.note[i]);
+const start = (code, o) => (unfinished().some((g) => g.code === code) ? (resume(code, o), K.toast('接著上次沒解完的。')) : begin(code, o)), begun = () => S.v.some((x, i) => x !== S.given[i] || S.note[i]);
 // Asks before something that cannot be taken back. The bright button is the harmless one.
 const sure = (title, text, yes, label, no = '繼續解') => K.sheet(`<h2>${title}</h2><p>${text}</p><div class="row"><button class="btn go" data-do="shut">${no}</button><button class="btn" ${go(yes)}>${label}</button></div>`);
 const keep = () => { if (ROOM) return K.save('sd.room', { code: ROOM.N.code, round: ROOM.s.round, g: S.save() }); if (!S) return; const l = unfinished().filter((g) => g.code !== S.code); if (!S.over && begun()) l.unshift({ ...S.save(), pace: S.pace, day: S.day }); K.save('sd.open', l.slice(0, 5)); };
