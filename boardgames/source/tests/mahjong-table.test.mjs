@@ -1,7 +1,7 @@
 // The table fits every window: nothing outside it, nothing on top of something else, everything one presses big enough. And the rules that need a wall laid out by hand.
 import test from 'node:test';
 import assert from 'node:assert/strict';
-import { layout, places, buttons } from '../../js/mahjong/table.js';
+import { layout, places, buttons, draw } from '../../js/mahjong/table.js';
 import { newMatch, dealFrom, nextHand, act, legal, view, left, unseen, roundName } from '../../js/mahjong/game.js';
 import { drawWide } from '../../js/mahjong/wide.js';
 import { decide } from '../../js/mahjong/mind.js';
@@ -75,6 +75,19 @@ test('the yellow side of the compass lies under the letter of whoever plays, the
       const in1 = ([x, y]) => pts.reduce((n, [x1, y1], i) => { const [x2, y2] = pts[(i + 5) % 6]; return n !== (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1); }, false);
       const word = [...svg.slice(svg.indexOf('mj-turn')).matchAll(/<text x="([\d.]+)" y="([\d.]+)" font-size="([\d.]+)"[^>]*>([東南西北])<\/text>/g)][0]; assert.ok(word, at + ' no letter'); const [, tx, ty, size] = word.map(Number), mid = [tx - cx, ty - cy - size * 0.36], r = size * 0.46; assert.ok(off % 2 ? near(mid[1], 0) : near(mid[0], 0), at); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) assert.ok(in1([mid[0] + i * r, mid[1] + j * r]), `${at}: the letter sticks out of the yellow`);
     }
+  }
+});
+test('white words stand on black plates, which lie on no tile and on no other plate, on both tables and in both looks', () => {
+  const people = [0, 1, 2, 3].map((i) => ({ name: '孫尚香呀', face: '0 0 400 460', bg: '#fff', img: 'x' + i })), num = (m) => m.slice(1).map(Number), hit = ([x, y, w, h], [X, Y, W, H]) => Math.min(x + w, X + W) - Math.max(x, X) > 1.5 && Math.min(y + h, Y + H) - Math.max(y, Y) > 1.5;
+  const light = (c) => { const [r, g, b] = [1, 3, 5].map((i) => { const x = parseInt(c.slice(i, i + 2), 16) / 255; return x <= 0.03928 ? x / 12.92 : ((x + 0.055) / 1.055) ** 2.4; }); return 0.2126 * r + 0.7152 * g + 0.0722 * b; }; for (const p of Object.values(PALETTE)) { assert.equal(p.panel, '#0b0b0b'); for (const c of [p.ink, p.soft]) for (const bg of [p.panel, p.deep]) assert.ok((light(c) + 0.05) / (light(bg) + 0.05) > 7, c + ' on ' + bg); }
+  for (const [draws, W, H, z] of [[drawWide, 740, 340, [860, 480, 2.4]], [drawWide, 550, 375, [860, 480, 2.4]], [drawWide, 932, 430, [860, 480, 2.4]], [drawWide, 1180, 745, [860, 480, 2.4]], [draw, 430, 694, [560, 700, 2]], [draw, 375, 504, [560, 700, 2]], [draw, 320, 520, [560, 700, 2]], [draw, 820, 1130, [560, 700, 2]]]) {
+    const zoom = Math.max(1, Math.min(z[2], W / z[0], H / z[1])), s = newMatch({ seed: W, rounds: 1 }), seen = new Set(); let from = 0, no = 0, hands = 0;
+    while (s.phase !== 'done' && hands < 2) {
+      const v = view(s, 0), at = `${draws.name} ${W}x${H} left ${v.left}`; if (v.no !== no) { no = v.no; from = 0; } const svg = draws(v, { hint: true, from, onSize: (t) => { if (v.phase !== 'over') from = draws === draw ? Math.max(from, t) : t; } }, W, H, people, PALETTE.idol, roundName(v) + '連一'); assert.ok(!/fill="#0b0b0b" fill-opacity/.test(svg), at);
+      const plates = [...svg.matchAll(/class="mj-plate" x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/g)].map(num), tiles = [...svg.matchAll(/<use href="#mj[fb]" x="([-\d.]+)" y="([-\d.]+)" width="([-\d.]+)" height="([-\d.]+)"/g)].map(num); plates.forEach((a, i) => { assert.ok(a[0] > -0.5 && a[0] + a[2] < W / zoom + 0.5, `${at}: plate outside ${a}`); for (const b of tiles) assert.ok(!hit(a, b), `${at}: plate ${a} on tile ${b}`); for (let j = 0; j < i; j++) assert.ok(!hit(a, plates[j]), `${at}: plates ${a} and ${plates[j]}`); }); seen.add(plates.length);
+      if (s.phase === 'over') { hands++; nextHand(s); continue; } for (let i = 0; i < 4; i++) if (legal(s, i)) { act(s, i, decide(view(s, i), 'normal', () => 0.99)); break; }
+    }
+    assert.ok(Math.max(...seen) >= 1, `${W}x${H} never drew a plate`);
   }
 });
 test('the four-sided table: nothing leaves the window or lies on something else, from the first tile to the last, at every size', () => {

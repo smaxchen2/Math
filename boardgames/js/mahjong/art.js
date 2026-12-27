@@ -44,7 +44,8 @@ export const tile = (k, x, y, w, more = '') => k == null ? `<use href="#mjb" x="
 export function row(kinds, { w = 30, gaps = [], hot = null, label = '' } = {}) {
   let x = 0; const out = kinds.map((k, i) => { if (gaps.includes(i)) x += w * 0.35; const dim = hot && !hot[i], t = tile(k, x, 0, w, dim ? ' opacity=".38"' : ''); x += w; return t; }).join(''); return `<svg class="mj-row" width="${Math.round(x)}" height="${Math.round((w * 4) / 3)}" viewBox="0 0 ${x || 1} ${(w * 4) / 3}" role="img" aria-label="${label || kinds.map((k) => (k == null ? '蓋著的牌' : nameOf(k))).join('、')}">${out}</svg>`;
 }
+// White words stand on a black plate everywhere on the table (`panel`); `deep` is the box with the number of tiles inside the black compass.
 export const PALETTE = {
-  sanguo: { felt: ['#2f6f5b', '#1c4a3e'], line: '#d9ad55', back: '#a3262c', back2: '#6d1419', back3: '#f0c766', ink: '#fff3dc', soft: '#cfe3d2', panel: '#17392f', main: '#f0bb4a', onmain: '#2b0c14', hot: '#ff8a6b', last: '#ffd84d' },
-  idol: { felt: ['#8f7be0', '#6a55c4'], line: '#ffd9ee', back: '#ff6fa6', back2: '#c23a78', back3: '#fff2a8', ink: '#ffffff', soft: '#ece4ff', panel: '#4f3ba6', main: '#ffd84d', onmain: '#45183a', hot: '#ffc2d9', last: '#fff27a' },
+  sanguo: { felt: ['#2f6f5b', '#1c4a3e'], line: '#d9ad55', back: '#a3262c', back2: '#6d1419', back3: '#f0c766', ink: '#fff3dc', soft: '#cfe3d2', panel: '#0b0b0b', deep: '#262626', main: '#f0bb4a', onmain: '#2b0c14', hot: '#ff8a6b', last: '#ffd84d' },
+  idol: { felt: ['#8f7be0', '#6a55c4'], line: '#ffd9ee', back: '#ff6fa6', back2: '#c23a78', back3: '#fff2a8', ink: '#ffffff', soft: '#ece4ff', panel: '#0b0b0b', deep: '#262626', main: '#ffd84d', onmain: '#45183a', hot: '#ffc2d9', last: '#fff27a' },
 };
