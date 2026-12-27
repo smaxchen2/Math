@@ -1,5 +1,12 @@
 // Styles of the mahjong screens, added when someone goes there. Colours come from the theme.
-export const CSS = `
+import { PALETTE } from './art.js';
+
+// A phone held sideways shows the colour of the page itself beside the camera, where nothing can be drawn. While the table is open the page
+// therefore has the colour of the felt at its rim, darker behind a sheet, as the table is. It goes back by itself when the table is left.
+const hex = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), mix = (a, b, k) => '#' + hex(a).map((x, i) => Math.round(x + (hex(b)[i] - x) * k).toString(16).padStart(2, '0')).join('');
+export const rim = ({ felt: [mid, edge] }) => mix(edge, mid, 0.16);
+const page = Object.entries(PALETTE).map(([look, p]) => `.theme-${look} body:has(main.mj) { background: ${rim(p)}; } .theme-${look} body:has(main.mj):has(.sheet) { background: ${mix(rim(p), '#120609', 0.55)}; }`).join('\n');
+export const CSS = `${page}
 .mj { height: 100%; display: grid; grid-template-rows: auto minmax(0, 1fr); } .mj .bar h2 { font-size: 22px; white-space: nowrap; overflow: hidden; } .mj .bar h2 small { font-size: 15px; margin-left: 8px; color: var(--main); }
 .mj-stage { position: relative; min-height: 0; overflow: hidden; display: grid; place-items: center; } .mj-table { position: absolute; user-select: none; -webkit-user-select: none; touch-action: manipulation; } .mj-table [role=button] { cursor: pointer; } .mj-table g:focus { outline: none; } .mj-table g:focus-visible { outline: 3px solid var(--good); outline-offset: 1px; }
 .mj-shout { animation: mjpop .22s ease-out; } @keyframes mjpop { from { opacity: 0; } } .mj-last { animation: mjpop .16s ease-out; }

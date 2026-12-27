@@ -5,6 +5,8 @@ import { $, $$, act, press, tick, text, errors, debug, home } from './page.mjs';
 import { legal, view } from '../../js/mahjong/game.js';
 import { decide } from '../../js/mahjong/mind.js';
 import { dice } from '../../js/mahjong/tiles.js';
+import { PALETTE } from '../../js/mahjong/art.js';
+import { rim } from '../../js/mahjong/style.js';
 
 // The page's clock can be moved on, because buttons ignore presses in their first moment. Its timers run at once.
 // The same tiles every time; SEED=n deals others.
@@ -68,5 +70,11 @@ test('a whole game with every button, to the final standings', async () => {
 });
 test('the first screen has the card, and both looks draw', async () => {
   act('back'); assert.ok($('[data-do=mahjong]')); act('looks'); act('theme', '[data-v=idol]'); home(); act('mahjong'); await until(() => $('[data-go=begin]')); go('begin'); assert.ok($('.mj-table').outerHTML.includes('img/')); act('back'); act('back');
+});
+test('beside the camera of a phone held sideways the page has the colour of the table, only while the table is open', async () => {
+  const bare = () => { assert.ok(!$('main.mj')); }, rgb = (c) => [1, 3, 5].map((i) => parseInt(c.slice(i, i + 2), 16)), far = (a, b) => Math.max(...rgb(a).map((x, i) => Math.abs(x - rgb(b)[i]))); home(); bare(); act('mahjong'); await until(() => $('[data-go=begin]')); bare(); go('tai'); bare(); act('back'); go($('[data-go=resume]') ? 'resume' : 'begin'); assert.ok($('#app > main.mj'), text().slice(0, 200)); go('learn'); assert.ok($('body .sheet')); act('shut'); assert.ok(!$('.sheet')); act('back'); bare(); act('back'); bare();
+  const css = [...document.querySelectorAll('style')].map((e) => e.textContent).join('\n'); for (const [look, p] of Object.entries(PALETTE)) {
+    const [, open] = css.match(new RegExp(`\\.theme-${look} body:has\\(main\\.mj\\) \\{ background: (#[0-9a-f]{6}); \\}`)), [, dim] = css.match(new RegExp(`\\.theme-${look} body:has\\(main\\.mj\\):has\\(\\.sheet\\) \\{ background: (#[0-9a-f]{6}); \\}`)); assert.equal(open, rim(p)); assert.ok(far(open, p.felt[1]) <= 12, look); assert.ok(rgb(dim).every((x, i) => x < rgb(open)[i]), look);
+  }
 });
 test('nothing went wrong on the way', () => assert.deepEqual(errors, []));
