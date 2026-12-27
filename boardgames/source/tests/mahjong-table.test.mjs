@@ -66,6 +66,17 @@ test('after declaring, only the drawn tile can go', () => {
 test('buttons for each situation', () => {
   const v = { phase: 'claim', legal: { chi: [2, 3], pon: true, win: true }, ready: [null], seat: 0 }; assert.deepEqual(buttons(v, {}).map((b) => b.go), ['pass', 'askchi', 'pon', 'win']); assert.deepEqual(buttons(v, { chi: true }).map((b) => b.go), ['nochi', 'chi', 'chi']); assert.deepEqual(buttons({ ...v, legal: null }, {}), []);
 });
+test('the yellow side of the compass lies under the letter of whoever plays, the same way at all four sides', () => {
+  const s = table({ hands: ['19m19p19s1234567z147m', ...JUNK.slice(1)] }), people = [0, 1, 2, 3].map((i) => ({ name: '孫尚香', face: '0 0 400 460', bg: '#fff', img: 'x' + i })), near = (a, b) => Math.abs(a - b) < 0.25; for (const theme of ['sanguo', 'idol']) for (const [W, H] of [[740, 340], [667, 331], [932, 430], [740, 430], [1180, 745], [1440, 900]]) {
+    const shapes = []; for (let me = 0; me < 4; me++) for (let off = 0; off < 4; off++) {
+      const v = view(s, me); v.turn = (me + off) % 4; const at = `${theme} ${W}x${H} side ${off}`, svg = drawWide(v, { hint: true, shout: {} }, W, H, people, PALETTE[theme], '東風東局'), all = [...svg.matchAll(/<path class="mj-turn" transform="rotate\((-?\d+) ([\d.]+) ([\d.]+)\)" d="([^"]+)"/g)]; assert.equal(all.length, 1, at); const [, turn, cx, cy, d] = all[0]; assert.equal(+turn, -90 * off + 0, at);
+      // The corners of the shape, turned to where they are seen.
+      const a = (+turn * Math.PI) / 180, pts = [...d.replace(/A[\d.]+ [\d.]+ 0 0 0 /g, 'L').matchAll(/[ML](-?[\d.]+) (-?[\d.]+)/g)].map(([, x, y]) => [+x - cx, +y - cy]).map(([x, y]) => [x * Math.cos(a) - y * Math.sin(a), x * Math.sin(a) + y * Math.cos(a)]); assert.equal(pts.length, 6, at); if (!off) shapes[me] = d; assert.equal(d, shapes[me], at + ' has a shape of its own');
+      const in1 = ([x, y]) => pts.reduce((n, [x1, y1], i) => { const [x2, y2] = pts[(i + 5) % 6]; return n !== (y1 > y !== y2 > y && x < ((x2 - x1) * (y - y1)) / (y2 - y1) + x1); }, false);
+      const word = [...svg.slice(svg.indexOf('mj-turn')).matchAll(/<text x="([\d.]+)" y="([\d.]+)" font-size="([\d.]+)"[^>]*>([東南西北])<\/text>/g)][0]; assert.ok(word, at + ' no letter'); const [, tx, ty, size] = word.map(Number), mid = [tx - cx, ty - cy - size * 0.36], r = size * 0.46; assert.ok(off % 2 ? near(mid[1], 0) : near(mid[0], 0), at); for (const [i, j] of [[-1, -1], [1, -1], [1, 1], [-1, 1]]) assert.ok(in1([mid[0] + i * r, mid[1] + j * r]), `${at}: the letter sticks out of the yellow`);
+    }
+  }
+});
 test('the four-sided table: nothing leaves the window or lies on something else, from the first tile to the last, at every size', () => {
   const people = [0, 1, 2, 3].map((i) => ({ name: '孫尚香', face: '0 0 400 460', bg: '#fff', img: 'x' + i }));
   for (const [W, H] of [[740, 430], [660, 390], [550, 375], [740, 330], [844, 390], [1180, 745]]) {
