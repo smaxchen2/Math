@@ -449,6 +449,23 @@ svg .om { fill: var(--card); stroke: none; }
 .s2b-pad button[data-h="0"] { background: var(--card); color: var(--muted); font-weight: 400; border-style: dashed; }
 
 </style>
+<style>
+html.nblock { overflow: hidden; }
+.nbq, .nbw, .nbtop { display: inline-flex; align-items: center; gap: 6px; }
+.nbq svg, .nbw svg, .nbtop svg { flex: none; }
+.btn.nbq { font-weight: 600; padding: 4px 14px 4px 11px; }
+.btn.nbq[data-on="true"] { background: var(--accent-soft); border-color: var(--accent); }
+.wq .nbq { margin-left: 8px; }
+.gpop .nbw { display: flex; margin: 6px 0 2px; min-height: 42px; padding: 2px 14px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; color: inherit; font: 700 15px/1.3 var(--sans); cursor: pointer; }
+.nbtop { flex: none; padding: 4px 12px 4px 9px; font-weight: 600; border-color: var(--accent); white-space: nowrap; }
+.whob { min-width: 0; }
+.q.nbhit { outline: 4px solid var(--amber); outline-offset: 3px; }
+@media (max-width: 520px) {
+  .topin { gap: 8px; }
+  #themeBtn { flex: none; width: 38px; height: 38px; padding: 0; font-size: 0; line-height: 1; }
+  #themeBtn::before { content: "\25D0"; font-size: 20px; }
+}
+</style>
 </head>
 <body>
 <header class="top"><div class="topin"><a class="brand" href="#s1">小四<i>數學</i></a><button type="button" class="tbtn" id="themeBtn">換成黑板</button></div></header>
@@ -1762,6 +1779,460 @@ if (window.claude && window.claude.hot && window.claude.hot.snapshot) window.cla
 if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude.hot.ready(start); else start((window.claude && window.claude.hot && window.claude.hot.data) || {});
 })();
 
+</script>
+<script>window.NB_PAGE = {"k": "4", "up": "../", "css": "\n.mx { display: inline-flex; align-items: center; vertical-align: middle; margin: 0 .12em; line-height: 1.1; }\n.mw { margin-right: .1em; }\n.fr { display: inline-flex; flex-direction: column; align-items: center; font-size: .86em; }\n.fr > .fn { padding: 0 .28em .04em; border-bottom: 1.5px solid currentColor; }\n.fr > .fd { padding: .04em .28em 0; }\nmark { background: var(--amber-soft); color: inherit; padding: 0 .15em; border-radius: 3px; }\nsvg .ln { stroke: var(--ink); stroke-width: 1.5; fill: none; }\nsvg .lm { stroke: var(--muted); stroke-width: 1; fill: none; }\nsvg .ld { stroke: var(--muted); stroke-width: 1.2; stroke-dasharray: 4 3; fill: none; }\nsvg .lg { stroke: var(--ink); stroke-opacity: .28; stroke-width: .8; fill: none; }\nsvg .la { stroke: var(--accent); stroke-width: 2; fill: none; }\nsvg .lb { stroke: var(--amber); stroke-width: 2; fill: none; }\nsvg .lr { stroke: var(--coral); stroke-width: 2; fill: none; }\nsvg .lr.ld { stroke: var(--coral); stroke-width: 1.5; }\nsvg .lw { stroke-width: 2.6; stroke-linejoin: round; }\nsvg .lk { stroke: var(--ink); stroke-width: 6; stroke-linecap: round; fill: none; }\nsvg .lk.ka { stroke: var(--accent); } svg .lk.kb { stroke: var(--amber); } svg .lk.kc { stroke: var(--coral); }\nsvg .lf { stroke: var(--ink); stroke-width: 1.2; }\nsvg .lf.tal { stroke: var(--accent); } svg .lf.tml { stroke: var(--amber); } svg .lf.trl { stroke: var(--coral); }\nsvg .lax { stroke: var(--coral); stroke-width: 1.6; stroke-dasharray: 7 3 1.5 3; fill: none; }\nsvg .fa { fill: var(--accent-soft); stroke: var(--ink); stroke-width: 1.2; }\nsvg .fb { fill: var(--amber-soft); stroke: var(--ink); stroke-width: 1.2; }\nsvg .fc { fill: var(--coral-soft); stroke: var(--ink); stroke-width: 1.2; }\nsvg .fd { fill: var(--sky-soft); stroke: var(--ink); stroke-width: 1.2; }\nsvg .fw { fill: var(--card); stroke: var(--ink); stroke-width: 1.2; }\nsvg .va { fill: var(--accent); fill-opacity: .22; stroke: var(--accent); stroke-width: 1.6; }\nsvg .vb { fill: var(--amber); fill-opacity: .22; stroke: var(--amber); stroke-width: 1.6; }\nsvg .dot { fill: var(--ink); } svg .dotr { fill: var(--coral); } svg .dota { fill: var(--accent); } svg .dotb { fill: var(--amber); }\nsvg .hd { fill: var(--ink); stroke: none; } svg .hd.ha { fill: var(--accent); } svg .hd.hb { fill: var(--amber); } svg .hd.hr { fill: var(--coral); } svg .hd.hm { fill: var(--muted); }\nsvg text { stroke: none; }\nsvg .t { font-size: 13px; fill: var(--ink); }\nsvg .ts { font-size: 11px; fill: var(--muted); }\nsvg .tb { font-size: 13px; font-weight: 700; fill: var(--ink); }\nsvg .ta { font-size: 13px; font-weight: 700; fill: var(--accent); }\nsvg .tm { font-size: 13px; font-weight: 700; fill: var(--amber); }\nsvg .tr { font-size: 13px; font-weight: 700; fill: var(--coral); }\nsvg .tl { font-size: 15px; font-weight: 700; fill: var(--ink); }\n\ntable.tb { border-collapse: collapse; margin: 0 auto; font-size: 15px; }\ntable.tb th, table.tb td { border: 1.5px solid var(--rule); padding: 5px 10px; text-align: center; }\ntable.tb th { background: var(--sky-soft); font-weight: 600; }\ntable.tb.pv th, table.tb.pv td { padding: 5px 6px; font-size: 13px; min-width: 26px; }\ntable.tb.pv td { font-size: 15px; }\n.vrow { display: flex; flex-wrap: wrap; gap: 14px 22px; justify-content: center; }\n.vcol { display: grid; justify-items: center; gap: 6px; }\n.vl { font-size: 13px; border-radius: 999px; padding: 0 10px; }\n.vl.ok { background: var(--accent-soft); } .vl.no { background: var(--coral-soft); }\n.vertw { display: flex; justify-content: center; }\ntable.vert { border-collapse: collapse; font-family: ui-monospace, \"SF Mono\", Menlo, Consolas, monospace; font-size: 20px; }\ntable.vert td { width: 1.15em; height: 1.5em; text-align: right; padding: 0 2px; }\ntable.vert td.ol { border-top: 2px solid var(--ink); }\ntable.vert.bad { color: var(--coral); }\n.eqs { font-size: 18px; max-width: 22em; margin: 0 auto; }\n.eqs p { margin: 0 0 6px; display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; }\n.eqs .why { font-size: 13px; color: var(--muted); background: var(--paper); border-radius: 999px; padding: 0 10px; }\n\nsvg .p { fill: var(--ink); font-weight: 600; } svg .pr { fill: var(--coral); } svg .pa { fill: var(--accent); } svg .pb { fill: var(--amber); } svg .pm { fill: var(--muted); font-weight: 400; } svg .pw { fill: var(--card); font-weight: 700; } svg .pq { fill: var(--coral); font-weight: 700; }\nsvg .ap { fill: var(--accent); } svg .mp { fill: var(--amber-soft); stroke: var(--amber); stroke-width: 1; } svg .qp { fill: var(--card); stroke: var(--coral); stroke-width: 1.5; stroke-dasharray: 4 3; }\nsvg .fx { fill: none; stroke: var(--coral); stroke-width: 1.4; stroke-dasharray: 4 3; } svg .fg { fill: var(--rule); stroke: var(--ink); stroke-width: 1.2; } svg .fbn { fill: var(--amber-soft); }\nsvg .fl { stroke: var(--ink); stroke-width: 1.3; } svg .fl.pwl { stroke: var(--card); } svg .fl.pql, svg .fl.prl { stroke: var(--coral); } svg .fl.pal { stroke: var(--accent); } svg .fl.pbl { stroke: var(--amber); } svg .fl.pml { stroke: var(--muted); }\nsvg .lk1 { stroke: var(--ink); stroke-width: 2; fill: none; } svg .lrw { stroke: var(--coral); stroke-width: 2.4; fill: none; } svg .ldr { stroke: var(--coral); stroke-width: 1; stroke-dasharray: 3 2; }\nsvg .lhh { stroke: var(--ink); stroke-width: 4; stroke-linecap: round; } svg .lhm { stroke: var(--accent); stroke-width: 2.6; stroke-linecap: round; } svg .dotw { fill: var(--card); }\nsvg .cd { fill: var(--sky-soft); stroke: var(--muted); stroke-width: 1; } svg .cw { fill: var(--card); stroke: var(--muted); stroke-width: 1; } svg .cb { fill: var(--amber-soft); stroke: var(--muted); stroke-width: 1; } svg .cx { fill: var(--rule); stroke: var(--muted); stroke-width: 1; }\n.pz svg, .qp > svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; font-family: var(--sans); }\n.qp { margin: 2px 0 12px; padding: 10px 8px; background: var(--paper); border-radius: 12px; }\n.pzs { display: grid; gap: 10px; counter-reset: pz; margin: 4px 0 8px; }\n.pz { border: 1.5px solid var(--rule); border-radius: 12px; padding: 10px; background: var(--card); min-width: 0; }\n.pzc { display: flex; gap: 8px; align-items: flex-start; margin: 0 0 8px; font-weight: 600; line-height: 1.5; }\n.pzs.nn > .pz { counter-increment: pz; }\n.pzs.nn > .pz > .pzc::before { content: counter(pz); flex: none; width: 24px; height: 24px; margin-top: 1px; border-radius: 50%; background: var(--pc, var(--accent)); color: var(--card); font-size: 14px; display: grid; place-items: center; }\n.pz mark { white-space: nowrap; }\n.sol .ans { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 10px; font-size: 1.15em; margin: 8px 0; padding: 8px 12px; border-radius: 12px; background: var(--accent-soft); }\n.sol .ans::before { content: \"✓ 答案\"; font-size: 13px; background: var(--accent); color: var(--card); border-radius: 999px; padding: 1px 10px; }\n.ex .scene { border-left: 0; padding-left: 0; font-weight: 600; margin-bottom: 8px; }\n.ex .asks > li > p { font-weight: 600; }\n.idea .pzs { margin-top: 0; }\n.idea .pz { background: var(--paper); border: 0; }\n.found { padding: 10px 14px; } .found > summary { min-height: 32px; }\n.found .rule { font-size: 1.12em; font-weight: 700; margin: 4px 0 8px; }\n.found .pz { border: 0; }\n.more { border-top: 1.5px dashed var(--rule); margin-top: 8px; font-size: 15px; color: var(--muted); }\n.more > summary { font-size: 13.5px; min-height: 40px; }\n.more ol { padding-left: 1.4em; margin: 0 0 6px; } .more p { margin: 0 0 6px; } .more .mk { color: var(--ink); font-weight: 600; }\n@media (min-width: 740px) { .ex { max-width: none; } .ex .pzs.nn, .ex .asks { grid-template-columns: repeat(auto-fit, minmax(290px, 1fr)); } .pzc { font-size: 17px; } }\nsvg .lwv { stroke: var(--card); stroke-width: 5; fill: none; }\n.ex .key { border: 2px solid var(--pc, var(--accent)); border-radius: 14px; padding: 10px 12px; margin: 4px 0 10px; background: var(--card); }\n.ex .key .rule { font-size: 1.12em; font-weight: 700; margin: 0 0 8px; }\n.ex .key svg { display: block; width: 100%; height: auto; max-width: 440px; margin: 0 auto; font-family: var(--sans); }\n.more .stp { margin-bottom: 8px; color: var(--ink); }\n.en { font-family: Georgia, \"Times New Roman\", serif; font-size: 1.04em; letter-spacing: .01em; }\nsvg .big { font-size: 20px; font-weight: 700; fill: var(--ink); }\nsvg .biga { font-size: 20px; font-weight: 700; fill: var(--accent); }\nsvg .bigr { font-size: 20px; font-weight: 700; fill: var(--coral); }\nsvg .tw { font-size: 11px; fill: var(--ink); }\n.qfig { display: block; text-align: center; margin: 8px 0 2px; }\n.qfig svg { max-width: 100%; height: auto; }\n.qt .en { display: block; }\nsvg text.en { font-size: 15px; }\nsvg .hn { fill: var(--coral); font-weight: 700; }\nsvg .hk { fill: var(--accent); font-weight: 700; }\n.gw { color: inherit; text-decoration: underline dotted var(--muted); text-decoration-thickness: 1.5px; text-underline-offset: 5px; cursor: pointer; padding: 5px 1px; border-radius: 6px; -webkit-tap-highlight-color: transparent; touch-action: manipulation; }\n.gw.gm { color: var(--sky); font-weight: 700; text-decoration: underline solid var(--sky); }\n.gw.on { background: var(--amber-soft); }\n.gw:focus-visible { outline: 2px solid var(--sky); }\n.qt .en, .wqt .en { line-height: 2.15; }\n.qt .en::after, .wqt .en::after { content: \"👆 點一下單字，看中文\"; display: block; font: 600 13px/1.6 var(--sans); color: var(--sky); letter-spacing: 0; margin-top: 2px; }\n.pas { background: var(--paper); border: 1.5px solid var(--rule); border-radius: 12px; padding: 10px 14px; margin: 0 0 12px; }\n.pas h4 { font-size: 18px; margin: 0 0 6px; } .pas p { margin: 0 0 .5em; } .pas p:last-child { margin-bottom: 0; }\n.pas .en { display: block; line-height: 2.05; }\n.pas table { border-collapse: collapse; width: 100%; margin: 4px 0; } .pas td, .pas th { border: 1.5px solid var(--rule); padding: 4px 8px; text-align: left; line-height: 1.7; } .pas th { background: var(--card); }\n.pas svg { display: block; width: 100%; max-width: 440px; height: auto; margin: 0 auto; }\n.pasr { margin: 0 0 10px; }\n.pas .old { font-family: var(--kai); font-size: 1.14em; line-height: 1.95; }\n.qt u { text-decoration-thickness: 2px; text-underline-offset: 4px; }\n.sol .ans b.al { margin-right: 4px; }\n:host { all: initial; }\n* { box-sizing: border-box; min-width: 0; }\n[hidden] { display: none !important; }\n.ov { position: fixed; top: 0; right: 0; bottom: 0; left: 0; z-index: 65; overflow-y: auto; -webkit-overflow-scrolling: touch; overscroll-behavior: contain; background: var(--paper); color: var(--ink); font: 17px/1.6 var(--sans); -webkit-text-size-adjust: 100%; outline: none; }\n.in { max-width: 860px; min-height: 100%; margin: 0 auto; padding: 0 16px; display: flex; flex-direction: column; }\np { margin: 0; }\nh2, h3 { font-family: var(--kai); line-height: 1.3; margin: 0; }\nbutton { font: inherit; color: inherit; touch-action: manipulation; -webkit-tap-highlight-color: transparent; }\n:focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 8px; }\n.b { display: inline-flex; align-items: center; justify-content: center; gap: 6px; border: 1.5px solid var(--ink); background: var(--card); color: var(--ink); border-radius: 999px; min-height: 44px; padding: 4px 16px; font: 600 16px/1.3 var(--sans); cursor: pointer; white-space: nowrap; }\n.b.pri { background: var(--ink); color: var(--paper); }\n.b.del { border-color: var(--coral); color: var(--coral); }\n.b.no { border-color: var(--coral); }\n.b.big { flex: 1; min-height: 52px; font-size: 18px; }\n.hd { position: sticky; top: 0; z-index: 3; display: flex; align-items: center; gap: 8px; min-height: 60px; padding: 8px 0; background: var(--paper); }\n.hd h2 { flex: 1; font-size: 22px; overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.saved { color: var(--accent); font-size: 14px; font-weight: 600; }\n\n.subs { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 6px; margin: 2px 0 12px; }\n.subs.n7 { grid-template-columns: repeat(4, minmax(0, 1fr)); }\n.subs button { min-height: 42px; padding: 2px 4px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--card); font-size: 16px; font-weight: 600; cursor: pointer; white-space: nowrap; }\n.subs button small { margin-left: 5px; font-size: 14px; font-weight: 400; color: var(--muted); font-variant-numeric: tabular-nums; }\n.subs button[aria-pressed=\"true\"], .seg button[aria-pressed=\"true\"] { background: var(--accent); border-color: var(--accent); color: var(--paper); }\n.subs button[aria-pressed=\"true\"] small { color: inherit; }\n.seg { display: grid; grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); gap: 6px; margin: 2px 0 8px; }\n.seg button { min-height: 46px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--card); font: 700 18px/1.2 var(--kai); cursor: pointer; }\n\n.go { display: flex; align-items: center; justify-content: center; gap: 12px; width: 100%; min-height: 56px; margin: 0 0 6px; border: 0; border-radius: 16px; background: var(--accent); color: var(--paper); font: 700 21px/1.2 var(--kai); cursor: pointer; }\n.go small { font: 600 15px/1.2 var(--sans); }\n.allok { margin: 6px 0; font-weight: 700; color: var(--accent); }\nh3 { display: flex; align-items: baseline; gap: 8px; font-size: 20px; margin: 14px 0 6px; }\nh3 small { font: 400 14px/1.4 var(--sans); color: var(--muted); }\n.rows { display: grid; gap: 8px; }\n.row { display: grid; align-items: center; gap: 2px 10px; width: 100%; min-height: 52px; padding: 8px 12px; text-align: left; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--card); cursor: pointer; }\n.row.w { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr) auto; }\n.row.w b { font: 700 20px/1.35 var(--kai); overflow-wrap: anywhere; }\n.row.w b.en, .big.en { font-family: Georgia, \"Times New Roman\", serif; }\n.row.w span { overflow-wrap: anywhere; line-height: 1.4; }\n.row.q { grid-template-columns: minmax(0, 1fr) auto; }\n.row.q .tx { grid-column: 1; line-height: 1.45; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; overflow-wrap: anywhere; }\n.row.q small { grid-column: 1; font-size: 14px; line-height: 1.4; color: var(--muted); overflow: hidden; text-overflow: ellipsis; white-space: nowrap; }\n.row.q .tg { grid-column: 2; grid-row: 1; }\n.row.q .thb { grid-column: 1; width: 92px; height: 62px; border-radius: 8px; overflow: hidden; background: var(--paper); font-size: 12px; color: var(--muted); }\n.thb img { width: 100%; height: 100%; object-fit: cover; display: block; }\n.tg { font-style: normal; font-size: 13px; font-weight: 700; line-height: 1.7; border-radius: 999px; padding: 0 9px; white-space: nowrap; background: var(--accent-soft); color: var(--ink); }\n.tg.tc { background: var(--coral-soft); } .tg.te { background: var(--sky-soft); } .tg.ts { background: var(--amber-soft); } .tg.th, .tg.to { background: var(--rule); }\n.find { width: 100%; min-height: 46px; margin: 0 0 10px; padding: 4px 14px; border: 1.5px solid var(--rule); border-radius: 12px; background: var(--card); color: var(--ink); font: 17px/1.4 var(--sans); -webkit-appearance: none; appearance: none; }\n.done { margin: 18px 0 0; }\n.done summary { min-height: 46px; display: flex; align-items: center; cursor: pointer; color: var(--muted); font-weight: 600; }\n.done .rows { margin-bottom: 10px; }\n.done .row { background: transparent; }\n.none { padding: 18px 0; text-align: center; color: var(--muted); }\n.none svg { display: block; margin: 0 auto 10px; max-width: 100%; }\n.none b { font: 700 21px/1.4 var(--kai); color: var(--ink); }\n.none ul { list-style: none; margin: 8px 0 0; padding: 0; line-height: 1.9; }\n.body { padding-bottom: 32px; }\n\n.form { display: flex; flex-direction: column; flex: 1; }\n.fl { display: block; margin: 0 0 10px; }\n.fl > span { display: block; font-weight: 700; font-size: 16px; margin-bottom: 3px; }\n.fl input, .fl textarea { display: block; width: 100%; padding: 9px 12px; border: 1.5px solid var(--muted); border-radius: 12px; background: var(--card); color: var(--ink); font: 18px/1.45 var(--sans); resize: vertical; -webkit-appearance: none; appearance: none; }\n.fl ::placeholder { color: var(--muted); opacity: .75; }\n.phs { display: flex; flex-wrap: wrap; gap: 8px; margin: 0 0 10px; }\n.ph { cursor: pointer; }\n.form:not(.item) .ph { border-color: var(--accent); background: var(--accent-soft); }\n.pic { margin: 0 0 10px; color: var(--muted); font-size: 15px; }\n.pic img { display: block; max-width: 100%; max-height: 38vh; border-radius: 12px; border: 1.5px solid var(--rule); }\n.msg { min-height: 1.5em; color: var(--coral); font-weight: 600; font-size: 15px; }\n.bar { position: sticky; bottom: 0; z-index: 2; display: flex; flex-wrap: wrap; align-items: center; gap: 8px; margin-top: auto; padding: 10px 0 calc(12px + env(safe-area-inset-bottom)); background: var(--paper); }\n.at { margin: 0 0 8px; color: var(--muted); font-size: 15px; } .at .tg { margin-right: 8px; }\n.exs { margin: 0 0 10px; font: 18px/1.5 Georgia, \"Times New Roman\", serif; } .exs b { display: block; font: 700 16px/1.6 var(--sans); }\n.solw > summary { min-height: 46px; display: flex; align-items: center; cursor: pointer; font-weight: 700; color: var(--accent); }\n.snap { margin: 0 0 12px; padding: 12px 14px; background: var(--card); border: 1.5px solid var(--rule); border-radius: 14px; overflow-x: auto; }\n.snap > :last-child { margin-bottom: 0; }\n\n.prog { height: 8px; margin: 0 0 12px; border-radius: 999px; background: var(--rule); overflow: hidden; } .prog i { display: block; height: 100%; width: 0; background: var(--accent); }\n.card { padding: 14px 16px; background: var(--card); border: 1.5px solid var(--rule); border-radius: 18px; box-shadow: var(--shadow); }\n.card .snap { border: 0; padding: 0; margin: 0 0 8px; }\n.card.cw { text-align: center; padding: 18px 16px 24px; }\n.big { font: 700 34px/1.3 var(--kai); overflow-wrap: anywhere; } .card .big { margin: 22px 0 14px; } .card .exs { color: var(--muted); }\n.qtx { font-size: 19px; white-space: pre-wrap; overflow-wrap: anywhere; }\n.rev { margin-top: 12px; padding-top: 12px; border-top: 2px dashed var(--rule); }\n.zh { font: 700 28px/1.35 var(--kai); color: var(--accent); overflow-wrap: anywhere; }\n.mine { margin: 0 0 12px; padding: 8px 12px; border-radius: 12px; background: var(--amber-soft); white-space: pre-wrap; overflow-wrap: anywhere; text-align: left; } .cw .mine { margin-top: 12px; } .mine b { display: block; font-size: 14px; }\n.end { padding: 40px 0; text-align: center; } .end p { margin: 0 0 18px; }\n.toast { position: fixed; left: 50%; bottom: calc(18px + env(safe-area-inset-bottom)); z-index: 70; transform: translateX(-50%); display: flex; flex-wrap: wrap; align-items: center; gap: 4px 12px; width: max-content; max-width: calc(100vw - 24px); padding: 8px 16px; border-radius: 16px; background: var(--ink); color: var(--paper); font: 600 16px/1.4 var(--sans); box-shadow: 0 8px 24px rgba(0, 0, 0, .3); }\n.toast button { min-height: 40px; padding: 2px 12px; border: 1.5px solid currentColor; border-radius: 999px; background: transparent; font-weight: 700; cursor: pointer; }\n.ov:not([hidden]) + .toast { bottom: calc(86px + env(safe-area-inset-bottom)); }\n@media (min-width: 740px) {\n  .ov { font-size: 18px; } .in { padding: 0 28px; } .hd h2 { font-size: 28px; }\n  .subs.n7 { grid-template-columns: repeat(7, minmax(0, 1fr)); }\n  .rows { grid-template-columns: minmax(0, 1fr) minmax(0, 1fr); } .big { font-size: 44px; }\n}\n@media (max-width: 380px) { .in { padding: 0 12px; } .hd h2 { font-size: 19px; } .b { padding: 4px 13px; } .subs button { font-size: 15px; } .subs button small { margin-left: 3px; } }\n\n.snap .qt, .snap p { margin: 0 0 8px; } .snap ol.opts { counter-reset: o; list-style: none; margin: 8px 0 0; padding: 0; display: grid; gap: 6px; }\n.snap ol.opts > li { counter-increment: o; display: flex; gap: 9px; align-items: flex-start; line-height: 1.5; } .snap ol.opts > li::before { content: counter(o, upper-alpha); flex: none; width: 25px; height: 25px; border-radius: 50%; border: 1.5px solid currentColor; display: grid; place-items: center; font: 700 13px/1 var(--sans); }\n.snap ol.opts .en { display: inline; line-height: 1.8; } .snap .qt .en::after { content: none !important; }\n.snap details > summary { cursor: pointer; min-height: 40px; display: flex; align-items: center; color: var(--muted); font-size: 15px; }\n.lab { font-weight: 700; } .tran { margin-bottom: 10px; }\n.snap .blk { display: flex; flex-wrap: wrap; align-items: center; gap: 4px 8px; margin: 0 0 6px; } .snap .blk i { flex: none; width: 74px; height: 1.5em; border-bottom: 2px solid var(--muted); }\n.form:not(.item) .pic img { max-height: 22vh; }\n"};</script>
+<script>
+/* 筆記本：不會的題目和單字，每一科都能記，之後拿出來複習。說明在 math-site/README.md。
+   build_site.py（notebook.py）把這一段接在每個練習頁和首頁的最後面；共用核心（head.js、tail.js）不用改。
+   window.NB_PAGE = { k: 這一頁在記錄裡的名字（'5'、'imc3'、'wego'，首頁是 ''）, up: 回首頁的路徑, css: 筆記本自己的樣式 } */
+(() => {
+'use strict';
+const C = window.NB_PAGE, KEY = 'math-notes-v1', PK = 'math-people-v1';
+if (!C || !document.body.attachShadow || window.APP_CONFIG || window.MATH_PLAIN_STORE) return;
+const SUBS = [['m', '數學'], ['c', '國文'], ['e', '英文'], ['s', '自然'], ['h', '社會'], ['o', '其他']], SN = Object.fromEntries(SUBS);
+const $ = (s, r = document) => r.querySelector(s), $$ = (s, r = document) => [...r.querySelectorAll(s)];
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const isObj = x => !!x && typeof x === 'object' && !Array.isArray(x);
+const num0 = x => (typeof x === 'number' && isFinite(x) && x > 0 ? x : 0);
+const cut = (s, n) => Array.from(String(s == null ? '' : s).replace(/[\u0000-\u0008\u000b-\u001f\u007f]/g, '')).slice(0, n).join('');
+const ICON = '<svg viewBox="0 0 24 24" width="18" height="18" aria-hidden="true" fill="none" stroke="currentColor" stroke-width="2" stroke-linecap="round" stroke-linejoin="round"><path d="M7 3h11a1.5 1.5 0 0 1 1.5 1.5v15A1.5 1.5 0 0 1 18 21H7z"/><path d="M4.5 7H8M4.5 12H8M4.5 17H8M12 8h4M12 12h4"/></svg>';
+
+/* ------------------------------------------------------------ 存放
+   文字：localStorage math-notes-v1 = { v: 1, n: { 使用者 id: [ 一筆, … ] } }
+     一筆 = { id, k: 'q' 題目｜'w' 單字, sub: 科目, t: 記下的時間, m: 最後改的時間, ok: 會了, r: 複習幾次, l: 最後複習,
+              pg/qid/at: 從哪一頁哪一題來（自己加的沒有）, s: 題目, w: 單字, zh: 意思, ex: 例句, n: 我的筆記, p: 有照片 }；刪掉的只留 { id, x, m }
+   照片和題目的圖：IndexedDB math-notes，鍵是「使用者/筆記/p」（照片）和「…/s」（題目、解法的畫面），不佔 localStorage 的空間 */
+let mem = null;
+const lsGet = k => { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } };
+const SUBK = new Set(SUBS.map(s => s[0]));
+function clean(x) {
+  if (!isObj(x) || !/^n[a-z0-9]{4,30}$/.test(x.id)) return null;
+  if (num0(x.x)) return { id: x.id, x: num0(x.x), m: num0(x.m) || num0(x.x) };
+  const o = { id: x.id, k: x.k === 'w' ? 'w' : 'q', sub: SUBK.has(x.sub) ? x.sub : 'o', t: num0(x.t), m: num0(x.m), ok: x.ok === true, r: num0(x.r), l: num0(x.l) };
+  if (/^[a-z0-9]{1,8}$/.test(x.pg || '') && /^[a-z0-9-]{4,12}-\d{1,3}$/i.test(x.qid || '')) { o.pg = x.pg; o.qid = x.qid; }
+  [['at', 60], ['s', 800], ['w', 80], ['zh', 160], ['ex', 240], ['n', 1500]].forEach(([k, n]) => { if (x[k]) o[k] = cut(x[k], n); });
+  if (x.p) o.p = 1;
+  return o;
+}
+function all() {
+  const j = mem || lsGet(KEY), o = { v: 1, n: {} };
+  if (isObj(j) && isObj(j.n)) for (const p in j.n) if (/^p[a-z0-9]{1,16}$/.test(p) && Array.isArray(j.n[p])) o.n[p] = j.n[p].map(clean).filter(Boolean);
+  return o;
+}
+function put(j) {
+  try { localStorage.setItem(KEY, JSON.stringify(j)); if (localStorage.getItem(KEY) !== null) { mem = null; return true; } } catch (e) { /* 存不進去：下面先留在這一頁 */ }
+  mem = j; return false;
+}
+const list = pid => (all().n[pid] || []).filter(x => !x.x);
+const find = (pid, id) => list(pid).find(x => x.id === id) || null;
+/* 每次都先讀最新的再改，兩個分頁同時開著也不會互相蓋掉 */
+function change(pid, fn) { const j = all(), a = j.n[pid] || (j.n[pid] = []); fn(a, j); const ok = put(j); push(pid); return ok; }
+function edit(pid, id, patch) { return change(pid, a => { const i = a.findIndex(x => x.id === id && !x.x); if (i >= 0) a[i] = clean(Object.assign({}, a[i], patch, { m: Date.now() })); }); }
+function add(pid, x) { x.id = 'n' + Date.now().toString(36) + Math.floor(Math.random() * 1679616).toString(36); x.t = x.m = Date.now(); const ok = change(pid, a => { a.push(clean(x)); }); return { id: x.id, ok }; }
+function drop(pid, id) { const t = Date.now(); change(pid, a => { const i = a.findIndex(x => x.id === id); if (i >= 0) a[i] = { id, x: t, m: t }; }); idb('del', pid + '/' + id + '/p'); idb('del', pid + '/' + id + '/s'); if (R.db) remote(pid, id).then(d => d && d.delete && d.delete().catch(() => {})).catch(() => {}); }
+
+let dbp = null;
+function idb(op, k, v) {
+  if (!dbp) dbp = new Promise(res => { try { const q = indexedDB.open('math-notes', 1); q.onupgradeneeded = () => q.result.createObjectStore('x'); q.onsuccess = () => res(q.result); q.onerror = q.onblocked = () => res(null); } catch (e) { res(null); } });
+  return dbp.then(d => new Promise(res => {
+    if (!d) return res(op === 'put' ? false : null);
+    try {
+      const tx = d.transaction('x', op === 'get' || op === 'keys' ? 'readonly' : 'readwrite'), s = tx.objectStore('x');
+      const q = op === 'get' ? s.get(k) : op === 'keys' ? s.getAllKeys() : op === 'del' ? s.delete(k) : s.put(v, k);
+      if (op === 'put') { tx.oncomplete = () => res(true); tx.onerror = tx.onabort = () => res(false); } else { q.onsuccess = () => res(q.result === undefined ? null : q.result); q.onerror = () => res(null); }
+    } catch (e) { res(op === 'put' ? false : null); }
+  }));
+}
+const PIC = /^data:image\/(jpeg|png|webp);base64,[A-Za-z0-9+/=]+$/;
+const okX = (k, v) => /^p[a-z0-9]{1,16}\/n[a-z0-9]{4,30}\/[ps]$/.test(k) && (k.endsWith('/p') ? typeof v === 'string' && v.length < 4e6 && PIC.test(v) : isObj(v) && typeof v.f === 'string' && typeof v.b === 'string' && v.f.length + v.b.length < 4e5);
+
+/* 現在練習的人：練習頁右上角顯示誰就是誰；首頁看共用名單 */
+function people() { const j = lsGet(PK); return isObj(j) && Array.isArray(j.pf) ? { cur: j.cur, pf: j.pf.filter(p => isObj(p) && /^p[a-z0-9]{1,16}$/.test(p.id) && typeof p.name === 'string') } : { cur: '', pf: [] }; }
+function me() {
+  const P = people(), pf = P.pf.filter(p => !p.x && p.name), el = $('#whoBtn .wn'), nm = el ? el.textContent : '';
+  return (nm && pf.find(p => p.name === nm)) || pf.find(p => p.id === P.cur) || pf[0] || { id: 'p1', name: nm || '小朋友', c: 0 };
+}
+/* 刪掉的使用者，筆記本也一起刪；沒有主人的照片和圖也清掉 */
+function sweep() {
+  const gone = people().pf.filter(p => p.x).map(p => p.id), j = all();
+  if (gone.some(p => j.n[p])) { gone.forEach(p => { delete j.n[p]; }); put(j); }
+  if (!lsGet(KEY)) return;
+  idb('keys').then(ks => { if (!ks || !ks.length) return; const have = new Set(), n = all().n; for (const p in n) n[p].forEach(x => { if (!x.x) have.add(p + '/' + x.id); }); ks.forEach(k => { if (!have.has(String(k).replace(/\/[ps]$/, ''))) idb('del', k); }); });
+}
+
+/* ------------------------------------------------------------ 在 Claude 的網頁裡：文字和題目的圖另外存一份到登入的帳號（一般網站沒有這一段） */
+const R = { db: null, base: '', timer: {}, busy: {}, seen: {} };
+const remote = async (pid, id) => R.db ? R.db.doc(R.base + 'nsnap-' + pid + '-' + id) : null;
+async function connect() {
+  const c = window.claude; if (!c || typeof c.use !== 'function') return;
+  try { const u = await c.use('user'), id = u ? await u.id() : null, db = id ? await c.use('db') : null; if (!db) return; R.db = db; R.base = 'data/users/' + id + '/'; pullAll(); setTimeout(pullAll, 6000); } catch (e) { /* 沒登入：只存在這台裝置 */ }
+}
+function pullAll() { const p = people().pf.filter(x => !x.x).map(x => x.id); [...new Set(p.concat(me().id))].forEach(id => { if (!R.seen[id]) sync(id); }); }
+function merge(pid, theirs) {
+  let ch = false; const j = all(), a = j.n[pid] || (j.n[pid] = []);
+  (Array.isArray(theirs) ? theirs : []).map(clean).filter(Boolean).forEach(b => { const i = a.findIndex(x => x.id === b.id); if (i < 0) { a.push(b); ch = true; } else if (b.m > a[i].m) { a[i] = b; ch = true; } });
+  if (ch) { put(j); refresh(); }
+}
+function push(pid) { if (!R.db) return; clearTimeout(R.timer[pid]); R.timer[pid] = setTimeout(() => sync(pid), 1200); }
+async function sync(pid) {
+  if (!R.db || R.busy[pid]) { if (R.db) push(pid); return; }
+  R.busy[pid] = true;
+  try {
+    const ref = R.db.doc(R.base + 'note-' + pid), s = await ref.get(), sure = !(s.metadata && s.metadata.fromCache), was = s.exists ? s.data() : null;
+    if (was) merge(pid, was.i);
+    if (sure) { R.seen[pid] = true; const old = Date.now() - 180 * 864e5, mine = (all().n[pid] || []).filter(x => !x.x || x.x > old); if (mine.length && JSON.stringify(mine) !== JSON.stringify(was && was.i)) await ref.set({ v: 1, i: JSON.parse(JSON.stringify(mine)) }); }
+  } catch (e) { setTimeout(() => push(pid), 30000); }
+  R.busy[pid] = false;
+}
+
+/* ------------------------------------------------------------ 從練習頁把題目記下來 */
+/* 純文字：直式分數寫成 1/2、3又1/2 */
+function txt(n) {
+  if (n.nodeType === 3) return n.data; if (n.nodeType !== 1) return '';
+  if (n.localName === 'br') return ' '; if (/^(svg|details|style|script)$/.test(n.localName)) return '';
+  const kids = e => [...e.childNodes].map(txt).join('');
+  if (n.classList.contains('fr')) return kids($('.fn', n)) + '/' + kids($('.fd', n));
+  if (n.classList.contains('mw')) return kids(n) + '又';
+  return kids(n);
+}
+const flat = n => (n ? txt(n).replace(/\s+/g, ' ').trim() : '');
+function subjectOf(qid) {
+  if (C.k !== 'wego') return 'm';
+  const s = /^s([123])-/.exec(qid); if (s) return { 1: 'm', 2: 'e', 3: 'c' }[s[1]];
+  const k = (qid[4] || '').toLowerCase(); return 'mces'.includes(k) ? k : 'o';
+}
+function pageName() { const b = $('.brand'); return b ? flat(b) : ''; }
+function grab(q) {
+  const id = q.dataset.q, c = q.cloneNode(true), lis = $('.lis', c);
+  const us = window['G' + C.k + '_UNITS'] || [], u = us.find(x => x.id === id.replace(/-\d+$/, ''));
+  $$('.lsh, .lbt, .lmsg, .ob, .qa, .mark, .tick, script, style', c).forEach(x => x.remove());
+  $$('[id]', c).forEach(x => x.removeAttribute('id'));
+  let f = '', b = '', os = [], labs = [];
+  $$('.bl > .b', c).forEach(e => {          // 要回答的格子：名稱、單位、選項（算式題的算式就寫在這裡）
+    const la = $('label, .blab', e), un = $('.bu', e), cb = $$('.ch .cb', e), ow = $$('.ow p > .en', c); if (la) labs.push(flat(la));
+    if (cb.length) { const t = cb.map(flat); os = os.concat(t); if (t.some(Boolean)) f += (la ? '<p class="blk">' + la.innerHTML + '</p>' : '') + '<ol class="opts">' + cb.map((x, i) => '<li>' + (ow.length === cb.length ? ow[i].outerHTML : '<span>' + x.innerHTML + '</span>') + '</li>').join('') + '</ol>'; }
+    else if (la) f += '<p class="blk">' + la.innerHTML + '<i></i>' + (un ? un.innerHTML : '') + '</p>';
+  });
+  f = [...c.children].filter(x => x.matches('.pas, .pasr, .qt, .qp')).map(x => x.outerHTML).join('') + f;
+  if (lis) { const t = $('.tran', lis); if (t) b = '<div class="tran"><p class="lab">聽力原文</p>' + $$('p', t).map(p => p.outerHTML).join('') + '</div>'; }
+  const sol = $('.sol', c); if (sol) b += [...sol.children].filter(x => x.localName !== 'summary').map(x => x.outerHTML).join('');
+  const s = (lis ? '聽力題　' + os.join('／') : flat($('.qt', c)) + (labs.some(Boolean) && flat($('.qt', c)).length < 24 ? '　' + labs.filter(Boolean).join('、') : '')) || flat($('.qh', c));
+  return { note: { k: 'q', sub: subjectOf(id), pg: C.k, qid: id, at: [pageName(), u ? String(u.title).replace(/[{}]/g, '') : '', flat($('.qn', q))].filter(Boolean).join('　'), s }, snap: { f, b } };
+}
+function noteQ(id) {
+  const p = me(), had = list(p.id).find(x => x.qid === id && x.pg === C.k); if (had) return open('item', had.id);
+  const q = $('.q[data-q="' + id + '"]'); let g = q && grab(q);
+  if (!g) { const w = $('.wqt[data-src="' + id + '"]'); if (!w) return; g = { note: { k: 'q', sub: subjectOf(id), pg: C.k, qid: id, at: pageName(), s: flat(w) }, snap: null }; }
+  const r = add(p.id, g.note);
+  if (g.snap && okX(p.id + '/' + r.id + '/s', g.snap)) { idb('put', p.id + '/' + r.id + '/s', g.snap); if (R.db) remote(p.id, r.id).then(d => d.set(g.snap)).catch(() => {}); }
+  marks(); toast(r.ok ? '記到筆記本了' : '先記著，但這個瀏覽器不讓網頁存資料，關掉就會不見', [['寫筆記', 'item', r.id], ['取消', 'undo', r.id]]);
+}
+const KEEP = /^(I|Mr|Mrs|Ms|Dr|(Sun|Mon|Tues|Wednes|Thurs|Fri|Satur)day|January|February|March|April|May|June|July|August|September|October|November|December|English|Chinese|Taiwan|Taipei|Japan|Japanese|America|American)\b/;
+function wordOf(a) {
+  let w = a.textContent.trim(); const en = a.closest('.en'), before = a.previousSibling ? a.previousSibling.textContent : '';
+  if ((!a.previousSibling || /[.?!:"“]\s*$/.test(before)) && /^[A-Z][a-z]/.test(w) && !KEEP.test(w) && !/名|人名/.test(a.dataset.g || '')) w = w[0].toLowerCase() + w.slice(1);
+  return { k: 'w', sub: 'e', w, zh: (a.dataset.g || '') + (a.dataset.n ? '（' + a.dataset.n + '）' : ''), ex: en && flat(en).length > w.length + 3 ? flat(en) : '' };
+}
+const sameWord = (pid, w) => list(pid).find(x => x.k === 'w' && x.w && x.w.toLowerCase() === w.toLowerCase());
+function noteW(a) {
+  const x = wordOf(a), p = me(), had = sameWord(p.id, x.w); if (had) return open('item', had.id);
+  const r = add(p.id, x); refresh(); toast('「' + x.w + '」記到筆記本了', [['寫筆記', 'item', r.id], ['取消', 'undo', r.id]]);
+}
+
+/* ------------------------------------------------------------ 練習頁上的按鈕 */
+let lastW = null;
+const btnQ = id => { const b = document.createElement('button'); b.type = 'button'; b.className = 'btn nbq'; b.dataset.nbq = id; b.innerHTML = ICON + '<span></span>'; return b; };
+function dress(r) {
+  $$('.q[data-q]:not(.oq)', r).forEach(q => { const c = $('.qa .chk', q); if (c && !$('.nbq', q)) c.after(btnQ(q.dataset.q)); });
+  $$('.wq', r).forEach(li => { const a = $('a[data-goq]', li); if (a && !$('.nbq', li)) a.after(btnQ(a.dataset.goq)); });
+}
+function marks() {
+  const on = new Set(list(me().id).filter(x => x.pg === C.k).map(x => x.qid));
+  $$('.nbq').forEach(b => { const y = on.has(b.dataset.nbq); if (b.dataset.on !== String(y)) { b.dataset.on = String(y); b.lastChild.textContent = y ? '已在筆記本' : '記到筆記本'; } });
+}
+function popBtn(a) {
+  const box = $('#gpop'); lastW = a; if (!box || box.hidden || $('.nbw', box)) return;
+  const b = document.createElement('button'); b.type = 'button'; b.className = 'nbw'; b.innerHTML = ICON + '<span></span>'; box.append(b); wLabel(b);
+  const r = box.getBoundingClientRect(), over = r.right - ((document.documentElement.clientWidth || 360) - 8);
+  if (over > 0) { const d = Math.min(over, r.left - 8); if (d > 0) { box.style.left = (parseFloat(box.style.left) - d) + 'px'; box.style.setProperty('--ax', (parseFloat(box.style.getPropertyValue('--ax')) + d) + 'px'); } }
+}
+function wLabel(b) { b.lastChild.textContent = sameWord(me().id, wordOf(lastW).w) ? '已在筆記本' : '記到筆記本'; }
+function homeCard() {
+  const w = $('#who'); if (!w) return; let c = $('#nbcard');
+  if (!c) { c = document.createElement('section'); c.id = 'nbcard'; c.className = 'nbcard'; w.after(c); }
+  const p = me(), xs = list(p.id), n = xs.filter(x => !x.ok).length;
+  const by = SUBS.map(([k, t]) => [t, xs.filter(x => x.sub === k).length]).filter(x => x[1]).map(x => x[0] + ' ' + x[1]).join('　');
+  c.innerHTML = '<button type="button" class="nbopen" data-nb="list"><span class="num" aria-hidden="true">筆</span><span><b>' + esc(p.name) + '的筆記本</b><small>' + (xs.length ? esc(by) : '不會的題目和單字都記在這裡，每一科都可以') + '</small></span><span class="go" aria-hidden="true">→</span></button>'
+    + '<div>' + (n ? '<button type="button" data-nb="review">複習 ' + n + ' 筆</button>' : '') + '<button type="button" data-nb="add">＋ 記一筆</button></div>';
+}
+function refresh() { marks(); homeCard(); const b = $('#gpop .nbw'); if (b && lastW) wLabel(b); if (!ov.hidden && V.view === 'list') paintBody(); }
+
+/* ------------------------------------------------------------ 筆記本的畫面（放在 shadow root，和頁面的樣式互不影響） */
+const host = document.createElement('div'); host.id = 'nb'; document.body.append(host);
+const root = host.attachShadow({ mode: 'open' });
+root.innerHTML = '<style></style><div class="ov" role="dialog" aria-modal="true" aria-labelledby="nbt" tabindex="-1" hidden><div class="in"></div></div><div class="toast" role="status" hidden></div>';
+root.firstChild.textContent = C.css || '';
+const ov = $('.ov', root), box = $('.in', root), tst = $('.toast', root);
+let V = { view: 'list', sub: '', find: '' }, tt = 0, saveT = 0;
+
+function toast(s, acts) {
+  clearTimeout(tt); tst.innerHTML = '<span>' + esc(s) + '</span>' + (acts || []).map(a => '<button type="button" data-a="' + a[1] + '" data-id="' + a[2] + '">' + a[0] + '</button>').join('');
+  tst.hidden = false; tt = setTimeout(() => { tst.hidden = true; }, acts ? 6000 : 3000);
+}
+const ALLOW = new Set('span p div br b i u em strong mark small sub sup ol ul li table thead tbody tr td th h4 details summary a svg g path line rect circle ellipse polygon polyline text tspan title wbr'.split(' '));
+const ATTR = /^(class|style|role|tabindex|lang|colspan|rowspan|data-g|data-n|aria-label|aria-hidden|viewbox|preserveaspectratio|x|y|dx|dy|x1|x2|y1|y2|cx|cy|r|rx|ry|d|points|width|height|transform|text-anchor|font-size|font-weight|fill|fill-opacity|stroke|stroke-width|stroke-dasharray|stroke-linecap|opacity)$/i;
+/* 存起來的題目畫面可能從備份檔來：只留得下圖和字，其他標籤和屬性都拿掉 */
+function safe(h) {
+  const b = new DOMParser().parseFromString(String(h), 'text/html').body, f = document.createDocumentFragment();
+  (function walk(n) { [...n.children].forEach(c => { if (!ALLOW.has(c.localName)) return c.remove(); [...c.attributes].forEach(a => { if (!ATTR.test(a.name) || /url\s*\(|@|\\|javascript:/i.test(a.value)) c.removeAttribute(a.name); }); walk(c); }); })(b);
+  f.append(...b.childNodes); return f;
+}
+async function snapOf(pid, x) {
+  let s = await idb('get', pid + '/' + x.id + '/s');
+  if (!s && x.qid && R.db) { try { const d = await (await remote(pid, x.id)).get(); if (d.exists && okX(pid + '/' + x.id + '/s', d.data())) { s = d.data(); idb('put', pid + '/' + x.id + '/s', { f: s.f, b: s.b }); } } catch (e) { /* 沒有就只顯示文字 */ } }
+  if (!s && x.qid && x.pg === C.k) { const q = $('.q[data-q="' + x.qid + '"]'); if (q) s = grab(q).snap; }
+  return s && okX(pid + '/' + x.id + '/s', s) ? s : null;
+}
+/* 把題目的畫面、解法、照片放進有 data-f、data-b、data-p 的格子 */
+function fill() {
+  const pid = me().id;
+  $$('[data-f]', box).forEach(el => { const x = find(pid, el.dataset.f); if (!x) return; snapOf(pid, x).then(s => { if (s && s.f && el.isConnected) { el.textContent = ''; el.append(safe(s.f)); el.classList.add('full'); } }); });
+  $$('[data-b]', box).forEach(el => { const x = find(pid, el.dataset.b); if (!x) return; snapOf(pid, x).then(s => { if (!el.isConnected) return; if (s && s.b) { el.textContent = ''; el.append(safe(s.b)); } else { const d = el.closest('.solw'); if (d) d.hidden = true; } }); });
+  $$('[data-p]', box).forEach(el => { idb('get', pid + '/' + el.dataset.p + '/p').then(s => { if (!el.isConnected) return; if (s && PIC.test(s)) { const i = new Image(); i.alt = '拍下來的題目'; i.src = s; el.textContent = ''; el.append(i); } else el.textContent = '照片不在這台裝置'; }); });
+}
+
+const hd = (t, l, r) => '<header class="hd">' + (l || '') + '<h2 id="nbt">' + t + '</h2>' + (r || '') + '</header>';
+const CLOSE = '<button type="button" class="b" data-a="close">關閉</button>', BACK = '<button type="button" class="b" data-a="list">← 筆記本</button>';
+const tag = x => '<i class="tg t' + x.sub + '">' + SN[x.sub] + '</i>';
+const chips = (cur, a, n) => '<div class="subs' + (n ? ' n7' : '') + '" role="group" aria-label="科目">' + (n ? [['', '全部']] : []).concat(SUBS).map(([k, t]) => '<button type="button" data-a="' + a + '" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + t + (n ? '<small>' + n(k) + '</small>' : '') + '</button>').join('') + '</div>';
+const area = (k, label, v, ph, rows) => '<label class="fl"><span>' + label + '</span><textarea data-f0="' + k + '" rows="' + rows + '" placeholder="' + ph + '">' + esc(v) + '</textarea></label>';
+const line = (k, label, v, ph, en) => '<label class="fl"><span>' + label + '</span><input type="text" data-f0="' + k + '" value="' + esc(v) + '" placeholder="' + ph + '" autocomplete="off"' + (en ? ' autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"' : '') + '></label>';
+const photo = (has, t) => '<label class="b ph">' + (has ? '換一張照片' : t || '加照片') + '<input type="file" accept="image/*" hidden></label>' + (has ? '<button type="button" class="b" data-a="nopic">拿掉照片</button>' : '');
+
+/* ---- 清單 */
+function vList() {
+  const xs = list(me().id);
+  return hd(esc(me().name) + '的筆記本', '', '<button type="button" class="b pri" data-a="add">＋ 記一筆</button>' + CLOSE)
+    + chips(V.sub, 'sub', k => (k ? xs.filter(x => x.sub === k) : xs).length)
+    + (xs.length > 6 || V.find ? '<input class="find" type="search" placeholder="找題目、單字或筆記" aria-label="找筆記" value="' + esc(V.find) + '">' : '') + '<div class="body"></div>';
+}
+const ROW = {
+  w: x => '<button type="button" class="row w" data-a="item" data-id="' + x.id + '"><b' + (x.sub === 'e' ? ' class="en"' : '') + '>' + esc(x.w || '（沒寫）') + '</b><span>' + esc(x.zh || '還沒寫意思') + '</span>' + (V.sub ? '' : tag(x)) + '</button>',
+  q: x => '<button type="button" class="row q" data-a="item" data-id="' + x.id + '">' + (x.p ? '<span class="thb" data-p="' + x.id + '"></span>' : '') + '<span class="tx">' + esc(x.s || (x.p ? '照片裡的題目' : '（沒寫題目）')) + '</span><small>' + (x.n ? '筆記：' + esc(x.n) : esc(x.at || '自己加的')) + '</small>' + (V.sub ? '' : tag(x)) + '</button>'
+};
+function picked() {
+  let xs = list(me().id); if (V.sub) xs = xs.filter(x => x.sub === V.sub);
+  const f = V.find.trim().toLowerCase(); if (f) xs = xs.filter(x => [x.w, x.zh, x.s, x.n, x.at, x.ex].join(' ').toLowerCase().includes(f));
+  return xs.sort((a, b) => b.t - a.t);
+}
+function paintBody() {
+  const el = $('.body', box); if (!el) return;
+  const xs = picked(), todo = xs.filter(x => !x.ok), done = xs.filter(x => x.ok), grp = (t, a) => a.length ? '<h3>' + t + '<small>' + a.length + ' 筆</small></h3><div class="rows">' + a.map(x => ROW[x.k](x)).join('') + '</div>' : '';
+  let h = '';
+  if (!xs.length) h = V.find ? '<p class="none">找不到「' + esc(V.find) + '」。</p>' : '<div class="none">' + EMPTY + '<p>' + (V.sub ? '<b>' + SN[V.sub] + '還沒有筆記</b>' : '<b>筆記本還是空的</b>') + '</p><ul><li>做題時不會，按「記到筆記本」。</li><li>英文單字點一下，也能記。</li><li>學校的題目，按上面的「＋ 記一筆」。</li></ul></div>';
+  else {
+    if (todo.length) h += '<button type="button" class="go" data-a="review">開始複習<small>還不會 ' + todo.length + ' 筆</small></button>';
+    else h += '<p class="allok">' + (V.sub ? SN[V.sub] : '') + '全部都會了！</p>';
+    h += grp('單字', todo.filter(x => x.k === 'w')) + grp('題目', todo.filter(x => x.k === 'q'));
+    if (done.length) h += '<details class="done"' + (V.doneOpen || !todo.length ? ' open' : '') + '><summary>已經會了 ' + done.length + ' 筆</summary><div class="rows">' + done.map(x => ROW[x.k](x)).join('') + '</div><button type="button" class="b" data-a="review" data-k="done">再複習一次會了的</button></details>';
+  }
+  el.innerHTML = h; fill();
+}
+const EMPTY = '<svg viewBox="0 0 220 92" width="220" height="92" aria-hidden="true"><rect x="4" y="10" width="92" height="62" rx="8" class="fw"/><path d="M16 26H80M16 38H64" class="lm"/><rect x="14" y="50" width="58" height="15" rx="7.5" class="ap"/><path d="M104 42H124" class="la"/><path d="M130 42L122 37V47Z" class="hd ha"/><rect x="142" y="4" width="62" height="78" rx="6" class="fb"/><path d="M136 18H150M136 34H150M136 50H150M136 66H150" class="ln"/><path d="M160 24H194M160 38H194M160 52H184" class="lm"/></svg>';
+
+/* ---- 記一筆 */
+function vAdd() {
+  const f = V.f, w = f.k === 'w', en = f.sub === 'e';
+  return hd('記一筆', BACK, CLOSE) + '<form class="form"><div class="seg" role="group" aria-label="要記什麼"><button type="button" data-a="kind" data-k="q" aria-pressed="' + !w + '">題目</button><button type="button" data-a="kind" data-k="w" aria-pressed="' + w + '">單字、詞語</button></div>'
+    + chips(f.sub, 'fsub')
+    + (w ? line('w', en ? '英文單字' : '字或詞', f.w, en ? '例如 perimeter' : '例如 躊躇', en) + line('zh', '意思', f.zh, en ? '認得的字會自動填' : '寫下意思')
+      : (f.pic ? '<div class="pic"><img alt="拍下來的題目" src="' + f.pic + '"></div>' : '') + '<div class="phs">' + photo(f.pic, '拍題目或選照片') + '</div>' + area('s', '題目', f.s, f.pic ? '照片清楚的話，不用打字' : '也可以自己打', 2))
+    + area('n', '我的筆記', f.n, w ? '例句、怎麼記' : '哪裡不懂、怎麼算', 2)
+    + '<p class="msg" role="alert"></p><div class="bar"><button type="submit" class="b pri big">存起來</button>' + (w ? '<button type="button" class="b big" data-a="again">存好，再記一個</button>' : '') + '</div></form>';
+}
+const DK = 'nb-draft';
+const draft = f => { try { if (f) sessionStorage.setItem(DK, JSON.stringify(Object.assign({}, f, { pic: undefined }))); else sessionStorage.removeItem(DK); } catch (e) { /* 沒有也沒關係 */ } };
+function newForm(k, sub) {
+  let d = null; try { d = JSON.parse(sessionStorage.getItem(DK) || 'null'); } catch (e) { d = null; }
+  if (isObj(d) && (d.w || d.zh || d.s || d.n)) return { k: d.k === 'w' ? 'w' : 'q', sub: SUBK.has(d.sub) ? d.sub : 'm', w: cut(d.w, 80), zh: cut(d.zh, 160), s: cut(d.s, 800), n: cut(d.n, 1500) };
+  return { k: k || 'q', sub: sub || V.sub || here(), w: '', zh: '', s: '', n: '' };
+}
+/* 現在這一頁是哪一科，就先選那一科 */
+function here() { const u = location.hash.slice(1); const s = C.k ? subjectOf(u + '-1') : 'm'; return s === 'o' ? 'm' : s; }
+let gl = null;
+function gloss() { return gl || (gl = fetch(C.up + 'gloss.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(j => (isObj(j) ? j : {}))); }
+function autoZh() {
+  const f = V.f; if (V.view !== 'add' || f.k !== 'w' || f.sub !== 'e' || (f.zh && f.zh !== f.auto)) return;
+  const w = f.w.trim().toLowerCase(), z = $('[data-f0="zh"]', box); if (!z) return;
+  gloss().then(g => { if (V.f !== f || f.w.trim().toLowerCase() !== w || (f.zh && f.zh !== f.auto)) return; const t = Object.prototype.hasOwnProperty.call(g, w) ? String(g[w]) : ''; f.auto = f.zh = t; z.value = t; });
+}
+async function saveForm(more) {
+  const f = V.f, p = me(), say = s => { $('.msg', box).textContent = s; };
+  if (f.k === 'w' ? !f.w.trim() : !f.s.trim() && !f.pic) { say(f.k === 'w' ? '先寫上字或詞。' : '拍一張題目，或打幾個字。'); return; }
+  const had = f.k === 'w' && sameWord(p.id, f.w.trim()); if (had) { say('筆記本裡已經有「' + f.w.trim() + '」了。'); return; }
+  if (V.saving) return; V.saving = true;
+  const x = { k: f.k, sub: f.sub, n: f.n.trim() }; if (f.k === 'w') { x.w = f.w.trim(); x.zh = f.zh.trim(); } else { x.s = f.s.trim(); if (f.pic) x.p = 1; }
+  const r = add(p.id, x); let pic = true; if (x.p) pic = await idb('put', p.id + '/' + r.id + '/p', f.pic);
+  if (!pic) edit(p.id, r.id, { p: 0 });
+  V.saving = false; draft(null); refresh();
+  const s = !r.ok ? '先記著，但這個瀏覽器不讓網頁存資料，關掉就會不見' : !pic ? '文字記好了，但這個瀏覽器存不了照片' : '記好了';
+  if (more) { V.f = { k: f.k, sub: f.sub, w: '', zh: '', s: '', n: '' }; draw(); const i = $('[data-f0="w"]', box); if (i) i.focus(); } else { if (V.sub && V.sub !== f.sub) V.sub = f.sub; V.find = ''; V.view = 'list'; draw(); }
+  toast(s);
+}
+
+/* ---- 一筆：看、補充、改、刪 */
+const canGo = x => !!x.qid && (x.pg === C.k || !C.only);
+function vItem() {
+  const x = find(me().id, V.id); if (!x) { V.view = 'list'; return vList(); }
+  const site = !!x.qid, w = x.k === 'w';
+  return hd('', BACK, '<span class="saved" aria-live="polite"></span>' + CLOSE) + '<div class="form item">'
+    + (site ? '<p class="at">' + tag(x) + esc(x.at || '') + '</p><div class="snap" data-f="' + x.id + '"><p>' + esc(x.s) + '</p></div>'
+      : chips(x.sub, 'isub') + (w ? line('w', x.sub === 'e' ? '英文單字' : '字或詞', x.w, '', x.sub === 'e') + line('zh', '意思', x.zh, '寫下意思') + (x.ex ? '<p class="exs"><b>例句</b>' + esc(x.ex) + '</p>' : '') : ''))
+    + (x.p ? '<div class="pic" data-p="' + x.id + '"></div>' : '')
+    + (!site && !w ? area('s', '題目', x.s, x.p ? '照片清楚的話，不用打字' : '寫下題目', 3) : '')
+    + area('n', '我的筆記', x.n, w ? '例句、怎麼記' : '哪裡不懂、怎麼算', 3)
+    + '<div class="phs">' + photo(x.p) + '</div>'
+    + (site ? '<details class="solw"><summary>看解法</summary><div class="snap sol" data-b="' + x.id + '"></div></details>' : '')
+    + '</div><div class="bar">' + (canGo(x) ? '<button type="button" class="b pri" data-a="goq" data-id="' + x.id + '">去做這一題</button>' : '') + '<button type="button" class="b' + (canGo(x) ? '' : ' pri') + '" data-a="know">' + (x.ok ? '放回還不會' : '我會了') + '</button><button type="button" class="b del" data-a="del">刪除</button></div>';
+}
+
+/* ---- 複習：一次一張，先想再看 */
+function startReview(done) {
+  let xs = picked().filter(x => x.ok === !!done).sort((a, b) => (a.l - b.l) || (a.t - b.t));
+  if (!xs.length) return; V.rv = { ids: xs.map(x => x.id), i: 0, show: false, yes: 0, no: [] }; V.view = 'review'; draw();
+}
+function vReview() {
+  const r = V.rv, pid = me().id, n = r.ids.length;
+  if (r.i >= n) return hd('複習完了', '', '<button type="button" class="b" data-a="list">回筆記本</button>') + '<div class="end"><p class="big">' + (r.no.length ? '會了 ' + r.yes + ' 筆' : '全部都會了！') + '</p>' + (r.no.length ? '<p>還不會 ' + r.no.length + ' 筆，再看一次就更熟了。</p><button type="button" class="go" data-a="rvno">再複習這 ' + r.no.length + ' 筆</button>' : '<p>' + r.yes + ' 筆都放進「已經會了」。</p>') + '</div>';
+  const x = find(pid, r.ids[r.i]); if (!x) { r.ids.splice(r.i, 1); return vReview(); }
+  const w = x.k === 'w', head = hd('第 ' + (r.i + 1) + ' / ' + n + ' 張', '', '<button type="button" class="b" data-a="list">結束</button>') + '<div class="prog"><i data-w="' + (r.i / n * 100) + '"></i></div>';
+  const mine = x.n ? '<p class="mine"><b>我的筆記</b>' + esc(x.n) + '</p>' : '';
+  let c = '<p class="at">' + tag(x) + esc(x.qid ? x.at || '' : '') + '</p>';
+  if (w) {
+    c += '<p class="big' + (x.sub === 'e' ? ' en' : '') + '">' + esc(x.w) + '</p>' + (x.ex ? '<p class="exs">' + esc(x.ex) + '</p>' : '');
+    if (r.show) c += '<div class="rev"><p class="zh">' + esc(x.zh || '還沒寫意思') + '</p>' + mine + (x.p ? '<div class="pic" data-p="' + x.id + '"></div>' : '') + '</div>';
+  } else {
+    c += (x.p ? '<div class="pic" data-p="' + x.id + '"></div>' : '') + (x.qid ? '<div class="snap" data-f="' + x.id + '"><p>' + esc(x.s) + '</p></div>' : x.s ? '<p class="qtx">' + esc(x.s) + '</p>' : '');
+    if (r.show) c += '<div class="rev">' + mine + (x.qid ? '<div class="solw"><div class="snap sol" data-b="' + x.id + '"></div></div>' : x.n ? '' : '<p>這一筆還沒寫解法。問到了就按「寫筆記」補上。</p>') + '</div>';
+  }
+  return head + '<div class="card' + (w ? ' cw' : '') + '">' + c + '</div><div class="bar">' + (!r.show
+    ? '<button type="button" class="b pri big" data-a="show">' + (w ? '看意思' : x.qid ? '看解法' : '看筆記') + '</button>' + (canGo(x) ? '<button type="button" class="b big" data-a="goq" data-id="' + x.id + '">去做這一題</button>' : '')
+    : '<button type="button" class="b big no" data-a="rv" data-k="0">還不會</button><button type="button" class="b pri big" data-a="rv" data-k="1">會了</button>' + (x.n || x.qid || w ? '' : '<button type="button" class="b" data-a="item" data-id="' + x.id + '">寫筆記</button>')) + '</div>';
+}
+
+function draw() {
+  flushItem(); box.innerHTML = { list: vList, add: vAdd, item: vItem, review: vReview }[V.view](); box.dataset.v = V.view; ov.scrollTop = 0;
+  $$('.prog i', box).forEach(i => { i.style.width = i.dataset.w + '%'; });
+  if (V.view === 'list') paintBody(); else fill();
+  if (V.view === 'add' && V.f.k === 'w') gloss();
+}
+/* 打開時在瀏覽記錄放一格，手機按「上一頁」是關掉筆記本，不是離開練習 */
+function show() { if (ov.hidden) { ov.hidden = false; tst.hidden = true; document.documentElement.classList.add('nblock'); try { ov.focus({ preventScroll: true }); } catch (e) { /* 舊瀏覽器 */ } } }
+function open(view, id) {
+  const was = !ov.hidden; if (!was) { V = { view: 'list', sub: V.sub, find: '' }; try { history.pushState({ nb: 1 }, ''); } catch (e) { /* 不能放就算了 */ } }
+  if (view === 'item') { V.view = 'item'; V.id = id; } else if (view === 'add') { V.f = newForm(); V.view = 'add'; } else V.view = 'list';
+  show(); if (view === 'review') { startReview(); if (V.view !== 'review') draw(); } else draw();
+}
+function hide() { if (ov.hidden) return; flushItem(); ov.hidden = true; document.documentElement.classList.remove('nblock'); refresh(); }
+function close() { if (ov.hidden) return; hide(); try { if (history.state && history.state.nb) history.back(); } catch (e) { /* 沒有上一格 */ } }
+window.addEventListener('popstate', e => { if (e.state && e.state.nb) { if (ov.hidden) { V = { view: 'list', sub: V.sub, find: '' }; show(); draw(); } } else hide(); });
+
+/* 回到那一題：換頁也行，到了以後捲到那一題 */
+const PATH = k => (/^\d$/.test(k) ? k : k.replace(/^imc(\d)$/, 'imc/$1')) + '/';
+function goq(id) {
+  const x = find(me().id, id); if (!x || !canGo(x)) return; const u = x.qid.replace(/-\d+$/, '');
+  try { sessionStorage.setItem('nb-goto', x.qid); } catch (e) { /* 只會停在單元最上面 */ }
+  if (x.pg !== C.k) { location.href = C.up + PATH(x.pg) + (C.file || '') + '#' + u; return; }
+  if (location.hash === '#' + u) { close(); land(); } else { hide(); location.hash = u; }
+}
+function land() {
+  let id = null; try { id = sessionStorage.getItem('nb-goto'); sessionStorage.removeItem('nb-goto'); } catch (e) { id = null; }
+  if (!id || !C.k) return; let n = 0;
+  (function look() { const q = $('.q[data-q="' + id.replace(/[^\w-]/g, '') + '"]'); if (q && !q.closest('[hidden]')) { setTimeout(() => { q.scrollIntoView({ block: 'center' }); q.classList.add('nbhit'); setTimeout(() => q.classList.remove('nbhit'), 2600); }, 120); } else if (n++ < 100) setTimeout(look, 100); })();
+}
+
+/* 照片縮小再存：長邊 1280 */
+function shrink(file) {
+  return new Promise(res => {
+    const u = URL.createObjectURL(file), i = new Image();
+    i.onload = () => { try { const k = Math.min(1, 1280 / Math.max(i.naturalWidth, i.naturalHeight)), c = document.createElement('canvas'); c.width = Math.max(1, Math.round(i.naturalWidth * k)); c.height = Math.max(1, Math.round(i.naturalHeight * k)); const g = c.getContext('2d'); g.fillStyle = '#fff'; g.fillRect(0, 0, c.width, c.height); g.drawImage(i, 0, 0, c.width, c.height); const s = c.toDataURL('image/jpeg', .72); res(PIC.test(s) ? s : null); } catch (e) { res(null); } URL.revokeObjectURL(u); };
+    i.onerror = () => { URL.revokeObjectURL(u); res(null); }; i.src = u;
+  });
+}
+let pend = null;
+function flushItem() { clearTimeout(saveT); if (pend) { const p = pend; pend = null; edit(p.pid, p.id, p.v); } }
+root.addEventListener('input', e => {
+  const t = e.target, k = t.dataset.f0;
+  if (t.matches('.find')) { V.find = t.value; paintBody(); return; }
+  if (!k) return;
+  if (V.view === 'add') { V.f[k] = t.value; draft(V.f); $('.msg', box).textContent = ''; if (k === 'w') autoZh(); return; }
+  if (V.view === 'item') { if (!pend || pend.id !== V.id) { flushItem(); pend = { pid: me().id, id: V.id, v: {} }; } pend.v[k] = t.value; const s = $('.saved', box); s.textContent = ''; clearTimeout(saveT); saveT = setTimeout(() => { flushItem(); s.textContent = '存好了'; }, 500); }
+});
+root.addEventListener('change', async e => {
+  const t = e.target; if (!t.matches('input[type="file"]') || !t.files || !t.files[0]) return;
+  const v = V, id = V.id, pid = me().id, s = await shrink(t.files[0]); if (V !== v) return;
+  if (!s) { toast('這張照片打不開，換一張試試'); return; }
+  if (V.view === 'add') { V.f.pic = s; draw(); }
+  else if (V.view === 'item' && V.id === id) { flushItem(); if (await idb('put', pid + '/' + id + '/p', s)) { edit(pid, id, { p: 1 }); draw(); } else toast('這個瀏覽器存不了照片'); }
+});
+root.addEventListener('submit', e => { e.preventDefault(); saveForm(false); });
+root.addEventListener('click', e => {
+  if (e.target.closest && e.target.closest('.gw')) { const a = e.target.closest('.gw'); toast(a.textContent + '　' + (a.dataset.g || ''), [['記到筆記本', 'word', '']]); lastW = a; return; }
+  const t = e.target.closest && e.target.closest('[data-a]'); if (!t) return; const a = t.dataset.a, k = t.dataset.k, id = t.dataset.id, pid = me().id;
+  if (tst.contains(t)) { tst.hidden = true; if (a === 'undo') { drop(pid, id); refresh(); return; } if (a === 'word') { noteW(lastW); return; } open('item', id); return; }
+  if (a === 'close') close();
+  else if (a === 'list') { V.view = 'list'; draw(); }
+  else if (a === 'add') { V.f = newForm(); V.view = 'add'; draw(); }
+  else if (a === 'sub') { V.sub = k; draw(); }
+  else if (a === 'kind') { V.f.k = k; draw(); draft(V.f); }
+  else if (a === 'fsub') { V.f.sub = k; draw(); draft(V.f); if (V.f.k === 'w') autoZh(); }
+  else if (a === 'isub') { flushItem(); edit(pid, V.id, { sub: k }); draw(); }
+  else if (a === 'again') saveForm(true);
+  else if (a === 'item') { V.view = 'item'; V.id = id; draw(); }
+  else if (a === 'nopic') { if (V.view === 'add') { V.f.pic = ''; draw(); } else { flushItem(); idb('del', pid + '/' + V.id + '/p'); edit(pid, V.id, { p: 0 }); draw(); } }
+  else if (a === 'know') { const x = find(pid, V.id); if (x) { flushItem(); edit(pid, V.id, { ok: !x.ok }); V.view = 'list'; draw(); toast(x.ok ? '放回「還不會」了' : '放進「已經會了」'); } }
+  else if (a === 'del') { if (t.dataset.arm) { pend = null; drop(pid, V.id); V.view = 'list'; draw(); toast('刪掉了'); } else { t.dataset.arm = '1'; t.textContent = '再按一次就刪除'; setTimeout(() => { if (t.isConnected) { delete t.dataset.arm; t.textContent = '刪除'; } }, 4000); } }
+  else if (a === 'goq') goq(id);
+  else if (a === 'review') startReview(k === 'done');
+  else if (a === 'show') { V.rv.show = true; const y = ov.scrollTop; draw(); ov.scrollTop = y; const s = $('.rev', box); if (s && s.scrollIntoView) s.scrollIntoView({ block: 'nearest' }); }
+  else if (a === 'rv') { const r = V.rv, x = find(pid, r.ids[r.i]); if (x) { const y = k === '1'; edit(pid, x.id, { ok: y, r: x.r + 1, l: Date.now() }); if (y) r.yes++; else r.no.push(x.id); } r.i++; r.show = false; draw(); }
+  else if (a === 'rvno') { V.rv = { ids: V.rv.no, i: 0, show: false, yes: 0, no: [] }; draw(); }
+});
+root.addEventListener('toggle', e => { if (e.target.matches && e.target.matches('.done')) V.doneOpen = e.target.open; }, true);
+
+document.addEventListener('click', e => {
+  const t = e.target.closest && e.target.closest('.nbq, .nbw, [data-nb], .gw, .chip'); if (!t) return;
+  if (t.matches('.gw')) popBtn(t); else if (t.matches('.nbq')) noteQ(t.dataset.nbq); else if (t.matches('.nbw')) { if (lastW) noteW(lastW); }
+  else if (t.matches('.chip')) setTimeout(homeCard, 0); else open(t.dataset.nb);
+});
+document.addEventListener('keydown', e => {
+  if (e.key === 'Escape' && !ov.hidden) close();
+  else if ((e.key === 'Enter' || e.key === ' ') && e.target.matches && e.target.matches('.gw')) popBtn(e.target);
+});
+window.addEventListener('hashchange', land);
+window.addEventListener('pageshow', refresh);
+window.addEventListener('pagehide', flushItem);
+window.addEventListener('storage', e => { if (e.key === KEY || e.key === PK) refresh(); });
+
+/* ------------------------------------------------------------ 給首頁的「備份記錄」「還原記錄」：照片和題目的圖 */
+window.NB = {
+  dump: async () => { flushItem(); const o = {}, ks = await idb('keys'); for (const k of ks || []) { const v = await idb('get', k); if (okX(k, v)) o[k] = v; } return o; },
+  load: async o => { let n = 0; if (isObj(o)) for (const k in o) if (okX(k, o[k]) && await idb('put', k, o[k])) n++; refresh(); return n; }
+};
+
+/* ------------------------------------------------------------ 開始 */
+if (C.k) {
+  const top = $('.topin'), b = document.createElement('button'); b.type = 'button'; b.className = 'tbtn nbtop'; b.dataset.nb = 'list'; b.innerHTML = ICON + '<span>筆記本</span>';
+  if (top) { const br = $('.brand', top); if (br) br.after(b); else top.prepend(b); }
+  dress(document);
+  const mo = new MutationObserver(ms => { if (ms.some(m => [...m.addedNodes].some(n => n.nodeType === 1))) { ms.forEach(m => m.addedNodes.forEach(n => { if (n.nodeType === 1) dress(n); })); marks(); } });
+  mo.observe($('main'), { childList: true });
+  const watch = () => { const rb = $('.recbody'), wb = $('#whoBtn'); if (!rb || !wb) return false; mo.observe(rb, { childList: true }); new MutationObserver(() => { refresh(); if (R.db) pullAll(); }).observe(wb, { childList: true }); return true; };
+  if (!watch()) { const w = new MutationObserver(() => { if (watch()) { w.disconnect(); refresh(); } }); w.observe(document.body, { childList: true, subtree: true }); }
+}
+sweep(); refresh(); land(); connect();
+if (history.state && history.state.nb) { show(); draw(); }
+})();
 </script>
 </body>
 </html>
