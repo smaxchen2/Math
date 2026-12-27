@@ -2708,7 +2708,7 @@ const CLOSE = '<button type="button" class="b" data-a="close">關閉</button>', 
 const tag = x => '<i class="tg t' + x.sub + '">' + SN[x.sub] + '</i>';
 const chips = (cur, a, n) => '<div class="subs' + (n ? ' n7' : '') + '" role="group" aria-label="科目">' + (n ? [['', '全部']] : []).concat(SUBS).map(([k, t]) => '<button type="button" data-a="' + a + '" data-k="' + k + '" aria-pressed="' + (k === cur) + '">' + t + (n ? '<small>' + n(k) + '</small>' : '') + '</button>').join('') + '</div>';
 const area = (k, label, v, ph, rows) => '<label class="fl"><span>' + label + '</span><textarea data-f0="' + k + '" rows="' + rows + '" placeholder="' + ph + '">' + esc(v) + '</textarea></label>';
-const line = (k, label, v, ph, en) => '<label class="fl"><span>' + label + '</span><input type="text" data-f0="' + k + '" value="' + esc(v) + '" placeholder="' + ph + '" autocomplete="off"' + (en ? ' autocapitalize="off" autocorrect="off" spellcheck="false" lang="en"' : '') + '></label>';
+const line = (k, label, v, ph, en) => '<label class="fl"><span>' + label + '</span><input type="text" data-f0="' + k + '" value="' + esc(v) + '" placeholder="' + ph + '" autocomplete="off" autocapitalize="off"' + (en ? ' autocorrect="off" spellcheck="false" lang="en"' : '') + '></label>';
 const photo = (has, t) => '<label class="b ph">' + (has ? '換一張照片' : t || '加照片') + '<input type="file" accept="image/*" hidden></label>' + (has ? '<button type="button" class="b" data-a="nopic">拿掉照片</button>' : '');
 
 /* ---- 清單 */
@@ -2756,16 +2756,23 @@ const DK = 'nb-draft';
 const draft = f => { try { if (f) sessionStorage.setItem(DK, JSON.stringify(Object.assign({}, f, { pic: undefined }))); else sessionStorage.removeItem(DK); } catch (e) { /* 沒有也沒關係 */ } };
 function newForm(k, sub) {
   let d = null; try { d = JSON.parse(sessionStorage.getItem(DK) || 'null'); } catch (e) { d = null; }
-  if (isObj(d) && (d.w || d.zh || d.s || d.n)) return { k: d.k === 'w' ? 'w' : 'q', sub: SUBK.has(d.sub) ? d.sub : 'm', w: cut(d.w, 80), zh: cut(d.zh, 160), s: cut(d.s, 800), n: cut(d.n, 1500) };
-  return { k: k || 'q', sub: sub || V.sub || here(), w: '', zh: '', s: '', n: '' };
+  if (isObj(d) && (d.w || d.zh || d.s || d.n)) return { k: d.k === 'w' ? 'w' : 'q', sub: SUBK.has(d.sub) ? d.sub : 'm', by: !!d.by, w: cut(d.w, 80), zh: cut(d.zh, 160), s: cut(d.s, 800), n: cut(d.n, 1500) };
+  return { k: k || 'q', sub: sub || V.sub || here(), by: !!(sub || V.sub), w: '', zh: '', s: '', n: '' };
 }
 /* 現在這一頁是哪一科，就先選那一科 */
 function here() { const u = location.hash.slice(1); const s = C.k ? subjectOf(u + '-1') : 'm'; return s === 'o' ? 'm' : s; }
 let gl = null;
 function gloss() { return gl || (gl = fetch(C.up + 'gloss.json').then(r => (r.ok ? r.json() : {})).catch(() => ({})).then(j => (isObj(j) ? j : {}))); }
+const EN = /^[a-z][a-z' -]+$/i;
+/* 還沒選科目就打英文字：自己跳到英文（不重畫，才不會打斷打字） */
+function autoSub() {
+  const f = V.f; if (f.by || f.sub === 'e' || !EN.test(f.w.trim())) return;
+  f.sub = 'e'; $$('[data-a="fsub"]', box).forEach(b => b.setAttribute('aria-pressed', String(b.dataset.k === 'e')));
+  const i = $('[data-f0="w"]', box); i.lang = 'en'; $('span', i.closest('label')).textContent = '英文單字'; $('[data-f0="zh"]', box).placeholder = '認得的字會自動填';
+}
 function autoZh() {
-  const f = V.f; if (V.view !== 'add' || f.k !== 'w' || f.sub !== 'e' || (f.zh && f.zh !== f.auto)) return;
-  const w = f.w.trim().toLowerCase(), z = $('[data-f0="zh"]', box); if (!z) return;
+  const f = V.f; if (V.view !== 'add' || f.k !== 'w' || (f.zh && f.zh !== f.auto)) return;
+  const w = f.w.trim().toLowerCase(), z = $('[data-f0="zh"]', box); if (!z || (!f.auto && !EN.test(w))) return;
   gloss().then(g => { if (V.f !== f || f.w.trim().toLowerCase() !== w || (f.zh && f.zh !== f.auto)) return; const t = Object.prototype.hasOwnProperty.call(g, w) ? String(g[w]) : ''; f.auto = f.zh = t; z.value = t; });
 }
 async function saveForm(more) {
@@ -2778,7 +2785,7 @@ async function saveForm(more) {
   if (!pic) edit(p.id, r.id, { p: 0 });
   V.saving = false; draft(null); refresh();
   const s = !r.ok ? '先記著，但這個瀏覽器不讓網頁存資料，關掉就會不見' : !pic ? '文字記好了，但這個瀏覽器存不了照片' : '記好了';
-  if (more) { V.f = { k: f.k, sub: f.sub, w: '', zh: '', s: '', n: '' }; draw(); const i = $('[data-f0="w"]', box); if (i) i.focus(); } else { if (V.sub && V.sub !== f.sub) V.sub = f.sub; V.find = ''; V.view = 'list'; draw(); }
+  if (more) { V.f = { k: f.k, sub: f.sub, by: f.by, w: '', zh: '', s: '', n: '' }; draw(); const i = $('[data-f0="w"]', box); if (i) i.focus(); } else { if (V.sub && V.sub !== f.sub) V.sub = f.sub; V.find = ''; V.view = 'list'; draw(); }
   toast(s);
 }
 
@@ -2867,7 +2874,7 @@ root.addEventListener('input', e => {
   const t = e.target, k = t.dataset.f0;
   if (t.matches('.find')) { V.find = t.value; paintBody(); return; }
   if (!k) return;
-  if (V.view === 'add') { V.f[k] = t.value; draft(V.f); $('.msg', box).textContent = ''; if (k === 'w') autoZh(); return; }
+  if (V.view === 'add') { V.f[k] = t.value; if (k === 'w') autoSub(); draft(V.f); $('.msg', box).textContent = ''; if (k === 'w') autoZh(); return; }
   if (V.view === 'item') { if (!pend || pend.id !== V.id) { flushItem(); pend = { pid: me().id, id: V.id, v: {} }; } pend.v[k] = t.value; const s = $('.saved', box); s.textContent = ''; clearTimeout(saveT); saveT = setTimeout(() => { flushItem(); s.textContent = '存好了'; }, 500); }
 });
 root.addEventListener('change', async e => {
@@ -2887,7 +2894,7 @@ root.addEventListener('click', e => {
   else if (a === 'add') { V.f = newForm(); V.view = 'add'; draw(); }
   else if (a === 'sub') { V.sub = k; draw(); }
   else if (a === 'kind') { V.f.k = k; draw(); draft(V.f); }
-  else if (a === 'fsub') { V.f.sub = k; draw(); draft(V.f); if (V.f.k === 'w') autoZh(); }
+  else if (a === 'fsub') { V.f.sub = k; V.f.by = true; draw(); draft(V.f); if (V.f.k === 'w') autoZh(); }
   else if (a === 'isub') { flushItem(); edit(pid, V.id, { sub: k }); draw(); }
   else if (a === 'again') saveForm(true);
   else if (a === 'item') { V.view = 'item'; V.id = id; draw(); }
