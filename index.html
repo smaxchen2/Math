@@ -89,6 +89,10 @@ h1 { font-size: 34px; }
 .g.boardgames:hover { border-color: #7a4a1e; }
 .note { margin-top: 22px; color: var(--muted); font-size: 15px; }
 .note p + p { margin-top: 6px; }
+.backup { display: flex; flex-wrap: wrap; gap: 8px; margin-top: 14px; }
+.backup button { min-height: 48px; padding: 6px 18px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--card); cursor: pointer; font-family: var(--kai); font-size: 17px; }
+.backup button:hover { border-color: var(--accent); }
+#backupMsg { margin-top: 8px; }
 @media (max-width: 420px) { h1 { font-size: 28px; } .num { width: 52px; height: 52px; font-size: 28px; } .g { gap: 12px; padding: 14px; } .g h2 { font-size: 21px; } }
 @media (min-width: 740px) { body { font-size: 18px; } h1 { font-size: 40px; } }
 </style>
@@ -137,6 +141,13 @@ h1 { font-size: 34px; }
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
     <p>iPad 和 iPhone 請用 Safari 分享選單裡的「加入主畫面」，以後從主畫面打開。很多天沒打開的網站，Safari 可能會清掉它存的資料，加入主畫面可以避免。</p>
+    <p>換裝置或怕記錄不見，可以先備份成一個檔案，之後在新裝置還原。</p>
+    <div class="backup">
+      <button type="button" id="backupBtn">備份記錄</button>
+      <button type="button" id="restoreBtn">還原記錄</button>
+      <input type="file" id="restoreFile" accept=".json,application/json" hidden>
+    </div>
+    <p id="backupMsg" role="status" aria-live="polite"></p>
   </div>
 </main>
 <script>
@@ -190,6 +201,45 @@ h1 { font-size: 34px; }
   window.addEventListener('pageshow', paint);
   window.addEventListener('storage', paint);
   paint();
+
+  /* Backup and restore: every record this site keeps in localStorage — people, each subject's answers,
+     typing, and the board games (qfds.*). One JSON file out, the same file back in. */
+  var OWN = /^(math-people-v1|g[a-z0-9]*math-v[12]|typing-market-v1(-.*)?|qfds\..*)$/;
+  var msg = document.getElementById('backupMsg');
+  function say(t) { msg.textContent = t; }
+  document.getElementById('backupBtn').addEventListener('click', function () {
+    var data = {}, n = 0, i, k;
+    try {
+      for (i = 0; i < localStorage.length; i++) {
+        k = localStorage.key(i);
+        if (k && OWN.test(k)) { data[k] = localStorage.getItem(k); n++; }
+      }
+    } catch (e) { say('這個瀏覽器不讓讀記錄，沒辦法備份。'); return; }
+    if (!n) { say('還沒有任何記錄可以備份。'); return; }
+    var blob = new Blob([JSON.stringify({ app: 'math-backup', v: 1, when: new Date().toISOString(), data: data }, null, 1)], { type: 'application/json' });
+    var a = document.createElement('a'), d = new Date(), pad = function (x) { return (x < 10 ? '0' : '') + x; };
+    a.href = URL.createObjectURL(blob);
+    a.download = '練功房記錄-' + d.getFullYear() + pad(d.getMonth() + 1) + pad(d.getDate()) + '.json';
+    document.body.appendChild(a); a.click(); a.remove();
+    setTimeout(function () { URL.revokeObjectURL(a.href); }, 4000);
+    say('備份好了，共 ' + n + ' 項記錄。把檔案收好，換裝置時用「還原記錄」選它。');
+  });
+  var file = document.getElementById('restoreFile');
+  document.getElementById('restoreBtn').addEventListener('click', function () { file.value = ''; file.click(); });
+  file.addEventListener('change', function () {
+    var f = file.files && file.files[0]; if (!f) return;
+    f.text().then(function (t) {
+      var j; try { j = JSON.parse(t); } catch (e) { j = null; }
+      if (!obj(j) || j.app !== 'math-backup' || !obj(j.data)) { say('這個檔案不是練功房的備份，沒有還原。'); return; }
+      var keys = Object.keys(j.data).filter(function (k) { return OWN.test(k) && typeof j.data[k] === 'string'; });
+      if (!keys.length) { say('備份檔裡沒有記錄，沒有還原。'); return; }
+      if (!confirm('還原會蓋掉這台裝置現在的記錄（共 ' + keys.length + ' 項）。確定要還原嗎？')) { say('已取消還原。'); return; }
+      try { keys.forEach(function (k) { localStorage.setItem(k, j.data[k]); }); }
+      catch (e) { say('這個瀏覽器不讓存記錄，還原失敗。'); return; }
+      paint();
+      say('還原好了，共 ' + keys.length + ' 項記錄。');
+    }, function () { say('檔案讀不進來，沒有還原。'); });
+  });
 })();
 </script>
 </body>
