@@ -141,7 +141,7 @@ h1 { font-size: 34px; }
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
     <p>iPad 和 iPhone 請用 Safari 分享選單裡的「加入主畫面」，以後從主畫面打開。很多天沒打開的網站，Safari 可能會清掉它存的資料，加入主畫面可以避免。</p>
-    <p>換裝置或怕記錄不見，可以先備份成一個檔案，之後在新裝置還原。</p>
+    <p>換裝置或怕記錄不見，可以先備份成一個檔案，之後在新裝置還原。請在平常練習的那個入口備份（Safari 和主畫面圖示的記錄通常是分開存的）。</p>
     <div class="backup">
       <button type="button" id="backupBtn">備份記錄</button>
       <button type="button" id="restoreBtn">還原記錄</button>
@@ -205,6 +205,10 @@ h1 { font-size: 34px; }
   /* Backup and restore: every record this site keeps in localStorage — people, each subject's answers,
      typing, and the board games (qfds.*). One JSON file out, the same file back in. */
   var OWN = /^(math-people-v1|g[a-z0-9]*math-v[12]|typing-market-v1(-.*)?|qfds\..*)$/;
+  /* qfds.pid names this device to the game server; room keys are live sessions. Never back them up or restore them,
+     or two devices restored from one file would be taken for the same player. */
+  var SKIP = { 'qfds.pid': 1, 'qfds.room': 1, 'qfds.roomInfo': 1, 'qfds.sd.room': 1 };
+  function own(k) { return OWN.test(k) && !SKIP[k]; }
   var msg = document.getElementById('backupMsg');
   function say(t) { msg.textContent = t; }
   document.getElementById('backupBtn').addEventListener('click', function () {
@@ -212,7 +216,7 @@ h1 { font-size: 34px; }
     try {
       for (i = 0; i < localStorage.length; i++) {
         k = localStorage.key(i);
-        if (k && OWN.test(k)) { data[k] = localStorage.getItem(k); n++; }
+        if (k && own(k)) { data[k] = localStorage.getItem(k); n++; }
       }
     } catch (e) { say('這個瀏覽器不讓讀記錄，沒辦法備份。'); return; }
     if (!n) { say('還沒有任何記錄可以備份。'); return; }
@@ -231,11 +235,16 @@ h1 { font-size: 34px; }
     f.text().then(function (t) {
       var j; try { j = JSON.parse(t); } catch (e) { j = null; }
       if (!obj(j) || j.app !== 'math-backup' || !obj(j.data)) { say('這個檔案不是練功房的備份，沒有還原。'); return; }
-      var keys = Object.keys(j.data).filter(function (k) { return OWN.test(k) && typeof j.data[k] === 'string'; });
+      var keys = Object.keys(j.data).filter(function (k) { return own(k) && typeof j.data[k] === 'string'; });
       if (!keys.length) { say('備份檔裡沒有記錄，沒有還原。'); return; }
       if (!confirm('還原會蓋掉這台裝置現在的記錄（共 ' + keys.length + ' 項）。確定要還原嗎？')) { say('已取消還原。'); return; }
+      var before = {};
+      keys.forEach(function (k) { before[k] = localStorage.getItem(k); });
       try { keys.forEach(function (k) { localStorage.setItem(k, j.data[k]); }); }
-      catch (e) { say('這個瀏覽器不讓存記錄，還原失敗。'); return; }
+      catch (e) {
+        keys.forEach(function (k) { try { if (before[k] == null) localStorage.removeItem(k); else localStorage.setItem(k, before[k]); } catch (e2) { /* keep rolling back the rest */ } });
+        say('還原到一半失敗（可能是空間不足），已退回原本的記錄。'); return;
+      }
       paint();
       say('還原好了，共 ' + keys.length + ' 項記錄。');
     }, function () { say('檔案讀不進來，沒有還原。'); });
