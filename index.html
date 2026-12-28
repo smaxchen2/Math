@@ -167,7 +167,7 @@ html.nblock { overflow: hidden; }
    each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2, the entrance-test page gwegomath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 144}, {"g": 4, "total": 160}, {"g": 5, "total": 160}, {"g": 6, "total": 120}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 5041}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 180}, {"g": 4, "total": 200}, {"g": 5, "total": 200}, {"g": 6, "total": 150}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 5041}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
