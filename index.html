@@ -4,7 +4,7 @@
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
 <title>小學練功房：互動教材</title>
-<meta name="description" content="國小互動教材：數學、國中入學考練習和打字。先看圖想一想，再動手練習，每位使用者有自己的學習記錄。">
+<meta name="description" content="國小互動教材：數學、國文、英文、國中入學考練習和打字。先看圖想一想，再動手練習，每位使用者有自己的學習記錄。">
 <meta name="theme-color" content="#2c6e58">
 <meta name="mobile-web-app-capable" content="yes">
 <meta name="apple-mobile-web-app-capable" content="yes">
@@ -72,6 +72,27 @@ h1 { font-size: 34px; }
 .bar { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; margin-top: 4px; max-width: 320px; }
 .bar i { display: block; height: 100%; background: var(--accent); border-radius: 4px; }
 .go { font-size: 26px; color: var(--accent); line-height: 1; }
+/* one panel per grade, one row per subject; side by side on a wide screen */
+.gp { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; box-shadow: var(--shadow); padding: 12px 16px 6px; }
+.gph { display: flex; align-items: center; gap: 12px; font-family: var(--kai); font-size: 24px; line-height: 1.3; }
+.gp .num { width: 44px; height: 44px; border-radius: 12px; font-size: 25px; }
+.g.sj { padding: 10px 0; gap: 12px; border: 0; border-radius: 0; box-shadow: none; background: none; min-height: 60px; }
+.g.sj + .g.sj { border-top: 1px solid var(--rule); }
+.g.sj h3 { font-family: var(--kai); font-size: 21px; line-height: 1.3; margin: 0; }
+.g.sj .meta { font-size: 15px; line-height: 1.45; }
+.sjb { display: grid; place-items: center; width: 40px; height: 40px; border-radius: 50%; font-family: var(--kai); font-weight: 700; font-size: 21px; line-height: 1; color: var(--card); background: var(--accent); }
+.g.chi { --sj: #7a4a86; } .g.eng { --sj: #1d6f86; }
+.g.chi .sjb, .g.eng .sjb, .g.chi .bar i, .g.eng .bar i { background: var(--sj); }
+.g.chi .go, .g.eng .go { color: var(--sj); }
+.g.sj:hover h3 { text-decoration: underline; text-underline-offset: 4px; }
+@media (prefers-color-scheme: dark) { .g.chi { --sj: #d9b0e3; } .g.eng { --sj: #8fd0e2; } }
+@media (min-width: 700px) {
+  .gp { padding: 14px 16px 16px; }
+  .sjs { display: grid; grid-template-columns: repeat(3, 1fr); gap: 10px; margin-top: 10px; }
+  .g.sj, .g.sj + .g.sj { grid-template-columns: auto 1fr; align-items: start; border: 1px solid var(--rule); border-radius: 12px; padding: 12px; }
+  .g.sj .go { display: none; }
+  .g.sj:hover { border-color: var(--accent); }
+}
 .sec { font-size: 22px; margin: 26px 0 2px; }
 .sec.first { margin-top: 0; }
 .secsub { color: var(--muted); font-size: 15px; margin-bottom: 10px; }
@@ -121,12 +142,40 @@ html.nblock { overflow: hidden; }
     <p class="how">要新增使用者：先進到任何一個年級，再按右上角的名字。</p>
   </section>
   <h2 class="sec first">課內教材</h2>
-  <p class="secsub">「各校考題」是照私中入學考的題型自己出的，不是學校的原題。</p>
+  <p class="secsub">「各校考題」是照私中入學考的題型自己出的，不是學校的原題。英文可以聽，單字點一下看中文。</p>
   <nav class="grades" aria-label="選年級">
-    <a class="g" href="3/" data-g="3"><span class="num" aria-hidden="true">三</span><div><h2>小三數學</h2><p class="meta">上下學期　18 個單元　<span style="white-space:nowrap">各校考題 26 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g" href="4/" data-g="4"><span class="num" aria-hidden="true">四</span><div><h2>小四數學</h2><p class="meta">上下學期　20 個單元　<span style="white-space:nowrap">各校考題 132 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g" href="5/" data-g="5"><span class="num" aria-hidden="true">五</span><div><h2>小五數學</h2><p class="meta">上下學期　20 個單元　<span style="white-space:nowrap">各校考題 692 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
-    <a class="g" href="6/" data-g="6"><span class="num" aria-hidden="true">六</span><div><h2>小六數學</h2><p class="meta">上下學期　15 個單元　<span style="white-space:nowrap">各校考題 505 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+    <section class="gp" aria-label="小三">
+      <p class="gph"><span class="num" aria-hidden="true">三</span><b>小三</b></p>
+      <div class="sjs">
+      <a class="g sj m" href="3/" data-g="3"><span class="sjb" aria-hidden="true">數</span><div><h3>數學</h3><p class="meta">18 個單元　<span style="white-space:nowrap">各校考題 26 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj chi" href="chinese/3/" data-g="chi3"><span class="sjb" aria-hidden="true">國</span><div><h3>國文</h3><p class="meta">20 個單元　<span style="white-space:nowrap">各校考題 281 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj eng" href="english/3/" data-g="eng3"><span class="sjb" aria-hidden="true">英</span><div><h3>英文</h3><p class="meta">18 個單元　<span style="white-space:nowrap">各校考題 249 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="gp" aria-label="小四">
+      <p class="gph"><span class="num" aria-hidden="true">四</span><b>小四</b></p>
+      <div class="sjs">
+      <a class="g sj m" href="4/" data-g="4"><span class="sjb" aria-hidden="true">數</span><div><h3>數學</h3><p class="meta">20 個單元　<span style="white-space:nowrap">各校考題 132 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj chi" href="chinese/4/" data-g="chi4"><span class="sjb" aria-hidden="true">國</span><div><h3>國文</h3><p class="meta">21 個單元　<span style="white-space:nowrap">各校考題 389 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj eng" href="english/4/" data-g="eng4"><span class="sjb" aria-hidden="true">英</span><div><h3>英文</h3><p class="meta">20 個單元　<span style="white-space:nowrap">各校考題 337 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="gp" aria-label="小五">
+      <p class="gph"><span class="num" aria-hidden="true">五</span><b>小五</b></p>
+      <div class="sjs">
+      <a class="g sj m" href="5/" data-g="5"><span class="sjb" aria-hidden="true">數</span><div><h3>數學</h3><p class="meta">20 個單元　<span style="white-space:nowrap">各校考題 692 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj chi" href="chinese/5/" data-g="chi5"><span class="sjb" aria-hidden="true">國</span><div><h3>國文</h3><p class="meta">25 個單元　<span style="white-space:nowrap">各校考題 395 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj eng" href="english/5/" data-g="eng5"><span class="sjb" aria-hidden="true">英</span><div><h3>英文</h3><p class="meta">25 個單元　<span style="white-space:nowrap">各校考題 662 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      </div>
+    </section>
+    <section class="gp" aria-label="小六">
+      <p class="gph"><span class="num" aria-hidden="true">六</span><b>小六</b></p>
+      <div class="sjs">
+      <a class="g sj m" href="6/" data-g="6"><span class="sjb" aria-hidden="true">數</span><div><h3>數學</h3><p class="meta">15 個單元　<span style="white-space:nowrap">各校考題 505 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj chi" href="chinese/6/" data-g="chi6"><span class="sjb" aria-hidden="true">國</span><div><h3>國文</h3><p class="meta">24 個單元　<span style="white-space:nowrap">各校考題 462 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      <a class="g sj eng" href="english/6/" data-g="eng6"><span class="sjb" aria-hidden="true">英</span><div><h3>英文</h3><p class="meta">28 個單元　<span style="white-space:nowrap">各校考題 606 題</span></p><p class="pg" hidden></p><div class="bar" hidden><i></i></div></div><span class="go" aria-hidden="true">→</span></a>
+      </div>
+    </section>
   </nav>
   <h2 class="sec">IMC 國際數學競賽</h2>
   <p class="secsub">照初賽、複賽、決賽常出的題型自己編的練習題，沒有收錄正式考題。</p>
@@ -165,10 +214,10 @@ html.nblock { overflow: hidden; }
 </main>
 <script>
 /* Shows who is practising and how far that person is in each grade. People are shared by the grade pages (key math-people-v1);
-   each grade page keeps its own answers (key gNmath-v2; the IMC pages use gimcNmath-v2, the entrance-test page gwegomath-v2). This page only reads those and changes who is practising. */
+   each grade page keeps its own answers (key gNmath-v2; 國文 gchiNmath-v2, 英文 gengNmath-v2; the IMC pages use gimcNmath-v2, the entrance-test page gwegomath-v2). This page only reads those and changes who is practising. */
 (function () {
   'use strict';
-  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 180, "x": 26}, {"g": 4, "total": 200, "x": 132}, {"g": 5, "total": 200, "x": 692}, {"g": 6, "total": 150, "x": 505}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 8542}];
+  var PK = 'math-people-v1', GRADES = [{"g": 3, "total": 180, "x": 26}, {"g": "chi3", "total": 200, "x": 281}, {"g": "eng3", "total": 180, "x": 249}, {"g": 4, "total": 200, "x": 132}, {"g": "chi4", "total": 210, "x": 389}, {"g": "eng4", "total": 200, "x": 337}, {"g": 5, "total": 200, "x": 692}, {"g": "chi5", "total": 250, "x": 395}, {"g": "eng5", "total": 250, "x": 662}, {"g": 6, "total": 150, "x": 505}, {"g": "chi6", "total": 240, "x": 462}, {"g": "eng6", "total": 280, "x": 606}, {"g": "imc3", "total": 176}, {"g": "imc4", "total": 176}, {"g": "imc5", "total": 176}, {"g": "imc6", "total": 176}, {"g": "wego", "total": 8542}];
   function get(k) { try { return JSON.parse(localStorage.getItem(k) || 'null'); } catch (e) { return null; } }
   function obj(x) { return !!x && typeof x === 'object' && !Array.isArray(x); }
   function people() {
@@ -271,7 +320,7 @@ html.nblock { overflow: hidden; }
 <script>
 /* 筆記本：不會的題目和單字，每一科都能記，之後拿出來複習。說明在 math-site/README.md。
    build_site.py（notebook.py）把這一段接在每個練習頁和首頁的最後面；共用核心（head.js、tail.js）不用改。
-   window.NB_PAGE = { k: 這一頁在記錄裡的名字（'5'、'imc3'、'wego'，首頁是 ''）, up: 回首頁的路徑, css: 筆記本自己的樣式 } */
+   window.NB_PAGE = { k: 這一頁在記錄裡的名字（'5'、'chi5'、'eng5'、'imc3'、'wego'，首頁是 ''）, up: 回首頁的路徑, css: 筆記本自己的樣式 } */
 (() => {
 'use strict';
 const C = window.NB_PAGE, KEY = 'math-notes-v1', PK = 'math-people-v1';
@@ -384,7 +433,7 @@ function txt(n) {
 }
 const flat = n => (n ? txt(n).replace(/\s+/g, ' ').trim() : '');
 function subjectOf(qid) {
-  if (C.k !== 'wego') return 'm';
+  if (C.k !== 'wego') return { chi: 'c', eng: 'e' }[C.k.slice(0, 3)] || 'm';
   const s = /^s([123])-/.exec(qid); if (s) return { 1: 'm', 2: 'e', 3: 'c' }[s[1]];
   const k = (qid[4] || '').toLowerCase(); return 'mces'.includes(k) ? k : 'o';
 }
@@ -632,7 +681,7 @@ function close() { if (ov.hidden) return; hide(); try { if (history.state && his
 window.addEventListener('popstate', e => { if (e.state && e.state.nb) { if (ov.hidden) { V = { view: 'list', sub: V.sub, find: '' }; show(); draw(); } } else hide(); });
 
 /* 回到那一題：換頁也行，到了以後捲到那一題 */
-const PATH = k => (/^\d$/.test(k) ? k : k.replace(/^imc(\d)$/, 'imc/$1')) + '/';
+const PATH = k => k.replace(/^imc(\d)$/, 'imc/$1').replace(/^chi(\d)$/, 'chinese/$1').replace(/^eng(\d)$/, 'english/$1') + '/';
 function goq(id) {
   const x = find(me().id, id); if (!x || !canGo(x)) return; const u = x.qid.replace(/-\d+$/, '');
   try { sessionStorage.setItem('nb-goto', x.qid); } catch (e) { /* 只會停在單元最上面 */ }

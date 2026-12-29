@@ -1825,7 +1825,7 @@ if (window.claude && window.claude.hot && window.claude.hot.ready) window.claude
 <script>
 /* 筆記本：不會的題目和單字，每一科都能記，之後拿出來複習。說明在 math-site/README.md。
    build_site.py（notebook.py）把這一段接在每個練習頁和首頁的最後面；共用核心（head.js、tail.js）不用改。
-   window.NB_PAGE = { k: 這一頁在記錄裡的名字（'5'、'imc3'、'wego'，首頁是 ''）, up: 回首頁的路徑, css: 筆記本自己的樣式 } */
+   window.NB_PAGE = { k: 這一頁在記錄裡的名字（'5'、'chi5'、'eng5'、'imc3'、'wego'，首頁是 ''）, up: 回首頁的路徑, css: 筆記本自己的樣式 } */
 (() => {
 'use strict';
 const C = window.NB_PAGE, KEY = 'math-notes-v1', PK = 'math-people-v1';
@@ -1936,10 +1936,10 @@ function txt(n) {
   if (n.classList.contains('mw')) return kids(n) + '又';
   return kids(n);
 }
-const ref = id => { const x = window['G' + C.k + '_X']; return x && x.k[id] ? { pg: 'wego', qid: id.replace(/^wg-(\d\d)-/, 's1-$1-') } : { pg: C.k, qid: id }; };
+const ref = id => { const x = window['G' + C.k + '_X']; return x && x.k[id] ? { pg: 'wego', qid: id.replace(/^w([gec])-(\d\d)-/, (m, a, b) => 's' + { g: 1, e: 2, c: 3 }[a] + '-' + b + '-') } : { pg: C.k, qid: id }; };
 const flat = n => (n ? txt(n).replace(/\s+/g, ' ').trim() : '');
 function subjectOf(qid) {
-  if (C.k !== 'wego') return 'm';
+  if (C.k !== 'wego') return { chi: 'c', eng: 'e' }[C.k.slice(0, 3)] || 'm';
   const s = /^s([123])-/.exec(qid); if (s) return { 1: 'm', 2: 'e', 3: 'c' }[s[1]];
   const k = (qid[4] || '').toLowerCase(); return 'mces'.includes(k) ? k : 'o';
 }
@@ -2187,7 +2187,7 @@ function close() { if (ov.hidden) return; hide(); try { if (history.state && his
 window.addEventListener('popstate', e => { if (e.state && e.state.nb) { if (ov.hidden) { V = { view: 'list', sub: V.sub, find: '' }; show(); draw(); } } else hide(); });
 
 /* 回到那一題：換頁也行，到了以後捲到那一題 */
-const PATH = k => (/^\d$/.test(k) ? k : k.replace(/^imc(\d)$/, 'imc/$1')) + '/';
+const PATH = k => k.replace(/^imc(\d)$/, 'imc/$1').replace(/^chi(\d)$/, 'chinese/$1').replace(/^eng(\d)$/, 'english/$1') + '/';
 function goq(id) {
   const x = find(me().id, id); if (!x || !canGo(x)) return; const u = x.qid.replace(/-\d+$/, '');
   try { sessionStorage.setItem('nb-goto', x.qid); } catch (e) { /* 只會停在單元最上面 */ }
