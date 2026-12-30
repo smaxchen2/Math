@@ -28,13 +28,18 @@ main { max-width: 1124px; margin: 0 auto; padding: 12px 12px 40px; padding-top: 
 .b { display: inline-flex; align-items: center; justify-content: center; min-height: 48px; padding: 4px 18px; border: 2px solid var(--rule); border-radius: 999px; background: var(--card); color: inherit; font: 700 18px/1.2 var(--kai); text-decoration: none; cursor: pointer; }
 .b.pri { background: #ffc845; border-color: #ffc845; color: #3a2e2a; }
 h1 { font: 700 30px/1.3 var(--kai); margin: 14px 0 4px; }
-.ext { margin: 0 0 12px; color: var(--muted); font-size: 16px; } .ext a { color: var(--accent); font-weight: 700; white-space: nowrap; }
+.ext { margin: 0 0 12px; color: var(--muted); font-size: 16px; } .ext a { color: var(--accent); font-weight: 700; white-space: nowrap; } .ext[hidden] ~ #box { margin-top: 10px; }
+#hint { margin: 0 0 12px; padding: 8px 14px; border-radius: 12px; background: var(--soft); font-size: 17px; } #hint b { font-family: var(--kai); margin-right: 6px; }
 #box { position: relative; } #box iframe { display: block; background: #f3f4f1; }
 #msg { padding: 28px 18px; border: 2px dashed var(--rule); border-radius: 16px; background: var(--card); text-align: center; } #msg p { margin: 0 0 14px; }
 #box.go #msg { position: absolute; left: 0; right: 0; top: 90px; border: 0; background: none; pointer-events: none; color: #55635f; } #box.ok #msg { display: none; }
 #by p { font-size: 13px !important; } #by a { color: var(--accent); }
 h2 { font: 700 21px/1.3 var(--kai); margin: 24px 0 8px; }
-#more { display: flex; flex-wrap: wrap; gap: 8px; } #more .b[aria-current] { background: var(--soft); border-color: var(--accent); }
+#more { display: grid; gap: 10px; } .set { display: flex; flex-wrap: wrap; gap: 8px; } .set .b[aria-current] { background: var(--soft); border-color: var(--accent); }
+details { border: 1px solid var(--rule); border-radius: 14px; background: var(--card); padding: 0 14px; } details .set { padding: 2px 0 14px; } details .b { background: none; text-align: center; }
+summary { display: flex; flex-wrap: wrap; align-items: center; gap: 0 12px; min-height: 54px; padding: 6px 0; cursor: pointer; list-style: none; font: 700 20px/1.3 var(--kai); } summary::-webkit-details-marker { display: none; }
+summary small { font: 15px/1.45 var(--sans); color: var(--muted); } summary span { margin-left: auto; font: 700 16px/1.4 var(--sans); color: var(--accent); white-space: nowrap; } summary span::after { content: " ▾"; } details[open] summary span::after { content: " ▴"; }
+details p { margin: 0 0 10px; color: var(--muted); font-size: 16px; }
 @media (max-width: 420px) { h1 { font-size: 26px; } .b { padding: 4px 15px; font-size: 17px; } }
 </style>
 </head>
@@ -43,6 +48,7 @@ h2 { font: 700 21px/1.3 var(--kai); margin: 24px 0 8px; }
   <nav class="top" aria-label="回去"><a class="b pri sitehome" id="hall" href="../"></a><a class="b sitehome" id="town" href="../"></a></nav>
   <h1 id="name"></h1>
   <p class="ext">這是外部網站 TeachSim Lab 的實驗，不算積分。<a id="out" target="_blank" rel="noopener">在 TeachSim Lab 開啟 ↗</a></p>
+  <p id="hint" hidden></p>
   <div id="box"><div id="msg" role="status"></div></div>
   <div id="by"></div>
   <h2 id="moreh"></h2>
@@ -51,32 +57,42 @@ h2 { font: 700 21px/1.3 var(--kai); margin: 24px 0 8px; }
 <script>
 (() => {
   'use strict';
-  const D = {"note":"實驗在外部網站 TeachSim Lab，不算積分","halls":{"sci":[{"id":"force","n":"力、光和電","p":"physics","labs":[["bulb-circuit","點亮燈泡",[720,1260]]]},{"id":"water","n":"水和廚房","p":"chemistry","labs":[["states-of-water","固體、液體和氣體",[1170,1680]]]},{"id":"life","n":"動物、植物和身體","p":"biology","labs":[["plant-needs","植物生長需要什麼",[960,1960]]]},{"id":"earth","n":"地球和天空","p":"geography","labs":[["day-night","晝與夜",[720,1290]]]}],"math":[{"id":"play","n":"動手玩","p":"math","labs":[["equivalent-fractions","等值分數",[740,1290]],["angles-turns","角度與旋轉",[800,1300]],["lines-of-symmetry","對稱軸",[720,1010]],["bar-charts","象形圖和長條圖",[890,1400]],["rounding","數字的捨入",[800,1290]]]}]}}, HALL = { sci: '科學館', math: '數學館' }, BASE = 'https://teachsimlab.com/zh-hant/', all = {};
-  for (const h in D.halls) D.halls[h].forEach(f => f.labs.forEach(l => { all[l[0]] = { s: l[0], n: l[1], hs: l[2], hall: h, f }; }));
+  const D = {"note":"實驗在外部網站 TeachSim Lab，不算積分","halls":{"sci":[{"id":"force","n":"物理區","t":"力、光、聲音和電","p":"physics","labs":[["shadows","光與影",[780,1350,1340],"這裡的「火炬」是手電筒。"],["push-pull-forces","推與拉",[1440,1590,1800]],["magnets-attract","磁鐵：吸引與排斥",[1430,1550,1750]],["bulb-circuit","點亮燈泡",[720,1260,1260],"開關括號裡的字寫反了。寫「開」是接通，再點一下會斷開；寫「關」是斷開，再點一下才接通。"],["conductors-insulators","導體與絕緣體",[1130,2180,1790]],["sound-vibrations","聲音與振動",[720,1150,1240]],["floating-sinking","漂浮與下沉",[720,1070,1120]],["ramp-race","斜坡競速",[720,1240,1290]],["falling-objects","下落的物體",[1410,1480,1700]],["thermal-insulators","保持飲品溫暖：隔熱材料",[720,1260,1180]],["gears-wheels","齒輪、車輪與簡單機械",[780,1290,1320]],["swinging-pendulum-primary","什麼會改變擺的擺動？",[850,1390,1340]],["periscope-mirrors","潛望鏡與鏡子迷宮",[720,1140,1100],"「清除」是沒有東西擋住光，「遺漏」是光沒有打中靶。"]]},{"id":"water","n":"化學區","t":"水、空氣和廚房","p":"chemistry","labs":[["states-of-water","固體、液體和氣體",[1210,1680,1870]],["dissolving","溶解",[940,1690,1540]],["separating-mixtures","分離混合物",[870,1250,1200]],["material-properties","材料的性質",[950,1900,1400]],["reversible-changes","可逆變化與不可逆變化",[1030,1550,1550],"「恢復」是繼續的意思。"],["evaporation","蒸發",[1030,1650,1600],"「50 g 全食」是全部 50 公克的水。"],["fizzing-reactions","起泡反應",[1050,1610,1540]],["air-has-mass","空氣占據空間並具有質量",[720,1190,1140]],["kitchen-acids-bases","紫甘藍指示劑：廚房裡的酸與鹼",[760,1170,1150],"「紫甘藍」就是紫色高麗菜。"],["candle-flame-primary","蠟燭燃燒：火焰分層與氧氣",[720,1150,1130],"這是螢幕上的蠟燭。真的點火，要有大人在旁邊。"]]},{"id":"life","n":"生物區","t":"動物、植物和身體","p":"biology","labs":[["plant-needs","植物生長需要什麼",[1780,1960,2120],"「厘米」就是公分。"],["plant-parts","植物的各個部分",[1760,1910,2100]],["life-cycles","生命歷程",[1700,2060,2130],"這裡的「雞蛋」是蝴蝶的卵。"],["animal-groups","動物分類",[1180,2900,1940],"「爬行動物」就是爬蟲類。"],["habitats","棲息地",[1280,2140,1900]],["teeth","牙齒與飲食",[1610,1770,1980],"拉「手動顎」，嘴巴會張開、閉起來。"],["five-senses","五種感官",[860,1680,1540]],["germs-handwashing","細菌與洗手",[1700,1920,2100],"「示蹤劑」是假裝成細菌的螢光粉。ON 是開，OFF 是關。"],["seasons-trees","樹木的四季變化",[1430,1570,1790],"「1月月1日」是 1 月 1 日。"],["decomposition","腐爛與分解者",[1680,1840,2050],"「鮮垃圾屑」是新的廚餘和落葉。"],["seed-dispersal","種子如何傳播：風、水、動物與果實爆裂",[1410,1390,1580]],["animal-adaptations","動物的適應與鳥喙",[720,1190,1170]],["bread-mold-experiment","是什麼讓食物發霉？",[1410,1410,1600],"「擦洗日」是在圖上左右拉，看不同天的樣子。"],["human-organs-primary","人體內部：主要器官",[720,990,1010],"這裡的「心形」是心臟。"]]},{"id":"earth","n":"地理區","t":"地球和天空","p":"geography","labs":[["day-night","晝與夜",[780,1340,1290]],["weather-watch","天氣觀測",[1600,1940,2090],"「空雨量計」是把雨量筒的水倒掉。SW 是西南。"],["rocks-soils","岩石與土壤",[720,1180,1160]],["fossils","化石的形成",[1330,1660,1800],"「刷子 -20 公分」是刷掉 20 公分的土。"],["maps-compass","地圖和指南針方向",[1100,1690,1700],"這裡的「首頁」是家，「放在這裡」是你現在站的地方。"],["earth-sun-moon","太陽、地球和月球",[960,1590,1430],"「已完成 1 項」是轉完 1 圈。"],["sundial","影子時鐘",[1500,1670,1890],"「年內日序」是一年裡的第幾天。N 是北，E 是東，S 是南，W 是西。"],["landforms-explorer","探索地球地貌",[720,1090,1070]],["journey-of-a-river","河流之旅：從源頭到大海",[720,1170,1150]]]}],"math":[{"id":"play","n":"動手玩","p":"math","labs":[["equivalent-fractions","等值分數",[740,1290]],["angles-turns","角度與旋轉",[800,1300]],["lines-of-symmetry","對稱軸",[720,1010]],["bar-charts","象形圖和長條圖",[890,1400]],["rounding","數字的捨入",[800,1290]]]}]},"free":[["circuit-workbench","電路"],["optics-workbench","光學"],["chemistry-workbench","化學",1],["mechanics-workbench","力學"],["microscopy-workbench","顯微鏡"],["thermal-workbench","熱力學"],["electromagnetism-workbench","電磁學"],["digital-logic-workbench","數位邏輯",1]]}, HALL = { sci: '科學館', math: '數學館' }, BASE = 'https://teachsimlab.com/zh-hant/', all = {}, FREE = { id: 'free', n: '自由實驗室' }, big = l => l[1] + '實驗台' + (l[2] ? '（國中以上）' : '');
+  for (const h in D.halls) D.halls[h].forEach(f => f.labs.forEach(l => { all[l[0]] = { s: l[0], n: l[1], hs: l[2], tip: l[3], hall: h, f, page: BASE + f.p + '/' + l[0] }; }));
+  D.free.forEach(l => { all[l[0]] = { s: l[0], n: big(l), hall: 'sci', f: FREE, page: BASE + 'workbench/' + l[0], link: true }; });
   const $ = id => document.getElementById(id), box = $('box'), msg = $('msg'), has = (s, k) => { try { return window[s].getItem(k) === '1'; } catch (e) { return false; } };
   let fr = null, now = null, late = 0;
   const root = document.documentElement, gated = () => root.classList.contains('ml-on');
 
-  const size = () => { if (fr) fr.setAttribute('height', now.hs[fr.clientWidth >= 1024 ? 0 : 1]); };
+  const size = () => { if (!fr) return; const w = fr.clientWidth, h = now.hs; fr.setAttribute('height', w >= 1024 ? h[0] : (w >= 600 && h[2]) || h[1]); };
   function out() { clearTimeout(late); if (fr) { fr.remove(); fr = null; } box.className = ''; }
   function say(t) { msg.textContent = ''; const p = document.createElement('p'), b = document.createElement('button'), a = document.createElement('a'); p.textContent = t; b.type = 'button'; b.className = 'b'; b.textContent = '再試一次'; b.onclick = open; a.className = 'b pri'; a.href = $('out').href; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '在 TeachSim Lab 開啟'; msg.append(p, b, ' ', a); }
   const fail = t => { out(); say(t); };
 
   function open() {
-    out(); if (gated()) return; if (navigator.onLine === false) return fail('現在沒有網路，連上以後再試一次。');
+    out(); if (gated()) return; if (now.link) return bench(); if (navigator.onLine === false) return fail('現在沒有網路，連上以後再試一次。');
     msg.textContent = '正在打開實驗…'; box.className = 'go'; const t = document.createElement('div');
     t.innerHTML = '<iframe src="' + BASE + 'embed/' + now.s + '" title="' + now.n + ' - TeachSim Lab" width="100%" height="720" style="border:1px solid #d7dad5;border-radius:16px;" loading="lazy" allowfullscreen></iframe>';
     const f = fr = t.firstChild; f.onload = () => { if (fr === f) { clearTimeout(late); box.className = 'ok'; } }; box.append(f); size();
     late = setTimeout(() => { if (fr === f) { say('還沒打開。可能是網路慢，或是對方的網站有問題。'); box.className = ''; } }, 20000);
   }
+  function bench() { msg.textContent = ''; const p = document.createElement('p'), a = document.createElement('a'); p.textContent = '這個實驗台在外部網站 TeachSim Lab，會開新的分頁。'; a.className = 'b pri'; a.href = now.page; a.target = '_blank'; a.rel = 'noopener'; a.textContent = '到 TeachSim Lab 打開 ↗'; msg.append(p, a); }
+  function set(n, t, items, on) {
+    const d = document.createElement('details'), h = document.createElement('summary'), k = document.createElement('small'), c = document.createElement('span'), g = document.createElement('div');
+    h.textContent = n; k.textContent = t; c.textContent = items.length + ' 個'; h.append(k, c); g.className = 'set'; g.append(...items); d.append(h, g); d.open = on; return d;
+  }
+  const link = (l, x) => { const a = document.createElement('a'); a.className = 'b'; a.href = '#' + l[0]; a.textContent = l[1]; if (l[0] === x.s) a.setAttribute('aria-current', 'true'); return a; };
+  const outer = l => { const a = document.createElement('a'); a.className = 'b'; a.href = BASE + 'workbench/' + l[0]; a.target = '_blank'; a.rel = 'noopener'; a.textContent = big(l) + ' ↗'; return a; };
   function show() {
     const x = all[location.hash.slice(1)]; if (!x) { out(); location.replace('../#go-sci'); return; } if (now === x && fr) return; now = x;
-    const list = has('sessionStorage', 'rw-list') || has('localStorage', 'rw-no3d'), page = BASE + x.f.p + '/' + x.s;
+    const list = has('sessionStorage', 'rw-list') || has('localStorage', 'rw-no3d'), page = x.page;
     document.title = x.n + '｜' + HALL[x.hall]; $('name').textContent = x.n; $('out').href = page;
-    $('hall').textContent = '← ' + HALL[x.hall]; $('hall').href = list ? '../#labs-' + x.hall : '../#go-' + x.hall + '-' + x.f.id + '-' + x.s; $('town').textContent = list ? '回首頁' : '回小鎮'; $('town').href = '../';
-    $('by').innerHTML = '<p style="font-size:12px;margin-top:6px;"><a href="' + page + '" target="_blank" rel="noopener">' + x.n + ' on TeachSim Lab</a></p>';
-    const m = $('more'); m.textContent = ''; $('moreh').textContent = x.hall === 'math' ? '數學館的動手玩' : '科學館的實驗';
-    D.halls[x.hall].forEach(f => f.labs.forEach(l => { const a = document.createElement('a'); a.className = 'b'; a.href = '#' + l[0]; a.textContent = l[1]; if (l[0] === x.s) a.setAttribute('aria-current', 'true'); m.append(a); }));
+    $('hall').textContent = '← ' + HALL[x.hall]; $('hall').href = list ? '../#labs-' + x.hall + (x.hall === 'sci' ? '-' + x.f.id : '') : '../#go-' + x.hall + '-' + x.f.id + '-' + x.s; $('town').textContent = list ? '回首頁' : '回小鎮'; $('town').href = '../';
+    document.querySelector('.ext').hidden = !!x.link; $('hint').hidden = !x.tip; $('hint').innerHTML = '<b>小提醒</b>'; $('hint').append(x.tip || '');
+    $('by').innerHTML = x.link ? '' : '<p style="font-size:12px;margin-top:6px;"><a href="' + page + '" target="_blank" rel="noopener">' + x.n + ' on TeachSim Lab</a></p>';
+    const m = $('more'), F = D.halls[x.hall]; m.textContent = ''; $('moreh').textContent = x.hall === 'math' ? '數學館的動手玩' : '科學館的實驗';
+    if (x.hall === 'math') { const g = document.createElement('div'); g.className = 'set'; g.append(...F[0].labs.map(l => link(l, x))); m.append(g); }
+    else { F.forEach(f => m.append(set(f.n, f.t, f.labs.map(l => link(l, x)), f === x.f))); m.append(set(FREE.n, '外部網站，開新分頁', D.free.map(outer), !!x.link)); }
     window.scrollTo(0, 0); open();
   }
   document.addEventListener('securitypolicyviolation', e => { if (fr && /teachsimlab/.test(e.blockedURI)) fail('這個網頁不能放外部網站，實驗要到 TeachSim Lab 才打得開。'); });
