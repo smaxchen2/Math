@@ -155,6 +155,8 @@
 .adm .ask { padding: 12px 14px; background: var(--amber-soft); border-bottom: 1px solid var(--rule); } .adm .ask p { font-size: 17px; margin-bottom: 8px; }
 .adm .none { padding: 12px 14px; color: var(--muted); }
 .adm .msg { padding: 9px 14px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; } .adm .msg:last-child { border-bottom: 0; } .adm .msg time { color: var(--muted); font-size: 14px; margin-left: 8px; } .adm .msg.me { background: var(--accent-soft); }
+.adm .av img { width: 100%; height: 100%; border-radius: 50%; display: block; } .adm .av.pic { background: none; box-shadow: none; }
+.adm .pho { display: flex; align-items: center; gap: 14px; padding: 12px 14px; } .adm .pho img { flex: none; width: 88px; height: 88px; border-radius: 50%; } .adm .pho span { flex: 1; color: var(--muted); font-size: 15px; }
 .adm h3 + .hint { margin-top: 0; }
 @media (prefers-reduced-motion: reduce) { .adm .sw i::before { transition: none; } }
 /*/ADMINCSS*/
@@ -188,7 +190,7 @@ const why = r => (r && r.err === 'lock' && r.mins ? '錯太多次，' + (r.mins 
 const DEV = { iphone: 'iPhone', ipad: 'iPad', android: 'Android 手機', tablet: 'Android 平板', windows: 'Windows 電腦', mac: 'Mac', chromebook: 'Chromebook', linux: 'Linux 電腦', other: '其他裝置' };
 const BR = { safari: 'Safari', chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox', samsung: '三星瀏覽器', line: 'LINE 內開啟', facebook: 'Facebook 內開啟', other: '其他瀏覽器' };
 const KIND = { in: '登入', back: '回來練習', no: '密碼打錯', lock: '錯太多次，鎖住', off: '停用的帳號想登入', none: '沒有這個帳號', adm: '管理者登入', admno: '管理頁密碼打錯', ipno: '被擋的 IP 想進來',
-  'a:add': '新增帳號', 'a:pw': '重設密碼', 'a:name': '改名字', 'a:off': '停用帳號', 'a:on': '重新啟用', 'a:out': '踢掉', 'a:unlock': '解開鎖住', 'a:del': '刪除帳號', 'a:block': '擋掉 IP', 'a:free': '解除擋 IP', 'a:set': '改設定', 'a:addp': '新增家長帳號', 'a:kin': '改家長的小孩', 'a:mine': '改我家的小孩', 'a:chat': '聊天', 'p:chat': '家長改聊天' };
+  'a:add': '新增帳號', 'a:pw': '重設密碼', 'a:name': '改名字', 'a:off': '停用帳號', 'a:on': '重新啟用', 'a:out': '踢掉', 'a:unlock': '解開鎖住', 'a:del': '刪除帳號', 'a:block': '擋掉 IP', 'a:free': '解除擋 IP', 'a:set': '改設定', 'a:addp': '新增家長帳號', 'a:kin': '改家長的小孩', 'a:mine': '改我家的小孩', 'a:chat': '聊天', 'p:chat': '家長改聊天', 'a:av': '頭像照片', 'p:av': '家長改頭像照片' };
 /* 小鎮和聊天的畫面：social/web/watch.js 原封不動，加上 kid.js 裡的貼圖。tools/build.py 會抄，不要在這裡改 */
 const TOWN = (() => {
 /*TOWNJS*/
@@ -326,7 +328,10 @@ const WD = '日一二三四五六';
 const dayName = (k, now) => { const y = new Date(now); y.setDate(y.getDate() - 1); if (k === dk(now)) return '今天'; if (k === dk(y)) return '昨天'; const a = k.split('-'), d = new Date(+a[0], a[1] - 1, +a[2]); return +a[1] + '/' + +a[2] + '（' + WD[d.getDay()] + '）'; };
 const ago = (t, now) => { if (!t) return '還沒登入過'; const m = Math.floor((now - t) / 6e4); if (m < 3) return '剛剛'; if (m < 60) return m + ' 分鐘前'; return dayName(dk(t), now) + ' ' + hm(t); };
 const dur = s => { const m = Math.round(s / 60); return !s ? '' : m < 1 ? '不到 1 分鐘' : m < 60 ? m + ' 分鐘' : Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + m % 60 + ' 分' : ''); };
-const av = a => '<span class="av c' + (a.c % 6 | 0) + '" aria-hidden="true">' + esc(Array.from(a.name)[0] || '？') + '</span>';
+/* 頭像照片：大人看得到、能移除。照片存在 PIC（代號 → 圖），名單更新時只拿沒拿過的 */
+const PIC = {}, pic = a => (a.av && a.av.f && PIC[a.av.f]) || '';
+const av = a => (pic(a) ? '<span class="av pic" aria-hidden="true"><img src="' + pic(a) + '" alt=""></span>' : '<span class="av c' + (a.c % 6 | 0) + '" aria-hidden="true">' + esc(Array.from(a.name)[0] || '？') + '</span>');
+async function photos() { let n = 0; for (const a of S ? S.accts : []) { if (!a.av || !a.av.f || PIC[a.av.f] != null) continue; const f = a.av.f; PIC[f] = ''; const r = await call('av.see', { id: a.id }); if (r.f && /^[A-Za-z0-9+/=]+$/.test(r.d || '')) { PIC[r.f] = 'data:image/jpeg;base64,' + r.d; n++; } else if (r.err) delete PIC[f]; } if (n) paint(); }
 
 let S = null, tab = 'who', who = null, D = null, TB = null, L = { rows: [], more: false, who: '' }, U = {};
 const isPar = a => a.r === 'par', kids = () => S.accts.filter(a => !isPar(a)), byId = id => S.accts.find(a => a.id === id);
@@ -336,7 +341,7 @@ const week = now => [6, 5, 4, 3, 2, 1, 0].map(i => { const d = new Date(now); d.
 async function boot() {
   const r = await call('state', { tz: -new Date().getTimezoneOffset() });
   if (r.err) return gate(r.err === 'auth' ? '' : why(r));
-  S = r; if (PAR && S.accts.length === 1 && !who) { who = S.accts[0].id; loadD(); } paint();
+  S = r; if (PAR && S.accts.length === 1 && !who) { who = S.accts[0].id; loadD(); } paint(); photos();
   if (!Object.keys(U).length) {
     if (typeof o.units === 'object') U = o.units;
     else fetch(o.units).then(x => x.json()).then(j => { U = j; if (who) paint(); }).catch(() => {});
@@ -412,7 +417,7 @@ function detail(now) {
   if (!PAR) h += '<div class="cardl"><dl>' + (isPar(a) ? '' : '<div><dt>最後使用</dt><dd>' + (a.live ? '<span class="live">現在在線上</span>' : ago(a.seen, now)) + '</dd></div>') + '<div><dt>最後登入</dt><dd>' + (l.t ? dayName(dk(l.t), now) + ' ' + hm(l.t) : '還沒登入過') + '</dd></div>' + place(l)
     + (isPar(a) ? '' : '<div><dt>一共答對</dt><dd>' + a.right + ' 題</dd></div>') + '<div><dt>開帳號</dt><dd>' + dayName(dk(a.t), now) + '</dd></div></dl></div>';
   if (isPar(a)) h += '<h3>他的小孩</h3><div class="cardl"><div class="blk"><span>' + (a.kids.length ? names(a.kids) : '還沒有連到小孩') + '</span><button type="button" class="b" data-a="kin">改</button></div></div><p class="hint">他只看得到這幾個小孩：練了什麼、獎品和聊天。</p>';
-  else h += prizes(a, now) + chat(a) + (PAR ? '' : family(a, now)) + did(a);
+  else h += prizes(a, now) + photo(a, now) + chat(a) + (PAR ? '' : family(a, now)) + did(a);
   if (PAR) return h;
   if (D && D.log.length) h += '<h3>最近的登入</h3>' + byDay(D.log, now, false).replace(/<h2 class="day"/g, '<h2 class="day" style="font-size:17px;margin-top:10px"');
   return h + '<h3>管理</h3><div class="btns">' + (a.lock > now ? '<button type="button" class="b pri" data-a="unlock">解開鎖住</button>' : '') + '<button type="button" class="b" data-a="out">踢掉</button><button type="button" class="b' + (a.on ? ' red' : ' pri') + '" data-a="onoff">' + (a.on ? '停用' : '重新啟用') + '</button>'
@@ -430,6 +435,13 @@ function prizes(a, now) {
     + (z.items.length ? z.items.map(x => '<div class="blk"><span>' + esc(x.n) + '<small>' + x.p + ' 分' + (x.p > z.can ? '，還差 ' + (x.p - z.can) + ' 分' : '') + '</small></span><button type="button" class="b" data-a="pedit" data-v="' + esc(x.i) + '">改</button></div>').join('') : '<p class="none">還沒有訂獎品。</p>') + '</div>'
     + '<p style="margin-top:10px"><button type="button" class="b wide" data-a="pedit" data-v="">加一個獎品</button></p>'
     + '<p class="hint">他按「我要換」，你按同意才扣分，獎品你自己給他。' + (how ? '<br>積分是這樣來的：' + how + '。' : '') + (old.length ? '<br>換過的：' + old.map(x => dayName(dk(x.t), now) + ' ' + esc(x.n) + ' ' + x.p + ' 分').join('、') : '') + '</p>';
+}
+/* 頭像照片的開關和那一張照片。自己家的一開始就開著；同學的先關著，由他爸媽或管理者打開 */
+function photo(a, now) {
+  if (!a.av) return ''; const v = a.av, shut = PAR && v.x;
+  return '<h3>頭像照片</h3><div class="cardl">' + sw('avon', v.y, '讓他放自己的照片', shut ? '管理者關掉了，要打開請找管理者。' : v.y ? '登入的人都看得到這張照片。' : '關著。打開以後，登入的人都看得到這張照片。', shut)
+    + (v.f ? '<div class="pho">' + (pic(a) ? '<img src="' + pic(a) + '" alt="' + esc(a.name) + '放的照片">' : '') + '<span>' + dayName(dk(v.t), now) + ' ' + hm(v.t) + ' 放的' + (v.y ? '' : '<br>現在別人看不到') + '</span><button type="button" class="b red" data-a="avrm">移除</button></div>' : '<p class="none">還沒有放照片，現在是動物頭像。</p>') + '</div>'
+    + '<p class="hint">移除以後，大家那邊馬上換回動物。他還可以再放；不要他放，就把開關關掉。</p>';
 }
 function chat(a) {
   if (a.chat == null) return '';                                              // 還沒接上聊天
@@ -498,6 +510,8 @@ const ACT = {
   kin: () => { const a = byId(who); sheet('<h2>' + esc(a.name) + '</h2>' + kidPick(a.kids, '他的小孩（可以選兩個以上）') + YES('改好了'), () => run('kin', { id: a.id, kids: picked() })); },
   mine: () => { const a = byId(who); if (!a.mine) return run('mine', { id: a.id, on: true }); sheet('<h2>' + esc(a.name) + '是同學？</h2><p>獎品和聊天會改由他爸媽管。你替他打開的聊天會先關掉，等他爸媽自己打開。</p>' + YES('改成同學'), () => run('mine', { id: a.id, on: false })); },
   chat: () => { const a = byId(who); if (a.chat && !a.chatx) return run('chat', { id: a.id, on: false }); sheet(TOWN.ASK(a.name) + YES('知道了，打開'), () => run('chat', { id: a.id, on: true })); },
+  avon: () => { const a = byId(who); if (a.av.y) return run('av.on', { id: a.id, on: false }); sheet('<h2>讓' + esc(a.name) + '放自己的照片？</h2><p>登入的人都看得到這張照片，包括同學。你隨時可以關掉或移除。</p>' + YES('知道了，打開'), () => run('av.on', { id: a.id, on: true })); },
+  avrm: () => { const a = byId(who); sheet('<h2>移除' + esc(a.name) + '的照片？</h2><p>照片會刪掉，頭像換回動物。</p>' + YES('移除', true), () => run('av.rm', { id: a.id })); },
   chatx: () => { const a = byId(who); run('chatx', { id: a.id, on: !!a.chatx }); },
   said: () => { const a = byId(who); sheet('<h2>' + esc(a.name) + '的聊天</h2><div id="twp"><p class="hint">讀取中…</p></div><div class="btns"><button type="button" class="b" data-a="no">關閉</button></div>', () => {}); TOWN.parent($('#twp'), { call, id: a.id, name: a.name }); },
   pedit: v => { const x = D.pz.items.find(y => y.i === v); sheet('<h2>' + (x ? '改獎品' : '加一個獎品') + '</h2><label for="shPz">獎品</label><input id="shPz" maxlength="20" autocomplete="off" placeholder="例如：週末看電影" value="' + esc(x ? x.n : '') + '"><label for="shPt">要幾分</label><input id="shPt" inputmode="numeric" maxlength="5" autocomplete="off" value="' + (x ? x.p : '') + '"><p class="hint" style="margin-bottom:0">' + esc(byId(who).name) + '現在可以花 ' + D.pz.can + ' 分。</p>' + YES(x ? '改好了' : '加上去') + (x ? '<p style="margin-top:12px"><button type="button" class="b red" data-a="pdel" data-v="' + esc(x.i) + '">拿掉這個獎品</button></p>' : ''), () => run('pz.put', { id: who, i: x ? x.i : '', n: $('#shPz').value.trim(), p: /^\d+$/.test($('#shPt').value.trim()) ? +$('#shPt').value : 0 })); },

@@ -107,7 +107,7 @@ export default {
       let uo = ''; try { uo = new URL(units).origin; } catch (e) { /* 沒設定：只顯示單元代號 */ }
       return new Response(ADMIN.replace('/*TITLE*/', par ? '練功房家長頁' : '練功房管理').replace('"/*ROLE*/"', par ? '"parent"' : '"admin"').replace('"/*UNITS*/"', () => JSON.stringify(units).replace(/</g, '\\u003c')).replace(/<script>/g, '<script nonce="' + n + '">'), { headers: {
         'content-type': 'text/html; charset=utf-8', 'cache-control': 'no-store', 'x-content-type-options': 'nosniff', 'referrer-policy': 'no-referrer', 'x-robots-tag': 'noindex',
-        'content-security-policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; connect-src 'self' " + uo + "; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" } });
+        'content-security-policy': "default-src 'none'; script-src 'nonce-" + n + "'; style-src 'unsafe-inline' https://fonts.googleapis.com; font-src https://fonts.gstatic.com; img-src data:; connect-src 'self' " + uo + "; form-action 'self'; base-uri 'none'; frame-ancestors 'none'" } });
     }
     if (env.ASSETS) return site(req, env, url);
     if (p === '/') return Response.redirect(url.origin + '/admin', 302);

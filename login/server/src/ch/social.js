@@ -14,7 +14,7 @@ function soc(S) {
     send: (ws, o) => { try { ws.send(JSON.stringify({ k: 'ch', ...o })); } catch (e) { /* 已經斷了 */ } },
     kid: id => S.one("SELECT id, name, c FROM accts WHERE id = ? AND active = 1 AND COALESCE(r, 'kid') = 'kid'", id),
     kids: () => S.all("SELECT id, name, c FROM accts WHERE active = 1 AND COALESCE(r, 'kid') = 'kid' ORDER BY t"),
-    can: id => S.canChat(id), set: () => { try { return JSON.parse(S.conf('ch.set') || '{}'); } catch (e) { return {}; } }, setSet: o => S.setConf('ch.set', JSON.stringify(o)),
+    photo: id => (S.photo ? S.photo(id) : ''), can: id => S.canChat(id), set: () => { try { return JSON.parse(S.conf('ch.set') || '{}'); } catch (e) { return {}; } }, setSet: o => S.setConf('ch.set', JSON.stringify(o)),
     note: (code, name, text) => { S.did(code, [name, text].filter(Boolean).join('：')); },
   }, new SqlDb(S.sql, () => Date.now()));
   made.set(S, x); return x;

@@ -311,14 +311,15 @@ function gate(msg) {
 }
 const WHY = { out: '你被登出了，再登入一次就好。做過的題目都還在。', off: '這個帳號停用了，請找管理者。做過的題目都還在。' };
 let gone = false;
+const noPhoto = () => { try { localStorage.removeItem('math-photo-v1'); } catch (e) { /* 本來就沒有 */ } };   // 頭像照片只留在登入的時候
 function bye(why) {
-  if (gone) return; gone = true; stopLine();
+  if (gone) return; gone = true; stopLine(); noPhoto();
   if (why === 'ip') { sayView(cover(), '這個網路不能用', '管理者擋住了這個網路，請找管理者。做過的題目都還在這台裝置。', '再試一次', () => location.reload()); return; }
   save({ t: null, msg: WHY[why] }); me = null; location.reload();   // 重新打開：頁面自己先把還沒存的存好，再換成登入畫面
 }
 async function signOut() {
   if (navigator.onLine !== false) await Promise.race([sweep(), wait(6000)]);
-  await Promise.race([call('bye'), wait(4000)]); save({ t: null }); stopLine(); location.reload();
+  await Promise.race([call('bye'), wait(4000)]); save({ t: null }); noPhoto(); stopLine(); location.reload();
 }
 
 /* ------------------------------------------------------------ 這台裝置的使用者名單：登入的人一定在裡面，而且是現在練習的人 */

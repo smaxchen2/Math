@@ -5,6 +5,7 @@
      send(物件) → 送到伺服器（MATH_LOGIN_API.send，k 是 'ch'），沒連上回 false
      me     { name }；pos() 現在的位置 { x, y }；av() 頭像的代號
      face(人, 'body' | 'head') → 頭像的 SVG 文字。人：{ n 名字, c 顏色 0–5, v 頭像代號 }；TownChat.look(人.v) 換回積分那邊的 look
+     pic(代號 f) → 頭像照片（data: 網址），還沒拿到或沒有就是空的；拿到以後叫 pics()
      room(代號) → 那一間門口的位置 { x, y }
      seen   { get(), set(物件) } 記住看過規則沒有、看到哪一句；沒給就只記這一次
      peers  3D 小鎮給的 handle.peers（town-3d/INTERFACE.md 第 6 節）。給了就由 3D 畫別人和泡泡，不用 layer、face 的全身、room、me_
@@ -21,7 +22,7 @@ function TownChat(o) {
 
   /* ---- 地圖上的人 ---- */
   const P3 = o.peers || null, people = el('div', 'tc tc-ppl'); if (!P3) o.layer.append(people);
-  const one = q => ({ id: q.p, n: q.n, c: q.c, look: TownChat.look(q.v), x: q.x, y: q.y, in: q.r === 'town' ? null : q.r });
+  const one = q => ({ id: q.p, n: q.n, c: q.c, look: TownChat.look(q.v), pic: o.pic ? o.pic(q.f) : '', x: q.x, y: q.y, in: q.r === 'town' ? null : q.r });
   const dist = (a, b) => Math.hypot(a.x - b.x, a.y - b.y);
   function put(p, x, y, walk) {
     const e = p.el, d = p.x == null ? 0 : dist(p, { x, y }), ms = walk ? Math.min(6000, Math.max(300, d * 6)) : 0;
@@ -30,7 +31,7 @@ function TownChat(o) {
     clearTimeout(p.w); e.classList.toggle('walk', ms > 0); if (ms) p.w = setTimeout(() => e.classList.remove('walk'), ms); return ms;
   }
   function draw(p) {
-    if (P3) { const q = ppl[p.p] || (ppl[p.p] = {}); Object.assign(q, { p: p.p, n: p.n, c: p.c, v: p.v, r: p.r }); if (p.x != null) { q.x = p.x; q.y = p.y; } if (q.up || Object.values(ppl).filter(z => z.up).length < 20) { q.up = 1; P3.put(one(q)); } return; }
+    if (P3) { const q = ppl[p.p] || (ppl[p.p] = {}); Object.assign(q, { p: p.p, n: p.n, c: p.c, v: p.v, f: p.f, r: p.r }); if (p.x != null) { q.x = p.x; q.y = p.y; } if (q.up || Object.values(ppl).filter(z => z.up).length < 20) { q.up = 1; P3.put(one(q)); } return; }
     let q = ppl[p.p]; if (!q) { q = ppl[p.p] = { el: el('div', 'tc-p') }; people.append(q.el); }
     Object.assign(q, { p: p.p, n: p.n, c: p.c, v: p.v }); const inside = p.r !== 'town', was = q.r; q.r = p.r;
     q.el.classList.toggle('in', inside); q.el.innerHTML = '<div class="tc-b"></div><div class="tc-f">' + o.face(p, inside ? 'head' : 'body') + '</div><div class="tc-n">' + esc(p.n) + '</div>';
@@ -118,10 +119,10 @@ function TownChat(o) {
       msgs = m.msgs; const l = seen.get().last || 0; unread = msgs.filter(x => x.i > l && x.p !== me).length; badge(); if (!set.chat && open) show(false); btn.hidden = !set.chat || open; lock(); if (open) { unread = 0; badge(); paint(); }
     },
     again() { enter(); },
-    p(m) { if (on && m.p.p !== me) draw(m.p); },
+    p(m) { if (!on) return; if (m.p.p !== me) draw(m.p); const old = msgs.filter(x => x.p === m.p.p && (x.f || '') !== (m.p.f || '')); if (old.length) { old.forEach(x => { x.f = m.p.f; }); if (open) paint(true); } },
     go(m) { const p = ppl[m.p]; if (!p || p.r !== 'town') return; if (P3) { p.x = m.x; p.y = m.y; if (p.up) P3.put(one(p)); } else put(p, m.x, m.y, true); },
     gone(m) { gone(m.p); },
-    ppl(m) { const k = {}; m.ppl.forEach(p => { k[p.p] = 1; const q = ppl[p.p]; if (!q || q.r !== p.r || q.n !== p.n || q.v !== p.v) draw(p); }); Object.keys(ppl).forEach(p => { if (!k[p]) gone(p); }); },
+    ppl(m) { const k = {}; m.ppl.forEach(p => { k[p.p] = 1; const q = ppl[p.p]; if (!q || q.r !== p.r || q.n !== p.n || q.v !== p.v || (q.f || '') !== (p.f || '')) draw(p); }); Object.keys(ppl).forEach(p => { if (!k[p]) gone(p); }); },
     say(m) {
       msgs.push(m.m); if (msgs.length > 120) msgs = msgs.slice(-100); bubble(m.m); if (m.m.p === me) { if (m.m.k === 't' && wait != null) { input.value = ''; wait = null; } } else if (!open) { unread++; badge(); }
       if (open) { keep({ last: m.m.i }); paint(m.m.p !== me); }
@@ -137,6 +138,7 @@ function TownChat(o) {
   return {
     up: enter, got(m) { if (m.o && Object.prototype.hasOwnProperty.call(GOT, m.o)) GOT[m.o](m); else if (m.on === false || m.on === true) enter(); },
     moved(x, y) { let ms = 0; if (o.stage) ms = put(mine, x, y, true); send({ o: 'go', x: Math.round(x), y: Math.round(y) }); return ms; },
+    pics() { if (P3) Object.values(ppl).forEach(q => { if (q.up && q.f) P3.put(one(q)); }); if (open) paint(true); },   // 有照片拿到了
     hide() { show(false); }, isOpen: () => open,
     stop() { clearInterval(beat); clearTimeout(timer); document.removeEventListener('visibilitychange', vis); if (vv) vv.removeEventListener('resize', fit); people.remove(); dock.remove(); try { clear(); } catch (e) { ppl = {}; /* 3D 已經拆掉了 */ } },
   };

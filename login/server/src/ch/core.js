@@ -9,6 +9,7 @@
      send(連線, 物件)
      kid(id)               { id, name, c } 或 null（停用的、家長帳號，都給 null）
      kids()                全部小孩的帳號
+     photo(id)             大家看得到的頭像照片的代號，沒有就是空的（可以不給）
      can(id)               聊天打開了沒有（家長開的和管理者關的，由登入那一邊管）
        kid 和 can 問得很頻繁，這裡會記十秒；帳號或開關有變時要叫 gate(id)，馬上生效
      set(), setSet(物件)    小鎮的設定
@@ -33,7 +34,8 @@ const today = t => Math.floor((t + 8 * HOUR) / DAY);                            
 export class Social {
   constructor(host, db) { this.host = host; this.db = db; this.mem = {}; this.swept = 0; this.memo = {}; this.cfg = null; this.memoAt = 0; }
   fresh() { const t = this.host.now(); if (t - this.memoAt > 10000) { this.memo = {}; this.cfg = null; this.memoAt = t; } }
-  know(id) { this.fresh(); return this.memo[id] || (this.memo[id] = { a: this.host.kid(id), can: !!this.host.can(id) }); }
+  know(id) { this.fresh(); return this.memo[id] || (this.memo[id] = { a: this.host.kid(id), can: !!this.host.can(id), f: (this.host.photo && this.host.photo(id)) || '' }); }
+  pic(id) { const f = this.know(id).f; return f ? { f } : {}; }
   acct(id) { return this.know(id).a; }
   set() { this.fresh(); return this.cfg || (this.cfg = { ...SET0, ...this.host.set() }); }
   row(id) { return this.db.kid(id) || this.db.addKid(id); }
@@ -47,7 +49,7 @@ export class Social {
     for (const [s, at] of this.host.sockets()) { if (!at.p || !this.host.alive(s, at)) continue; const x = o[at.a], v = (at.p.r === 'town' ? FOREVER : 0) + at.p.t; if (!x || v > x.v) o[at.a] = { v, p: at.p }; }
     return o;
   }
-  face(id, p) { const a = this.acct(id), r = this.row(id); return { p: r.pid, n: this.nameOf(a, r), c: a.c | 0, v: r.av || '', r: p.r, ...(p.r === 'town' ? { x: p.x, y: p.y } : {}) }; }
+  face(id, p) { const a = this.acct(id), r = this.row(id); return { p: r.pid, n: this.nameOf(a, r), c: a.c | 0, v: r.av || '', ...this.pic(id), r: p.r, ...(p.r === 'town' ? { x: p.x, y: p.y } : {}) }; }
   others(id) { const h = this.here(); return Object.keys(h).filter(x => x !== id && this.open(x)).map(x => this.face(x, h[x].p)); }
   tell(o, not) { for (const [s, at] of this.host.sockets()) if (s !== not && at.p && at.p.r === 'town' && this.open(at.a)) this.host.send(s, o); }   // 只送給人在小鎮上、而且開著的；練習頁收不到
   place(id, not) {                                               // 這個人現在在哪，告訴小鎮上的人；順便記他什麼時候看得到聊天室（家長看對話用）
@@ -76,7 +78,7 @@ export class Social {
     const r = this.row(id), ms = set.chat ? this.db.recent(t - DAY, 30) : []; if (set.chat) this.db.sawStart(id, ms.length ? ms[0].i : t);
     this.host.send(s, { o: 'town', on: true, me: r.pid, chat: set.chat, type: set.type, mute: r.mute > t ? r.mute : 0, ppl: this.others(id), msgs: ms.map(m => this.pub(m)) });
   }
-  pub(m) { const a = this.acct(m.a), r = this.db.kid(m.a); return { i: m.i, p: r ? r.pid : 0, n: a ? this.nameOf(a, r) : '', c: a ? a.c | 0 : 0, v: (r && r.av) || '', k: m.k, x: m.x }; }
+  pub(m) { const a = this.acct(m.a), r = this.db.kid(m.a); return { i: m.i, p: r ? r.pid : 0, n: a ? this.nameOf(a, r) : '', c: a ? a.c | 0 : 0, v: (r && r.av) || '', ...(a ? this.pic(m.a) : {}), k: m.k, x: m.x }; }
   say(s, at, j) {
     const id = at.a, t = this.host.now(), set = this.set(), no = (w, o) => this.host.send(s, { o: 'no', w, ...o });
     if (!at.p || at.p.r !== 'town' || !set.chat || !this.open(id)) return no('off');

@@ -3,10 +3,11 @@
 import { DurableObject } from 'cloudflare:workers';
 import { isObj, num0, mergeDoc } from './merge.js';
 import * as pz from './pz/prizes.js';                             // 換獎品，從 prizes/ 抄來的（tools/build.py 會抄）
+import * as av from './av/avatar.js';                             // 頭像照片，從 avatar/ 抄來的
 import * as ch from './ch/social.js';                             // 小鎮看到彼此和聊天，從 social/ 抄來的
 
 /* 另外寫的功能（獎品、聊天）都照 README「你們的程式怎麼接進來」的樣子，掛在這裡就好 */
-const MODS = [pz, ch];
+const MODS = [pz, ch, av];
 const modOf = (part, op) => { for (const m of MODS) if (m[part] && Object.prototype.hasOwnProperty.call(m[part], op)) return m[part][op]; return null; };
 
 const MIN = 6e4, DAYMS = 864e5, enc = new TextEncoder();
@@ -82,7 +83,8 @@ export class Store extends DurableObject {
     was.filter(k => !now.includes(k)).forEach(k => this.recheck(k));
   }
   /* 誰管哪個小孩變了：打開聊天的那個人不再管他，聊天就關掉，等現在管他的人自己打開 */
-  recheck(id) { const a = this.kid(id); if (a && a.chat && !this.carers(id).includes(a.chatby)) { this.sql.exec("UPDATE accts SET chat = 0, chatby = '' WHERE id = ?", id); this.chatNow(id); } }
+  recheck(id) { const a = this.kid(id); if (a && a.chat && !this.carers(id).includes(a.chatby)) { this.sql.exec("UPDATE accts SET chat = 0, chatby = '' WHERE id = ?", id); this.chatNow(id); } if (a) av.recheck(this, id); }
+  photo(id) { return av.photo(this, id); }                                                               // 大家看得到的那一張照片的代號，小鎮和聊天用
   setChat(a, on, by) { this.sql.exec('UPDATE accts SET chat = ?, chatby = ? WHERE id = ?', on ? 1 : 0, on ? by : '', a.id); this.chatNow(a.id); }
   chatNow(id) { this.gates(id); this.tell(id, { k: 'ch', on: this.canChat(id) }); }                                  // 小孩人已經在小鎮那一頁：馬上進去或收起來
   gates(id) { for (const m of MODS) if (m.gate) m.gate(this, id); }                                       // 聊天開關、名字、停用有變：小鎮上馬上生效
@@ -294,7 +296,7 @@ const PAR = {
   state(b, me) {
     const now = Date.now(), { wk, right } = this.week(now, tzOf(b), false);
     const accts = this.all("SELECT a.id, a.name, a.c, a.active, a.chat, a.chatx FROM kin JOIN accts a ON a.id = kin.k WHERE kin.p = ? AND a.r = 'kid' ORDER BY a.t", me.id)
-      .map(a => ({ id: a.id, name: a.name, c: a.c, r: 'kid', on: !!a.active, wk: wk[a.id] || {}, right: right[a.id] || 0, par: [], chat: !!a.chat, chatx: !!a.chatx, pz: pz.brief(this, a.id), tells: ch.carer['ch.care'](this, a, {}).tells.length }));
+      .map(a => ({ id: a.id, name: a.name, c: a.c, r: 'kid', on: !!a.active, wk: wk[a.id] || {}, right: right[a.id] || 0, par: [], chat: !!a.chat, chatx: !!a.chatx, av: av.brief(this, a.id), pz: pz.brief(this, a.id), tells: ch.carer['ch.care'](this, a, {}).tells.length }));
     return { now, me: { name: me.name }, accts, set: { keep: this.keep() } };
   },
   acct(b, me, a) { return { pages: this.pages(a.id), pz: pz.carer['pz.list'](this, a, b, me) }; },
@@ -315,7 +317,7 @@ const OPS = {
     for (const a of this.all('SELECT id, name, c, active, t, seen, last, r, chat, chatx FROM accts ORDER BY t')) {
       const f = this.one('SELECT until FROM fails WHERE k = ?', await fk(this, a.name)), o = { id: a.id, name: a.name, c: a.c, r: a.r, on: !!a.active, t: a.t, seen: live[a.id] ? now : a.seen, last: a.last ? JSON.parse(a.last) : null, lock: f ? f.until : 0 };
       if (a.r === 'par') o.kids = kin['p' + a.id] || [];
-      else { const c = kin['k' + a.id] || []; Object.assign(o, { live: live[a.id] || 0, wk: wk[a.id] || {}, right: right[a.id] || 0, mine: c.includes(ME), par: c.filter(p => p !== ME), chat: !!a.chat, chatx: !!a.chatx, pz: c.includes(ME) ? pz.brief(this, a.id) : { can: 0, ask: 0 } }); }
+      else { const c = kin['k' + a.id] || []; Object.assign(o, { live: live[a.id] || 0, wk: wk[a.id] || {}, right: right[a.id] || 0, mine: c.includes(ME), par: c.filter(p => p !== ME), chat: !!a.chat, chatx: !!a.chatx, av: av.brief(this, a.id), pz: c.includes(ME) ? pz.brief(this, a.id) : { can: 0, ask: 0 } }); }
       accts.push(o);
     }
     return { now, accts, tells: ch.admin['ch.told'](this, {}).tells.length, set: { need: this.needs(), keep: this.keep() }, blocks: this.all('SELECT ip, t FROM blocks ORDER BY t DESC') };

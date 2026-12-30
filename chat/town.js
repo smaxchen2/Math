@@ -5,6 +5,7 @@ function TownChatStart(RW, API) {
   const KEY = 'town-chat-v1', all = () => { try { return JSON.parse(localStorage.getItem(KEY)) || {}; } catch (e) { return {}; } }, me = () => (API.state().me || {});
   const mem = {}, seen = { get: () => mem[me().id] || (mem[me().id] = all()[me().id] || {}), set: x => { mem[me().id] = x; try { localStorage.setItem(KEY, JSON.stringify(Object.assign(all(), { [me().id]: x }))); } catch (e) { /* 這一次有效就好 */ } } };
   const dock = document.createElement('div'), host = document.getElementById('rwTown'), send = m => API.send(m), code = () => TownChat.code(RW.view().look);
+  const who = p => { const s = RW.pic ? RW.pic(p.f) : ''; return RW.face(TownChat.look(p.v) || (s ? { b: 'bear' } : null), { pic: s }); };      // 有放照片的畫照片，沒有的畫動物
   dock.className = 'tc-over'; dock.style.cssText = 'position:fixed;top:0;right:0;bottom:0;left:0;z-index:30;pointer-events:none'; document.body.append(dock);   // 在房子上面，在開寶箱、換頭像的小視窗（45、60）下面
   let chat = null, at = '', look = code();
   const away = () => { if (chat) chat.hide(); dock.hidden = true; };
@@ -18,10 +19,10 @@ function TownChatStart(RW, API) {
     try { peers.set([]); } catch (e) { /* 沒有舊的 */ }
     chat = TownChat({ peers, dock, send, seen, me: { n: me().name || '' }, pos: () => RW.town.pos(), av: code, back: () => { at = ''; where(); },
       onShow: h => { if (host) host.style.bottom = h && innerWidth < 860 ? h - 20 + 'px' : ''; /* 手機上對話窗打開時，小鎮縮到上面，還看得到自己和別人 */ },
-      face: p => RW.face(TownChat.look(p.v)) || '<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#9aa5a0"/></svg>' });
+      pic: f => (RW.pic ? RW.pic(f) : ''), face: p => who(p) || '<svg viewBox="0 0 10 10" aria-hidden="true"><circle cx="5" cy="5" r="5" fill="#9aa5a0"/></svg>' });
     at = ''; dock.hidden = false; where();
   }
-  const off = [API.on('ch', m => { if (!chat) return; if (at === 'town' || m.on === false) chat.got(m); else if (!m.o && m.on) { at = ''; where(); } }), RW.town.onMove((x, y) => { if (chat && at === 'town') chat.moved(x, y); }), RW.town.onHall(() => setTimeout(where, 0)),
+  const off = [RW.onPic && RW.onPic(() => { if (chat) chat.pics(); }), API.on('ch', m => { if (!chat) return; if (at === 'town' || m.on === false) chat.got(m); else if (!m.o && m.on) { at = ''; where(); } }), RW.town.onMove((x, y) => { if (chat && at === 'town') chat.moved(x, y); }), RW.town.onHall(() => setTimeout(where, 0)),
     RW.on(() => { const c = code(); if (c !== look) { look = c; if (c) send({ k: 'ch', o: 'av', v: c }); } })];
   const eye = host ? new MutationObserver(where) : null; if (eye) eye.observe(host, { attributes: true, attributeFilter: ['hidden'] });
   document.addEventListener('rw-town', fresh); fresh();
