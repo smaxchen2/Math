@@ -1,0 +1,56 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>把記錄帶到新網址</title>
+<meta name="robots" content="noindex">
+<style>
+body { margin: 0; min-height: 100vh; display: grid; place-items: center; background: #2c6e58; font: 18px/1.6 -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", sans-serif; }
+main { box-sizing: border-box; width: min(420px, calc(100% - 32px)); background: #fff; color: #1f2d2a; border-top: 12px solid #f3c74f; border-radius: 10px; padding: 24px 20px; }
+h1 { font: 700 26px/1.3 "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", serif; margin: 0 0 6px; } p { margin: 0 0 14px; }
+a, button { box-sizing: border-box; display: grid; place-items: center; width: 100%; min-height: 56px; margin-top: 8px; border-radius: 12px; border: 2px solid #2c6e58; background: none; color: #2c6e58; font: inherit; font-weight: 700; text-decoration: none; cursor: pointer; }
+a { background: #2c6e58; color: #fff; } [hidden] { display: none; }
+</style>
+</head>
+<body>
+<main><h1 id="h">正在帶過去…</h1><p id="t">好了會自己關掉。</p><a id="a" hidden>去新網址</a><button type="button" id="b" hidden>存成備份檔</button></main>
+<script>
+/* 舊網址這一頁：把這個瀏覽器裡的練習記錄交給開它的那一頁。只交給新網址，別的網站收不到。內容和首頁的「備份記錄」一樣。這裡什麼都不改、不刪 */
+(function () {
+  var NEW = 'https://kids-dojo.smax-chen5.workers.dev', $ = function (i) { return document.getElementById(i); };
+  var OWN = /^(math-people-v1|math-reward-v1|math-notes-v1|g[a-z0-9]*math-v[12]|typing-market-v1(-.*)?|qfds\..*)$/, SKIP = { 'qfds.pid': 1, 'qfds.room': 1, 'qfds.roomInfo': 1, 'qfds.sd.room': 1 };
+  function say(h, t, a, b) { $('h').textContent = h; $('t').textContent = t; $('a').hidden = !a; $('b').hidden = !b; }
+  function pics() {
+    return new Promise(function (res) {
+      var o = {}, end = setTimeout(function () { res(o); }, 8000), fin = function () { clearTimeout(end); res(o); };
+      try {
+        var q = indexedDB.open('math-notes', 1); q.onupgradeneeded = function () { q.result.createObjectStore('x'); }; q.onerror = q.onblocked = fin;
+        q.onsuccess = function () { var db = q.result, c = db.transaction('x').objectStore('x').openCursor(); c.onerror = fin; c.onsuccess = function () { var r = c.result; if (!r) { db.close(); return fin(); } o[String(r.key)] = r.value; r.continue(); }; };
+      } catch (e) { fin(); }
+    });
+  }
+  var data = {}, i, k; try { for (i = 0; i < localStorage.length; i++) { k = localStorage.key(i); if (k && OWN.test(k) && !SKIP[k]) data[k] = localStorage.getItem(k); } } catch (e) { /* 不讓讀：下面會說沒有 */ }
+  $('a').href = NEW + '/';
+  pics().then(function (p) {
+    var out = { app: 'math-backup', v: 1, when: new Date().toISOString(), data: data, pics: p }, w = window.opener, n = 0, timer;
+    $('b').onclick = function () {
+      var name, f, t = new Date(), y = function (x) { return (x < 10 ? '0' : '') + x; };
+      name = '練功房記錄-' + t.getFullYear() + y(t.getMonth() + 1) + y(t.getDate()) + '.json';
+      /* 手機、平板：用分享，可以選「儲存到檔案」。主畫面圖示打開的頁面常常不能下載 */
+      try { f = new File([JSON.stringify(out)], name, { type: 'application/json' }); if (navigator.maxTouchPoints > 1 && navigator.canShare && navigator.canShare({ files: [f] })) return void navigator.share({ files: [f] }).catch(function (e) { if (!e || e.name !== 'AbortError') down(name); }); } catch (e) { /* 改用下載 */ }
+      down(name);
+    };
+    function down(name) {
+      var u = URL.createObjectURL(new Blob([JSON.stringify(out)], { type: 'application/json' })), a = document.createElement('a');
+      a.href = u; a.download = name; a.style.display = 'none'; document.body.appendChild(a); a.click(); a.remove(); setTimeout(function () { URL.revokeObjectURL(u); }, 4000);
+    }
+    if (!w) return say('把記錄帶到新網址', '按主畫面圖示進來的：先按「存成備份檔」，選「儲存到檔案」；再到新網址登入，選「改用備份檔」。不是的話，到新網址登入，按「帶過來」就好。', true, Object.keys(data).length > 0);
+    window.addEventListener('message', function (e) { if (e.origin === NEW && e.data && e.data.k === 'got') { clearInterval(timer); say('帶過去了', '可以關掉這一頁，回到新網址。'); setTimeout(function () { window.close(); }, 400); } });
+    var send = function () { if (n++ > 20) { clearInterval(timer); say('沒有收到回音', '回到新網址再按一次「帶過來」，或在這裡存成備份檔。', false, true); return; } try { w.postMessage(out, NEW); } catch (e) { /* 等下一次 */ } };
+    send(); timer = setInterval(send, 1500);
+  });
+})();
+</script>
+</body>
+</html>

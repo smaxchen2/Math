@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--login--><script>window.MATH_LOGIN = { api: 'same', area: 'learn', page: 'home' };</script><script src="login/login.js?v=5e7b2bc1d1"></script>
 <title>小學練功房：互動教材</title>
 <meta name="description" content="國小互動教材：數學、國文、英文、國中入學考練習和打字。先看圖想一想，再動手練習，每位使用者有自己的學習記錄。">
 <meta name="theme-color" content="#2c6e58">
@@ -203,7 +204,7 @@ html.nblock { overflow: hidden; }
   <div class="note">
     <p>每位使用者有自己的學習記錄，存在這台裝置的瀏覽器裡。進到年級以後，按右上角的名字可以新增使用者或換人。</p>
     <p>iPad 和 iPhone 請用 Safari 分享選單裡的「加入主畫面」，以後從主畫面打開。很多天沒打開的網站，Safari 可能會清掉它存的資料，加入主畫面可以避免。</p>
-    <p>換裝置或怕記錄不見，可以先備份成一個檔案（筆記本也在裡面），之後在新裝置還原。請在平常練習的那個入口備份（Safari 和主畫面圖示的記錄通常是分開存的）。</p>
+    <p>換裝置或怕記錄不見，可以先備份成一個檔案（筆記本、頭像和積分也在裡面），之後在新裝置還原。請在平常練習的那個入口備份（Safari 和主畫面圖示的記錄通常是分開存的）。</p>
     <div class="backup">
       <button type="button" id="backupBtn">備份記錄</button>
       <button type="button" id="restoreBtn">還原記錄</button>
@@ -267,7 +268,7 @@ html.nblock { overflow: hidden; }
 
   /* Backup and restore: every record this site keeps in localStorage — people, each subject's answers,
      typing, and the board games (qfds.*). One JSON file out, the same file back in. */
-  var OWN = /^(math-people-v1|math-notes-v1|g[a-z0-9]*math-v[12]|typing-market-v1(-.*)?|qfds\..*)$/;
+  var OWN = /^(math-people-v1|math-reward-v1|math-notes-v1|g[a-z0-9]*math-v[12]|typing-market-v1(-.*)?|qfds\..*)$/;
   /* qfds.pid names this device to the game server; room keys are live sessions. Never back them up or restore them,
      or two devices restored from one file would be taken for the same player. */
   var SKIP = { 'qfds.pid': 1, 'qfds.room': 1, 'qfds.roomInfo': 1, 'qfds.sd.room': 1 };
@@ -777,5 +778,7 @@ sweep(); refresh(); land(); connect();
 if (history.state && history.state.nb) { show(); draw(); }
 })();
 </script>
+<script>window.RW_PAGE = {"k": "", "up": ""};</script>
+<script src="reward.js?v=98f0a2827e" defer></script>
 </body>
 </html>

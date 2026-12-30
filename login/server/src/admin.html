@@ -1,0 +1,540 @@
+<!DOCTYPE html>
+<html lang="zh-Hant">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>/*TITLE*/</title>
+<meta name="robots" content="noindex">
+<link rel="preconnect" href="https://fonts.googleapis.com">
+<link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=LXGW+WenKai+TC:wght@400;700&display=swap" rel="stylesheet">
+<style>
+/*ADMINCSS*/
+.adm {
+  --paper: #f6f7f2; --card: #ffffff; --ink: #1f2d2a; --muted: #55635f; --rule: #d5dcd6; --grid: rgba(44, 110, 88, .07);
+  --accent: #2c6e58; --accent-ink: #ffffff; --accent-soft: #d6ebe1; --amber-soft: #fbe6bd; --coral-soft: #f8d9d0; --sky: #2f6aa3; --sky-soft: #d9e8f6; --brick: #a4402a;
+  --kai: "LXGW WenKai TC", "BiauKai", "DFKai-SB", "Kaiti TC", serif;
+  --sans: -apple-system, BlinkMacSystemFont, "PingFang TC", "Noto Sans TC", "Microsoft JhengHei", "Heiti TC", sans-serif;
+  color-scheme: light; color: var(--ink); font: 16px/1.6 var(--sans); min-height: 100%; min-width: 0;
+  background: var(--paper) linear-gradient(var(--grid) 1px, transparent 1px) 0 0 / 24px 24px; -webkit-text-size-adjust: 100%;
+}
+@media (prefers-color-scheme: dark) { :root:not([data-theme=light]) .adm {
+  --paper: #16221e; --card: #1d2c27; --ink: #eef2ea; --muted: #a5b3ac; --rule: #33453e; --grid: rgba(238, 242, 234, .045);
+  --accent: #8fd3b4; --accent-ink: #16221e; --accent-soft: #254a3c; --amber-soft: #56451c; --coral-soft: #5a2c23; --sky: #9cc8f0; --sky-soft: #233d55; --brick: #f0a68e; color-scheme: dark; } }
+:root[data-theme=dark] .adm {
+  --paper: #16221e; --card: #1d2c27; --ink: #eef2ea; --muted: #a5b3ac; --rule: #33453e; --grid: rgba(238, 242, 234, .045);
+  --accent: #8fd3b4; --accent-ink: #16221e; --accent-soft: #254a3c; --amber-soft: #56451c; --coral-soft: #5a2c23; --sky: #9cc8f0; --sky-soft: #233d55; --brick: #f0a68e; color-scheme: dark; }
+.adm *, .adm *::before { box-sizing: border-box; min-width: 0; }
+.adm [hidden] { display: none !important; }
+.adm h1, .adm h2, .adm h3 { font-family: var(--kai); line-height: 1.25; margin: 0; }
+.adm p { margin: 0; }
+.adm button, .adm input, .adm select { font: inherit; color: inherit; }
+.adm button { cursor: pointer; }
+.adm :focus-visible { outline: 3px solid var(--sky); outline-offset: 2px; border-radius: 8px; }
+.adm .in { max-width: 760px; margin: 0 auto; padding: 0 16px; }
+.adm .top { background: var(--accent); color: var(--accent-ink); padding: 18px 0 20px; }
+.adm .top .in > div { display: flex; align-items: center; justify-content: space-between; gap: 12px; font-size: 15px; }
+.adm .top button { border: 0; background: none; min-height: 44px; padding: 0 4px; text-decoration: underline; text-underline-offset: 4px; }
+.adm h1 { font-size: 34px; margin-top: 2px; }
+.adm .top p { margin-top: 4px; }
+.adm .tabs { display: flex; gap: 6px; padding: 12px 0; }
+.adm .tabs button { flex: 1 1 auto; padding: 0 6px; min-height: 46px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--card); font-family: var(--kai); font-size: 18px; }
+.adm .tabs button[aria-selected=true] { background: var(--ink); color: var(--paper); border-color: var(--ink); font-weight: 700; }
+.adm .b { min-height: 46px; padding: 6px 18px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--card); }
+.adm .b.pri { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.adm .b.red { color: var(--brick); border-color: currentColor; }
+.adm .b.wide { width: 100%; }
+.adm .btns { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm .cardl { background: var(--card); border: 1px solid var(--rule); border-radius: 14px; overflow: hidden; }
+.adm .wkh { display: grid; grid-template-columns: repeat(7, 1fr); gap: 5px; padding: 10px 14px 6px 62px; color: var(--muted); font-size: 13px; text-align: center; border-bottom: 1px solid var(--rule); }
+.adm .wkh b { color: var(--accent); }
+.adm .row { display: grid; grid-template-columns: 38px 1fr; gap: 4px 10px; width: 100%; text-align: left; background: none; border: 0; border-bottom: 1px solid var(--rule); padding: 12px 14px; }
+.adm .row:last-child { border-bottom: 0; }
+.adm .row:hover { background: var(--accent-soft); }
+.adm .row > div { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; }
+.adm .row .nm { font-family: var(--kai); font-size: 21px; font-weight: 700; line-height: 1.3; }
+.adm .row small { font-size: 14px; color: var(--muted); text-align: right; }
+.adm .av { display: grid; place-items: center; width: 38px; height: 38px; border-radius: 50%; font-family: var(--kai); font-weight: 700; font-size: 19px; line-height: 1; background: var(--accent-soft); }
+.adm .av.c1 { background: var(--amber-soft); } .adm .av.c2 { background: var(--sky-soft); } .adm .av.c3 { background: var(--coral-soft); }
+.adm .av.c4 { background: var(--ink); color: var(--paper); } .adm .av.c5 { background: var(--card); box-shadow: inset 0 0 0 1.5px var(--ink); }
+.adm .wk { grid-column: 2; display: grid !important; grid-template-columns: repeat(7, 1fr); gap: 5px !important; }
+.adm .wk i { display: grid; place-items: center; height: 30px; border-radius: 8px; font-style: normal; font-size: 14px; font-variant-numeric: tabular-nums; border: 1px dashed var(--rule); color: var(--muted); }
+.adm .wk i.y { border: 0; background: var(--accent-soft); color: var(--ink); font-weight: 700; }
+.adm .wk i.y.hi { background: var(--accent); color: var(--accent-ink); }
+.adm .off .av, .adm .off .wk { opacity: .45; }
+.adm .tag { display: inline-block; font: 13px/1.5 var(--sans); padding: 1px 9px; border-radius: 999px; background: var(--coral-soft); vertical-align: 2px; margin-left: 6px; }
+.adm .hint { color: var(--muted); font-size: 14px; margin: 8px 2px 16px; }
+.adm .day { font-size: 20px; margin: 18px 0 8px; }
+.adm .chips { display: flex; gap: 6px; overflow-x: auto; padding: 2px 0 6px; }
+.adm .chips button { flex: none; min-height: 44px; padding: 4px 16px; border-radius: 999px; border: 1.5px solid var(--rule); background: var(--card); }
+.adm .chips button[aria-pressed=true] { border-color: var(--accent); background: var(--accent-soft); font-weight: 700; }
+.adm .ev { display: grid; grid-template-columns: 58px 1fr; gap: 0 10px; padding: 11px 14px; border-bottom: 1px solid var(--rule); }
+.adm .ev:last-child { border-bottom: 0; }
+.adm .ev time { font-variant-numeric: tabular-nums; font-weight: 700; }
+.adm .ev p { color: var(--muted); font-size: 14px; grid-column: 2; overflow-wrap: anywhere; }
+.adm .ev p.w { color: var(--ink); font-size: 16px; }
+.adm .ev.bad p.w { color: var(--brick); font-weight: 700; }
+.adm .ip { font: 15px/1.4 ui-monospace, Menlo, Consolas, monospace; color: var(--sky); min-height: 44px; padding: 0; border: 0; background: none; text-decoration: underline; text-underline-offset: 4px; white-space: nowrap; text-align: left; margin-right: 10px; }
+.adm .ip.v6 { white-space: normal; overflow-wrap: anywhere; font-size: 13px; }
+.adm .live { white-space: nowrap; display: inline-flex; align-items: center; gap: 6px; color: var(--accent); font-weight: 700; }
+.adm .live::before { content: ""; width: 10px; height: 10px; border-radius: 50%; background: currentColor; }
+.adm .blk { display: flex; align-items: center; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.adm .blk:last-child { border-bottom: 0; }
+.adm .blk span { overflow-wrap: anywhere; }
+.adm .blk small { display: block; color: var(--muted); font-size: 14px; }
+.adm .back { border: 0; background: none; min-height: 46px; padding: 0; color: var(--accent); font-weight: 700; }
+.adm .who { display: flex; align-items: center; gap: 12px; margin: 0 0 12px; }
+.adm .who h2 { font-size: 30px; }
+.adm dl { margin: 0; padding: 4px 14px; }
+.adm dl div { display: grid; grid-template-columns: 6em 1fr; gap: 10px; padding: 8px 0; border-bottom: 1px solid var(--rule); }
+.adm dl div:last-child { border-bottom: 0; }
+.adm dt { color: var(--muted); } .adm dd { margin: 0; overflow-wrap: anywhere; }
+.adm h3 { font-size: 21px; margin: 22px 0 8px; }
+.adm .pg { padding: 12px 14px; border-bottom: 1px solid var(--rule); }
+.adm .pg:last-child { border-bottom: 0; }
+.adm .pg > p { display: flex; justify-content: space-between; gap: 10px; }
+.adm .pg b { font-family: var(--kai); font-size: 19px; }
+.adm .bar { height: 8px; border-radius: 4px; background: var(--rule); overflow: hidden; margin: 6px 0 8px; }
+.adm .bar i { display: block; height: 100%; background: var(--accent); }
+.adm .pg ul { list-style: none; margin: 0; padding: 0; font-size: 15px; }
+.adm .pg li { display: flex; justify-content: space-between; gap: 10px; padding: 3px 0; }
+.adm .pg li span:last-child { flex: none; color: var(--muted); font-variant-numeric: tabular-nums; }
+.adm .sw { display: grid; grid-template-columns: 1fr 58px; align-items: center; gap: 12px; width: 100%; min-height: 58px; padding: 8px 14px; border: 0; border-bottom: 1px solid var(--rule); background: none; text-align: left; }
+.adm .sw:last-child { border-bottom: 0; }
+.adm .sw i { position: relative; width: 58px; height: 32px; border-radius: 16px; background: var(--rule); }
+.adm .sw i::before { content: ""; position: absolute; top: 4px; left: 4px; width: 24px; height: 24px; border-radius: 50%; background: var(--card); transition: left .15s; }
+.adm .sw[aria-checked=true] i { background: var(--accent); }
+.adm .sw[aria-checked=true] i::before { left: 30px; }
+.adm label { display: block; font-weight: 700; margin: 12px 0 4px; }
+.adm input, .adm select { width: 100%; min-height: 50px; font-size: 18px; padding: 6px 14px; border: 1.5px solid var(--muted); border-radius: 12px; background: var(--card); }
+.adm .err { color: var(--brick); font-weight: 700; min-height: 1.6em; margin-top: 8px; }
+.adm .sheet { position: fixed; inset: 0; z-index: 50; background: rgba(12, 22, 18, .5); display: grid; align-items: end; justify-items: center; }
+.adm .sheet > div { width: 100%; max-width: 560px; max-height: 92%; overflow: auto; background: var(--paper); border-radius: 20px 20px 0 0; padding: 20px 18px; padding-bottom: max(20px, env(safe-area-inset-bottom)); }
+@media (min-width: 640px) { .adm .sheet { align-items: center; } .adm .sheet > div { border-radius: 20px; } }
+.adm .sheet h2 { font-size: 25px; margin-bottom: 6px; }
+.adm .sheet .btns { margin-top: 16px; }
+.adm .give { background: var(--card); border: 2px dashed var(--accent); border-radius: 14px; padding: 12px 16px; margin: 12px 0; font-size: 19px; }
+.adm .give b { font: 700 24px/1.5 ui-monospace, Menlo, Consolas, monospace; letter-spacing: .06em; overflow-wrap: anywhere; }
+.adm .pwr { display: grid; grid-template-columns: 1fr auto; gap: 8px; }
+.adm .gate { max-width: 420px; margin: 0 auto; padding: 48px 18px; }
+.adm .gate h1 { margin-bottom: 8px; }
+.adm main { padding-bottom: 56px; }
+.adm .sw:disabled { opacity: .55; cursor: default; }
+.adm .sw small { display: block; color: var(--muted); font-size: 14px; }
+/*TOWNCSS*/
+/* 管理頁的小鎮分頁、家長頁的聊天。.adm 的樣式之外多的這些 */
+.adm .tw-main { margin: 14px 0 10px; border: 2px solid var(--accent); }
+.adm .sw small, .adm .tw-kid small { display: block; color: var(--muted); font-size: 14px; line-height: 1.45; }
+.adm .tw-main .sw > span { font: 700 21px/1.4 var(--kai); } .adm .tw-main small { font: 14px/1.45 var(--sans); }
+.adm .tw-tabs button { min-height: 44px; font-size: 17px; }
+.adm .tw-tell { background: var(--amber-soft); border-radius: 14px; padding: 12px 14px; margin: 10px 0; } .adm .tw-tell.hot { background: var(--coral-soft); }
+.adm .tw-h { display: flex; justify-content: space-between; align-items: baseline; gap: 10px; } .adm .tw-h b { font: 700 20px/1.35 var(--kai); } .adm .tw-h time { flex: none; font-size: 14px; color: var(--muted); }
+.adm .tw-snap { background: var(--card); border-radius: 10px; padding: 8px 12px; margin: 8px 0; font-size: 15px; } .adm .tw-snap p { padding: 2px 0; overflow-wrap: anywhere; } .adm .tw-snap b { margin-right: .7em; } .adm .tw-snap .me b { color: var(--accent); }
+.adm .tw-tell .btns { margin-top: 8px; }
+.adm em { font-style: normal; font-size: 14px; color: var(--brick); } .adm .tw-snap em { margin-left: 8px; }
+.adm .tw-row { display: grid; grid-template-columns: 50px 1fr; gap: 0 8px; width: 100%; text-align: left; padding: 9px 14px; border: 0; border-bottom: 1px solid var(--rule); background: none; }
+.adm .cardl > .tw-row:last-child { border-bottom: 0; } .adm button.tw-row:hover { background: var(--accent-soft); }
+.adm .tw-row time { color: var(--muted); font-size: 15px; font-variant-numeric: tabular-nums; } .adm .tw-row span { overflow-wrap: anywhere; } .adm .tw-row b { font-family: var(--kai); font-size: 18px; margin-right: .6em; } .adm .tw-row em { display: block; }
+.adm .tw-row.me { background: var(--accent-soft); } .adm .tw-row.st1 { background: var(--coral-soft); } .adm .tw-row.st2 span { text-decoration: line-through; color: var(--muted); } .adm .tw-row.st2 em, .adm .tw-row.st2 b { display: inline-block; text-decoration: none; }
+.adm .tw-stk { display: inline-block; vertical-align: middle; } .adm .tw-stk svg { display: block; width: 56px; height: 52px; }
+.adm .tw-kid { border-bottom: 1px solid var(--rule); } .adm .tw-kid:last-child { border-bottom: 0; } .adm .tw-kid .sw { border-bottom: 0; padding-bottom: 2px; grid-template-columns: 1fr auto; } .adm .tw-kid .sw > span:first-child { font: 700 20px/1.4 var(--kai); } .adm .tw-kid small { font: 14px/1.45 var(--sans); }
+.adm .tw-kid p { display: flex; flex-wrap: wrap; gap: 0 18px; padding: 0 14px 4px; } .adm .tw-a { min-height: 44px; padding: 0; border: 0; background: none; color: var(--sky); font-size: 15px; text-decoration: underline; text-underline-offset: 4px; } .adm .tw-a.red { color: var(--brick); }
+.adm .tag.g { background: var(--rule); }
+.adm .tw-ask { list-style: none; margin: 10px 0 0; padding: 0; display: grid; gap: 8px; } .adm .tw-ask b { display: block; font: 700 18px/1.4 var(--kai); }
+/*/TOWNCSS*/
+.adm .tag.g { background: var(--sky-soft); } .adm .tag.a { background: var(--amber-soft); }
+.adm fieldset { border: 0; margin: 12px 0 0; padding: 0; } .adm legend { font-weight: 700; padding: 0; margin-bottom: 6px; }
+.adm .segs { display: flex; flex-wrap: wrap; gap: 8px; }
+.adm .segs label { position: relative; margin: 0; font-weight: 400; }
+.adm .segs input { position: absolute; inset: 0; width: 100%; height: 100%; min-height: 0; margin: 0; opacity: 0; cursor: pointer; }
+.adm .segs span { display: block; min-height: 46px; padding: 9px 18px; border: 1.5px solid var(--rule); border-radius: 999px; background: var(--card); }
+.adm .segs input:checked + span { background: var(--accent); border-color: var(--accent); color: var(--accent-ink); font-weight: 700; }
+.adm .segs input:focus-visible + span { outline: 3px solid var(--sky); outline-offset: 2px; }
+.adm .pts { display: flex; align-items: baseline; justify-content: space-between; gap: 10px; padding: 10px 14px; border-bottom: 1px solid var(--rule); }
+.adm .pts b { font: 700 30px/1.2 var(--kai); color: var(--accent); } .adm .pts small { color: var(--muted); font-size: 14px; }
+.adm .ask { padding: 12px 14px; background: var(--amber-soft); border-bottom: 1px solid var(--rule); } .adm .ask p { font-size: 17px; margin-bottom: 8px; }
+.adm .none { padding: 12px 14px; color: var(--muted); }
+.adm .msg { padding: 9px 14px; border-bottom: 1px solid var(--rule); overflow-wrap: anywhere; } .adm .msg:last-child { border-bottom: 0; } .adm .msg time { color: var(--muted); font-size: 14px; margin-left: 8px; } .adm .msg.me { background: var(--accent-soft); }
+.adm h3 + .hint { margin-top: 0; }
+@media (prefers-reduced-motion: reduce) { .adm .sw i::before { transition: none; } }
+/*/ADMINCSS*/
+html, body { height: 100%; margin: 0; }
+</style>
+</head>
+<body>
+<div class="adm" id="adm"></div>
+<script>window.ADM_UNITS = "/*UNITS*/"; window.ADM_ROLE = "/*ROLE*/";</script>
+<script>
+/*ADMINJS*/
+/* 管理頁和家長頁是同一份程式：admPage({ box, role: 'admin' | 'parent', units, call, home, fill })。
+   家長只看得到自己的小孩、獎品和聊天；看得到什麼由伺服器決定（/parent/api 根本不會給別的），這裡只是不畫出來。
+   call(op, body) 可以換成假資料（試用版用）；沒有換就問同一個網址的 /admin/api 或 /parent/api */
+function admPage(o) {
+const box = o.box, PAR = o.role === 'parent', HOME = o.home || location.origin + '/parent';
+const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
+const $ = s => box.querySelector(s);
+const call = o.call || (async (op, body) => {
+  try {
+    const r = await fetch((PAR ? 'parent' : 'admin') + '/api', { method: 'POST', headers: { 'content-type': 'application/json' }, body: JSON.stringify(Object.assign({ op }, body)) });
+    return await r.json();
+  } catch (e) { return { err: 'net' }; }
+});
+const ERR = { net: '連不上，等一下再試。', pw: '密碼不對。', lock: '錯太多次，先鎖住了。', setup: '還沒設定管理者密碼。到 Cloudflare 的 Variables and Secrets 設 ADMIN_PASSWORD，至少 10 個字。',
+  name: '名字要 1 到 10 個字。', dup: '已經有這個名字了，換一個。', short: '密碼至少 6 個字。', full: '帳號滿了。', gone: '找不到這個帳號。', self: '這是你現在用的 IP，擋掉會連你家也不能用，所以沒有擋。', ip: 'IP 的寫法不對。', auth: '登入過期了，請再登入一次。',
+  bad: '名字或密碼不對。', off: '這個帳號停用了，請找管理者。', kid: '這是小孩的帳號，請到練功房登入。', kind: '選一下他是你家的小孩，還是同學。', pick: '至少選一個小孩。', par: '這個小孩的獎品和聊天由他的家長管。', shut: '管理者關掉了，要打開請找管理者。',
+  pname: '獎品要 1 到 20 個字。', pts: '分數要是 1 到 99999 的整數。', low: '積分不夠，沒有扣分。', done: '這一筆已經處理過了。' };
+if (PAR) ERR.ip = '這個網路被管理者擋住了，請找管理者。';
+const why = r => (r && r.err === 'lock' && r.mins ? '錯太多次，' + (r.mins < 60 ? r.mins + ' 分鐘' : Math.ceil(r.mins / 60) + ' 小時') + '後再試。' : ERR[r && r.err] || '沒有成功，再試一次。');
+const DEV = { iphone: 'iPhone', ipad: 'iPad', android: 'Android 手機', tablet: 'Android 平板', windows: 'Windows 電腦', mac: 'Mac', chromebook: 'Chromebook', linux: 'Linux 電腦', other: '其他裝置' };
+const BR = { safari: 'Safari', chrome: 'Chrome', edge: 'Edge', firefox: 'Firefox', samsung: '三星瀏覽器', line: 'LINE 內開啟', facebook: 'Facebook 內開啟', other: '其他瀏覽器' };
+const KIND = { in: '登入', back: '回來練習', no: '密碼打錯', lock: '錯太多次，鎖住', off: '停用的帳號想登入', none: '沒有這個帳號', adm: '管理者登入', admno: '管理頁密碼打錯', ipno: '被擋的 IP 想進來',
+  'a:add': '新增帳號', 'a:pw': '重設密碼', 'a:name': '改名字', 'a:off': '停用帳號', 'a:on': '重新啟用', 'a:out': '踢掉', 'a:unlock': '解開鎖住', 'a:del': '刪除帳號', 'a:block': '擋掉 IP', 'a:free': '解除擋 IP', 'a:set': '改設定', 'a:addp': '新增家長帳號', 'a:kin': '改家長的小孩', 'a:mine': '改我家的小孩', 'a:chat': '聊天', 'p:chat': '家長改聊天' };
+/* 小鎮和聊天的畫面：social/web/watch.js 原封不動，加上 kid.js 裡的貼圖。tools/build.py 會抄，不要在這裡改 */
+const TOWN = (() => {
+/*TOWNJS*/
+const TownChat = {};
+TownChat.stickers = { hi: '你好', good: '讚', go: '加油', hard: '好難', haha: '哈哈', thx: '謝謝', sorry: '對不起', bye: '掰掰' };
+TownChat.sticker = (() => {
+  const line = '#4a2b28', eye = (x, y) => '<ellipse cx="' + x + '" cy="' + y + '" rx="3" ry="4" fill="' + line + '"/>', st = (d, w) => '<path d="' + d + '" fill="none" stroke="' + line + '" stroke-width="' + (w || 3) + '" stroke-linecap="round" stroke-linejoin="round"/>', arm = d => '<path d="' + d + '" fill="none" stroke="#f2a191" stroke-width="7" stroke-linecap="round" stroke-linejoin="round"/>';
+  const dots = eye(41, 40) + eye(59, 40), happy = st('M36 41q5-6 10 0M54 41q5-6 10 0'), cheek = '<circle cx="34" cy="48" r="4" fill="#ef8878"/><circle cx="66" cy="48" r="4" fill="#ef8878"/>', drop = (x, y) => '<path d="M' + x + ' ' + y + 'q-6 9 0 12q6-3 0-12z" fill="#6fb6e8"/>';
+  const F = {
+    hi: [arm('M74 56Q88 48 86 30') + arm('M26 58Q16 66 18 74'), dots + cheek + '<path d="M43 48q7 11 14 0z" fill="' + line + '"/>', st('M92 22l5-6M96 32h6', 3)],
+    good: [arm('M74 58q12 0 12-14') + arm('M26 58Q16 66 18 74'), eye(41, 40) + st('M54 41q5-6 10 0') + cheek + st('M43 49q7 6 14 0'), '<path d="M80 44v-14q5-4 7 2v6h8q3 3 1 12l-3 5H80z" fill="#f7b9ac" stroke="' + line + '" stroke-width="2.5" stroke-linejoin="round"/>'],
+    go: [arm('M74 56Q90 44 84 24') + arm('M26 56Q10 44 16 24'), st('M35 33l10 4M65 33l-10 4') + dots + '<path d="M42 49h16v5q-8 5-16 0z" fill="' + line + '"/>', '<path d="M24 25l52-5v7l-52 5z" fill="#f3c74f"/>'],
+    hard: [arm('M74 60Q84 50 70 40') + arm('M26 60Q14 66 16 76'), st('M36 36l9 4-9 4M64 36l-9 4 9 4', 2.8) + st('M42 53q4-5 8 0t8 0'), drop(28, 16) + st('M84 14q8-6 10 2 0 5-6 7v5M88 36h.01', 3.4)],
+    haha: [arm('M74 58Q88 62 84 74') + arm('M26 58Q12 62 16 74'), happy + '<path d="M39 46h22q-1 14-11 14t-11-14z" fill="' + line + '"/><path d="M44 57q6-5 12 0-6 4-12 0z" fill="#ef6f5e"/>', drop(27, 38) + drop(73, 38)],
+    thx: [arm('M74 60Q72 70 58 70') + arm('M26 60Q28 70 42 70'), happy + cheek + st('M44 49q6 5 12 0'), '<path d="M50 84S34 74 34 65a8 8 0 0 1 16-3 8 8 0 0 1 16 3c0 9-16 19-16 19z" fill="#e2574c"/>'],
+    sorry: [arm('M74 60Q74 74 62 76') + arm('M26 60Q26 74 38 76'), st('M35 36q5-4 9-3M65 36q-5-4-9-3') + st('M37 43h8M55 43h8') + st('M44 54q6-5 12 0'), drop(78, 20)],
+    bye: [arm('M26 56Q12 48 14 30') + arm('M74 58Q84 66 82 74'), happy + cheek + st('M44 49q6 5 12 0'), '<path d="M90 26a10 10 0 1 1-12-13 8 8 0 0 0 12 13z" fill="#f3c74f"/>' + st('M6 24l-3-6M2 34h-5', 3)],
+  };
+  return id => { const f = F[id]; if (!f) return ''; const tilt = id === 'sorry' ? 14 : id === 'hard' ? -7 : id === 'go' ? 0 : 5;
+    return '<svg viewBox="-6 0 112 104" aria-hidden="true"><ellipse cx="50" cy="98" rx="28" ry="4" fill="#000" opacity=".13"/>' + f[0] + '<g transform="rotate(' + tilt + ' 50 90)"><path d="M26 28q0-10 10-10h28q10 0 10 10v34H26z" fill="#f7b9ac"/><path d="M66 18q8 1 8 10v34h-9z" fill="#ec9a8b"/><path d="M26 62h48v26q0 7-7 7H33q-7 0-7-7z" fill="#2f6aa3"/><path d="M65 62h9v26q0 7-7 7h-2z" fill="#245584"/><path d="M26 70h48v7H26z" fill="#fff"/>' + f[1] + '</g>' + f[2] + '</svg>'; };
+})();
+/* 大人看的：管理頁的「小鎮」分頁，和家長頁裡「他的聊天」。都放在 .adm 裡面，用管理頁原有的樣子，另外的樣式在 watch.css。
+   TownWatch.admin(元素, { call, accts, auth }) 、 TownWatch.parent(元素, { call, id, name })
+     call(op, 內容) → 問伺服器（管理頁、家長頁原有的那一個）
+     accts() → 小孩的帳號清單（管理頁 state 給的：id、name、c、mine、par、chat、chatx）。開關用原有的 chat、chatx 兩個動作
+     changed() → 開關按過了，叫外面重新拿帳號清單，回 Promise
+     auth() → 登入過期時
+   TownWatch.KIND：管理記錄裡這些動作的名字。要先載入 kid.js（貼圖用它畫）。 */
+const TownWatch = (() => {
+  const esc = s => String(s == null ? '' : s).replace(/[&<>"']/g, c => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c])), p2 = n => String(n).padStart(2, '0');
+  const hm = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); }, dk = t => { const d = new Date(t); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+  const day = t => { const n = Date.now(), k = dk(t), d = new Date(t); return k === dk(n) ? '今天' : k === dk(n - 864e5) ? '昨天' : d.getMonth() + 1 + '/' + d.getDate() + '（' + '日一二三四五六'[d.getDay()] + '）'; };
+  const WHY = { bad: '罵人的話', info: '電話、地址、學校或密碼', link: '連結或帳號', out: '叫人瞞著大人，或要照片', sad: '他說了很難過的話' }, FLAG = { mind: '留意', care: '可能有人打他' };
+  const TELL = { mean: '有人罵人', info: '有人問他家在哪', scared: '他覺得怕怕的', other: '有事想說', sad: '他說了很難過的話', care: '他說可能有人打他' };
+  const DO = { sad: '先找他或他爸媽聊聊。需要人幫忙時，1925 安心專線整天都有人接。', care: '這一則沒有給他的家長看，請你先看過。113 保護專線整天都有人接。' };
+  const what = m => (m.k === 's' ? '<span class="tw-stk">' + TownChat.sticker(m.x) + '</span>' : esc(m.x)), says = m => (m.k === 's' ? '（貼圖：' + (TownChat.stickers[m.x] || '') + '）' : m.x);
+  const sw = (a, on, title, sub, id) => '<button type="button" class="sw" role="switch" data-a="' + a + '"' + (id ? ' data-id="' + esc(id) + '"' : '') + ' aria-checked="' + !!on + '"><span>' + title + (sub ? '<small>' + sub + '</small>' : '') + '</span><i></i></button>';
+  const muted = t => (t > Date.now() + 2 * 864e5 * 30 ? '禁言中' : '禁言到 ' + (dk(t) === dk(Date.now()) ? '' : day(t) + ' ') + hm(t));
+  const snap = x => '<div class="tw-snap">' + x.snap.map(m => '<p' + (m.me ? ' class="me"' : '') + '><b>' + esc(m.n) + '</b>' + esc(says(m)) + (m.st === 1 ? '<em>沒送出</em>' : '') + '</p>').join('') + '</div>';
+  /* 小視窗：放在 .adm 裡，和管理頁的一樣 */
+  function sheet(box, html, act) {
+    const from = document.activeElement, d = document.createElement('div'); d.className = 'sheet'; d.innerHTML = '<div role="dialog" aria-modal="true" tabindex="-1">' + html + '</div>'; (box.closest('.adm') || box).append(d); d.firstChild.focus();
+    const shut = () => { d.remove(); document.removeEventListener('keydown', key); if (from && from.isConnected) from.focus(); }, key = e => { if (e.key === 'Escape') shut(); }; document.addEventListener('keydown', key);
+    d.addEventListener('click', e => { if (e.target === d) return shut(); const b = e.target.closest('[data-s]'); if (!b) return; if (b.dataset.s === 'no') return shut(); act(b.dataset.s, b.dataset.v, shut, d); }); d.addEventListener('submit', e => { e.preventDefault(); e.stopPropagation(); act('ok', '', shut, d); }); return shut;
+  }
+
+  /* ================================================================ 管理頁 */
+  const V = { tab: 'log', who: '', only: '', rows: [], more: false };                                  // 換分頁再回來，還在原來的地方
+  let timer = 0;
+  function admin(box, o) {
+    let S = null; const call = async (op, b) => { const r = await o.call(op, b || {}); if (r.err === 'auth') { stop(); o.auth && o.auth(); return null; } return r; };
+    const name = id => { const k = S.kids.find(x => x.id === id); return k ? k.name : ''; }, acct = id => o.accts().find(a => a.id === id) || {};
+    async function load(rows) { const r = await call('ch.state'); if (!r || r.err) return; S = r; if (rows) await list(false); paint(); }
+    async function list(more) { const r = await call('ch.log', { who: V.who, only: V.only, before: more && V.rows.length ? V.rows[V.rows.length - 1].i : 0 }); if (!r || r.err) return; V.rows = more ? V.rows.concat(r.rows) : r.rows; V.more = r.more; }
+    function paint() {
+      if (!box.isConnected || !S) return; const n = S.town.length;
+      let h = '<div class="cardl tw-main">' + sw('chat', S.set.chat && S.set.see, '對話窗' + (S.set.chat && S.set.see ? '開著' : '關著'), S.set.chat && S.set.see ? (n ? '現在 ' + n + ' 個人在：' + S.town.map(name).map(esc).join('、') : '現在沒有人在') : '小孩那邊看不到聊天') + '</div>';
+      h += S.tells.map(x => '<div class="tw-tell' + (/sad|care/.test(x.w) ? ' hot' : '') + '"><p class="tw-h"><b>' + esc(x.name) + '：' + TELL[x.w] + '</b><time>' + day(x.i) + ' ' + hm(x.i) + '</time></p>' + (x.snap.length ? snap(x) : '') + (DO[x.w] ? '<p>' + DO[x.w] + '</p>' : '') + '<div class="btns"><button type="button" class="b pri" data-a="told" data-v="' + x.i + '">處理好了</button></div></div>').join('');
+      h += '<div class="tabs tw-tabs" role="tablist">' + [['log', '對話'], ['who', '誰能聊'], ['set', '設定']].map(t => '<button type="button" role="tab" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (V.tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div>';
+      box.innerHTML = h + (V.tab === 'log' ? logs() : V.tab === 'who' ? kids() : conf());
+    }
+    function logs() {
+      const chip = (w, only, t) => '<button type="button" data-a="pick" data-id="' + esc(w) + '" data-v="' + only + '" aria-pressed="' + (V.who === w && V.only === only) + '">' + t + '</button>'; let k = '';
+      return '<div class="chips">' + chip('', '', '全部') + chip('', 'x', '擋下的') + chip('', 'f', '要留意的') + S.kids.filter(a => a.can || a.n).map(a => chip(a.id, '', esc(a.name))).join('') + '</div>'
+        + (V.rows.length ? V.rows.map(m => { const d = day(m.i), top = d === k ? '' : (k ? '</div>' : '') + '<h2 class="day">' + d + '</h2><div class="cardl">'; k = d;
+          return top + '<button type="button" class="tw-row' + (m.st ? ' st' + m.st : '') + '" data-a="msg" data-v="' + m.i + '"><time>' + hm(m.i) + '</time><span><b>' + esc(name(m.a) || m.n) + '</b>' + what(m) + (m.st === 1 ? '<em>擋下，沒送出：' + (WHY[m.w] || '') + '</em>' : m.st === 2 ? '<em>你拿掉了</em>' : m.w ? '<em>' + FLAG[m.w] + '</em>' : '') + '</span></button>'; }).join('') + '</div>' : '<p class="hint">這裡還沒有對話。</p>')
+        + (V.more ? '<p style="margin-top:12px"><button type="button" class="b wide" data-a="more">看更早的</button></p>' : '') + '<p class="hint">按一句話，可以拿掉或禁言。</p>';
+    }
+    function kids() {
+      return '<div class="cardl">' + S.kids.map(k => { const a = acct(k.id), wait = !a.mine && !a.chat && !a.chatx;
+        const sub = a.mine ? (k.can ? '今天說了 ' + k.n + ' 句' : '看不到別人，別人也看不到他') : a.chatx ? '你關掉了，他爸媽也打不開' : k.can ? '他爸媽打開的，今天說了 ' + k.n + ' 句' : a.par && a.par.length ? '等他爸媽自己打開' : '他還沒有家長帳號';
+        return '<div class="tw-kid">' + (wait ? '<div class="sw"><span>' + esc(k.name) + '<small>' + sub + '</small></span><span class="tag g">還沒開</span></div>' : sw(a.mine ? 'mine' : 'theirs', k.can, esc(k.name), sub, k.id))
+          + '<p><button type="button" class="tw-a" data-a="nick" data-id="' + esc(k.id) + '">' + (k.nick ? '小鎮上叫「' + esc(k.nick) + '」' : '換小鎮上的名字') + '</button>' + (k.mute ? '<button type="button" class="tw-a red" data-a="unmute" data-id="' + esc(k.id) + '">' + muted(k.mute) + '，解除</button>' : k.can ? '<button type="button" class="tw-a" data-a="mute" data-id="' + esc(k.id) + '">禁言</button>' : '') + '</p></div>'; }).join('') + '</div>'
+        + '<p class="hint">自己家的小孩由你打開。同學的由他爸媽在家長頁打開，你只能關。關著的人，在小鎮上看不到別人，別人也看不到他。</p>';
+    }
+    function conf() {
+      const s = S.set; return '<div class="cardl">' + sw('see', s.see, '看到彼此', '關掉的話，頭像和聊天都沒有了') + sw('type', s.type, '可以打字', '關掉只剩貼圖和現成的句子') + '</div><h3><label for="twKeep" style="margin:0">對話留幾天</label></h3><select id="twKeep">' + [7, 14, 30, 60, 90].map(d => '<option value="' + d + '"' + (d === s.keep ? ' selected' : '') + '>' + d + ' 天</option>').join('') + '</select>'
+        + '<p class="hint">過期自動刪掉。改短的話，超過的會馬上刪。「告訴大人」的那幾句，會留到你按處理好了，再留 ' + s.keep + ' 天。</p>';
+    }
+    const TIMES = '<div class="btns">' + [[60, '1 小時'], [1440, '1 天'], [-1, '到我解除']].map(x => '<button type="button" class="b" data-s="mute" data-v="' + x[0] + '">' + x[1] + '</button>').join('') + '</div>';
+    const doMute = async (id, v) => { await call('ch.mute', { id, mins: +v }); await load(true); };
+    const ACT = {
+      tab: async v => { V.tab = v; if (v === 'log') await list(false); paint(); }, pick: async (v, id) => { V.who = id; V.only = v; await list(false); paint(); }, more: async () => { await list(true); paint(); }, told: async v => { await call('ch.told', { i: +v, done: true }); load(); },
+      chat: async () => { const on = S.set.chat && S.set.see; await call('ch.set', on ? { chat: false } : { chat: true, see: true }); load(); }, see: async () => { await call('ch.set', { see: !S.set.see }); load(); }, type: async () => { await call('ch.set', { type: !S.set.type }); load(); },
+      mine: async (v, id) => { const k = S.kids.find(x => x.id === id); if (k.can) await call('chat', { id, on: false }); else await call('chat', { id, on: true }); if (o.changed) await o.changed(); load(); },
+      theirs: async (v, id) => { await call('chatx', { id, on: !!acct(id).chatx }); if (o.changed) await o.changed(); load(); },
+      unmute: (v, id) => doMute(id, 0), mute: (v, id) => { sheet(box, '<h2>' + esc(name(id)) + ' 先不能說話</h2><p>他還看得到大家說的話，也還能按「告訴大人」。</p>' + TIMES + '<div class="btns"><button type="button" class="b" data-s="no">取消</button></div>', (s, t, shut) => { shut(); doMute(id, t); }); },
+      nick: (v, id) => { const k = S.kids.find(x => x.id === id); sheet(box, '<form><h2>' + esc(k.name) + '在小鎮上叫什麼</h2><p>別的小孩看到的名字，最多 8 個字，不要用全名。空著就用帳號的名字。</p><label for="twNick">名字</label><input id="twNick" maxlength="8" autocomplete="off" value="' + esc(k.nick) + '"><div class="btns"><button class="b pri">改好了</button><button type="button" class="b" data-s="no">取消</button></div></form>', async (s, t, shut, d) => { const nick = d.querySelector('input').value; shut(); await call('ch.nick', { id, nick }); load(true); }); },
+      msg: v => {
+        const m = V.rows.find(x => x.i === +v); if (!m) return; const who = name(m.a) || m.n;
+        sheet(box, '<h2>' + esc(who) + ' ' + hm(m.i) + '</h2><p class="give">' + what(m) + '</p>' + (m.st === 0 ? '<div class="btns"><button type="button" class="b red" data-s="del">拿掉這句</button></div><p class="hint">小孩和家長都看不到了，你這裡還看得到。</p>' : m.st === 2 ? '<div class="btns"><button type="button" class="b red" data-s="hard">連我這裡也刪掉</button></div>' : '<p class="hint">這句沒有送出去，別的小孩沒看到。號碼會遮住。</p>') + '<h3>' + esc(who) + ' 先不能說話</h3>' + TIMES + '<div class="btns"><button type="button" class="b" data-s="no">關閉</button></div>',
+          async (s, t, shut) => { shut(); if (s === 'mute') return doMute(m.a, t); await call('ch.del', { i: m.i, hard: s === 'hard' }); load(true); });
+      },
+    };
+    box.onclick = e => { const b = e.target.closest('[data-a]'); if (b && ACT[b.dataset.a]) { e.stopPropagation(); ACT[b.dataset.a](b.dataset.v, b.dataset.id); } }; box.onchange = e => { if (e.target.id === 'twKeep') { e.stopPropagation(); call('ch.set', { keep: +e.target.value }).then(() => load(true)); } };
+    clearInterval(timer); timer = setInterval(() => { if (!box.isConnected) return stop(); if (!document.hidden && !document.querySelector('.adm .sheet') && !V.rows.some((m, i) => i >= 40)) load(V.tab === 'log'); }, o.every || 20000);
+    load(true); return { load: () => load(true) };
+  }
+  function stop() { clearInterval(timer); }
+
+  /* ================================================================ 家長頁：一個小孩的聊天 */
+  function parent(box, o) {
+    let rows = [], more = false, C = null;
+    async function load(m) { const [r, c] = await Promise.all([o.call('ch.said', { id: o.id, before: m && rows.length ? rows[rows.length - 1].i : 0 }), m ? null : o.call('ch.care', { id: o.id })]); if (r.err) return; if (c && !c.err) C = c; rows = m ? rows.concat(r.rows) : r.rows; more = r.more; paint(); }
+    function paint() {
+      if (!box.isConnected || !C) return; let k = '';
+      box.innerHTML = C.tells.map(x => '<div class="tw-tell' + (x.w === 'sad' ? ' hot' : '') + '"><p class="tw-h"><b>' + esc(o.name) + '：' + TELL[x.w] + '</b><time>' + day(x.i) + ' ' + hm(x.i) + '</time></p>' + (x.snap.length ? snap(x) : '') + (x.w === 'sad' ? '<p>現在就陪他聊聊。1925 安心專線整天都有人接。</p>' : '<p>管理者也看得到這一則。</p>') + '</div>').join('')
+        + (C.mute ? '<p class="hint">' + muted(C.mute) + '，是管理者設的。</p>' : '')
+        + (rows.length ? rows.map(m => { const d = day(m.i), top = d === k ? '' : (k ? '</div>' : '') + '<h2 class="day">' + d + '</h2><div class="cardl">'; k = d; return top + '<div class="tw-row' + (m.me ? ' me' : '') + (m.st ? ' st' + m.st : '') + '"><time>' + hm(m.i) + '</time><span><b>' + esc(m.n) + '</b>' + (m.st === 2 && !m.me ? '' : what(m)) + (m.st === 1 ? '<em>擋下，沒送出：' + (WHY[m.w] || '') + '</em>' : m.st === 2 ? '<em>管理者拿掉了</em>' : '') + '</span></div>'; }).join('') + '</div>' : '<p class="hint">還沒有對話。</p>')
+        + (more ? '<p style="margin-top:12px"><button type="button" class="b wide" data-m>看更早的</button></p>' : '') + '<p class="hint">和' + esc(o.name) + '看到的一樣多：他在小鎮的時候，大家說的話。對話留 ' + C.set.keep + ' 天。</p>';
+      const b = box.querySelector('[data-m]'); if (b) b.onclick = () => load(true);
+    }
+    load(); return { load: () => load() };
+  }
+  /* 家長第一次打開以前要看到的（家長頁的「讓他聊天」用） */
+  const ASK = n => '<h2>讓' + esc(n) + '聊天？</h2><ul class="tw-ask"><li><b>誰在裡面</b>有帳號、爸媽也打開的小孩。大家同一間，沒有私訊。</li><li><b>誰看得到</b>管理者看得到每一句，會留一陣子。別的家長看得到他小孩在場時的對話。</li><li><b>擋得住</b>常見的罵人話、電話、地址、學校、連結。照片不能傳。</li><li><b>擋不住</b>諧音、暗號、很酸的話。有事他可以按「告訴大人」。</li></ul>';
+  return { admin, parent, stop, sheet, ASK, KIND: { 'a:chmute': '禁言', 'a:chunmute': '解除禁言', 'a:chnick': '改小鎮上的名字', 'a:chdel': '拿掉一句話', 'a:chset': '改小鎮設定' } };
+})();
+/*/TOWNJS*/
+return TownWatch;
+})();
+Object.assign(KIND, TOWN.KIND);
+const BAD = { no: 1, lock: 1, off: 1, none: 1, admno: 1, ipno: 1 };
+const ISP = [[/chunghwa|hinet|data communication business|emome/i, '中華電信'], [/far ?eas ?tone|new century|seednet|digital united/i, '遠傳'], [/taiwan mobile|taiwan fixed/i, '台灣大哥大'], [/kbro/i, '凱擘大寬頻'], [/ministry of education|academic|tanet/i, '學術網路'], [/icloud|akamai|cloudflare|fastly/i, 'iCloud 或 VPN 轉送']];
+const CITY = { taipei: '台北市', 'new taipei': '新北市', banqiao: '新北市', keelung: '基隆市', taoyuan: '桃園市', hsinchu: '新竹', 'hsinchu county': '新竹縣', miaoli: '苗栗縣', taichung: '台中市', changhua: '彰化縣', nantou: '南投縣', yunlin: '雲林縣', chiayi: '嘉義', 'chiayi county': '嘉義縣', tainan: '台南市', kaohsiung: '高雄市', pingtung: '屏東縣', yilan: '宜蘭縣', hualien: '花蓮縣', taitung: '台東縣', penghu: '澎湖縣', kinmen: '金門縣', lienchiang: '連江縣' };
+const ispOf = s => { const m = ISP.find(x => x[0].test(s || '')); return m ? m[1] : s || ''; };
+const cityOf = s => CITY[String(s || '').toLowerCase().replace(/ city$/, '')] || s || '';
+const net = r => [ispOf(r.isp), r.city ? cityOf(r.city) + '（大概）' : ''].filter(Boolean).join('　');
+const dev = r => [DEV[r.dev] || '', BR[r.br] || ''].filter(Boolean).join('　');
+/* 時間一律用這台手機的時區 */
+const p2 = n => String(n).padStart(2, '0');
+const hm = t => { const d = new Date(t); return p2(d.getHours()) + ':' + p2(d.getMinutes()); };
+const dk = t => { const d = new Date(t); return d.getFullYear() + '-' + p2(d.getMonth() + 1) + '-' + p2(d.getDate()); };
+const WD = '日一二三四五六';
+const dayName = (k, now) => { const y = new Date(now); y.setDate(y.getDate() - 1); if (k === dk(now)) return '今天'; if (k === dk(y)) return '昨天'; const a = k.split('-'), d = new Date(+a[0], a[1] - 1, +a[2]); return +a[1] + '/' + +a[2] + '（' + WD[d.getDay()] + '）'; };
+const ago = (t, now) => { if (!t) return '還沒登入過'; const m = Math.floor((now - t) / 6e4); if (m < 3) return '剛剛'; if (m < 60) return m + ' 分鐘前'; return dayName(dk(t), now) + ' ' + hm(t); };
+const dur = s => { const m = Math.round(s / 60); return !s ? '' : m < 1 ? '不到 1 分鐘' : m < 60 ? m + ' 分鐘' : Math.floor(m / 60) + ' 小時' + (m % 60 ? ' ' + m % 60 + ' 分' : ''); };
+const av = a => '<span class="av c' + (a.c % 6 | 0) + '" aria-hidden="true">' + esc(Array.from(a.name)[0] || '？') + '</span>';
+
+let S = null, tab = 'who', who = null, D = null, TB = null, L = { rows: [], more: false, who: '' }, U = {};
+const isPar = a => a.r === 'par', kids = () => S.accts.filter(a => !isPar(a)), byId = id => S.accts.find(a => a.id === id);
+const care = a => !isPar(a) && (PAR || a.mine), asks = a => (care(a) && a.pz ? a.pz.ask : 0), names = ids => ids.map(byId).filter(Boolean).map(a => esc(a.name)).join('、');
+const week = now => [6, 5, 4, 3, 2, 1, 0].map(i => { const d = new Date(now); d.setDate(d.getDate() - i); return dk(d); });
+
+async function boot() {
+  const r = await call('state', { tz: -new Date().getTimezoneOffset() });
+  if (r.err) return gate(r.err === 'auth' ? '' : why(r));
+  S = r; if (PAR && S.accts.length === 1 && !who) { who = S.accts[0].id; loadD(); } paint();
+  if (!Object.keys(U).length) {
+    if (typeof o.units === 'object') U = o.units;
+    else fetch(o.units).then(x => x.json()).then(j => { U = j; if (who) paint(); }).catch(() => {});
+  }
+}
+function gate(msg) {
+  S = null; who = null; D = null; TB = null; TOWN.stop(); const f = (o.fill && o.fill()) || {};
+  box.innerHTML = '<form class="gate" id="gateF"><h1>' + (PAR ? '練功房家長頁' : '練功房管理') + '</h1><p>' + (PAR ? '看自己小孩練了什麼、訂獎品、管聊天。' : '只有管理者能進來。') + '</p>'
+    + (PAR ? '<label for="admNm">名字</label><input id="admNm" maxlength="10" autocomplete="username" autocapitalize="off" spellcheck="false" required value="' + esc(f.name || '') + '">' : '')
+    + '<label for="admPw">' + (PAR ? '密碼' : '管理者密碼') + '</label><input id="admPw" type="password" autocomplete="current-password" required value="' + esc(f.pw || '') + '"><p class="err" role="alert">' + esc(msg) + '</p><button class="b pri wide">登入</button>'
+    + (PAR ? '<p class="hint" style="margin-top:16px">帳號由管理者幫你開。管理者看得到你的登入時間、裝置、IP（含電信業者和大概的縣市）。</p>' : '') + '</form>';
+}
+function paint() {
+  if (!S) return; if ($('.sheet')) { late = true; return; }
+  const now = S.now, today = dk(now), K = kids(), wait = K.reduce((n, a) => n + asks(a), 0); let h1, sub;
+  if (PAR) {
+    const k = a => (a.wk[today] || { k: 0 }).k, n = K.filter(a => a.wk[today]).length;
+    h1 = K.length === 1 ? esc(K[0].name) + (K[0].wk[today] ? '今天答對 ' + k(K[0]) + ' 題' : '今天還沒練習') : K.length ? (n ? '今天有 ' + n + ' 個小孩練習' : '今天還沒有人練習') : '還沒有連到小孩';
+    const cry = K.filter(a => a.tells).map(a => esc(a.name)).join('、');
+    sub = !K.length ? '請管理者把你的帳號連到你的小孩。' : (cry ? cry + '按了「告訴大人」，請你看一下<br>' : '') + (wait ? wait + ' 個獎品等你同意' : cry ? '' : '現在沒有要你同意的獎品。');
+  } else {
+    const came = K.filter(a => a.seen && dk(a.seen) === today), last = K.filter(a => a.seen).sort((a, b) => b.seen - a.seen)[0];
+    h1 = came.length ? '今天有 ' + came.length + ' 個人來練習' : '今天還沒有人來';
+    sub = (K.some(a => a.live) ? '現在在線上：' + K.filter(a => a.live).map(a => esc(a.name)).join('、') : last ? '最近一個：' + esc(last.name) + '，' + ago(last.seen, now) : K.length ? '還沒有人登入過，把名字和密碼給他們。' : '先新增一個帳號，把名字和密碼給他。') + (wait ? '<br>' + wait + ' 個獎品等你同意' : '') + (S.tells ? '<br>有 ' + S.tells + ' 則「告訴大人」等你看，在「小鎮」' : '');
+  }
+  let h = '<header class="top"><div class="in"><div><span>' + (PAR ? '家長頁：' + esc(S.me.name) : '小學練功房管理') + '</span><button type="button" data-a="bye">登出</button></div><h1>' + h1 + '</h1><p>' + sub + '</p></div></header><main class="in">';
+  if (who) h += detail(now);
+  else if (PAR) h += '<div style="height:16px"></div>' + people(now);
+  else {
+    h += '<div class="tabs" role="tablist">' + [['who', '帳號'], ['log', '登入記錄']].concat(S.tells == null ? [] : [['town', '小鎮' + (S.tells ? '<span class="tag" style="color:var(--ink)">' + S.tells + '</span>' : '')]], [['set', '設定']]).map(t => '<button type="button" role="tab" data-a="tab" data-v="' + t[0] + '" aria-selected="' + (tab === t[0]) + '">' + t[1] + '</button>').join('') + '</div>';
+    h += tab === 'who' ? people(now) : tab === 'log' ? log(now) : tab === 'town' ? '' : settings();
+  }
+  box.innerHTML = h + '</main>';
+  if (tab === 'town' && !who && !PAR) {                                       // 小鎮這一頁自己會更新，外面重畫時把它原封不動放回來
+    const first = !TB; if (first) TB = document.createElement('div'); $('main').append(TB);
+    if (first) TOWN.admin(TB, { call: async (op, b) => { const r = await call(op, b); if (op === 'ch.told' && b.done && !r.err) boot(); return r; }, accts: kids, changed: boot, auth: () => gate(ERR.auth) });
+  } else if (TB) { TB = null; TOWN.stop(); }
+}
+function people(now) {
+  const W = week(now), K = kids(), P = S.accts.filter(isPar), add = PAR ? '' : '<button type="button" class="b pri wide" data-a="add">新增帳號</button>';
+  if (!S.accts.length) return add;
+  return (K.length ? '<div class="cardl"><div class="wkh" aria-hidden="true">' + W.map((k, i) => { const a = k.split('-'); return i === 6 ? '<b>今天</b>' : '<span>' + WD[new Date(+a[0], a[1] - 1, +a[2]).getDay()] + '</span>'; }).join('') + '</div>'
+    + K.slice().sort((a, b) => b.on - a.on || b.seen - a.seen).map(a => '<button type="button" class="row' + (a.on ? '' : ' off') + '" data-a="open" data-id="' + esc(a.id) + '">' + av(a)
+      + '<div><span class="nm">' + esc(a.name) + (PAR || a.mine ? '' : '<span class="tag g">同學</span>') + (a.on ? a.lock > now ? '<span class="tag">鎖住</span>' : '' : '<span class="tag">停用</span>') + '</span><small>' + (PAR && a.tells ? '<span class="tag">告訴大人</span>' : '') + (asks(a) ? '<span class="tag a">獎品等你同意</span>' : PAR ? '' : a.live ? '<span class="live">在線上</span>' : ago(a.seen, now)) + '</small></div>'
+      + '<div class="wk">' + W.map(k => { const d = a.wk[k]; return d ? '<i class="y' + (d.k >= 10 ? ' hi' : '') + '" title="' + k + ' 答對 ' + d.k + ' 題">' + d.k + '</i>' : '<i title="' + k + ' 沒來">－</i>'; }).join('') + '</div></button>').join('') + '</div>'
+    + '<p class="hint">格子裡是那一天新答對的題數，－ 是沒來。按名字看練了什麼' + (PAR ? '、訂獎品、管聊天' : '') + '。</p>' : '')
+    + (P.length ? '<h2 class="day">家長</h2><div class="cardl">' + P.map(a => '<button type="button" class="row' + (a.on ? '' : ' off') + '" data-a="open" data-id="' + esc(a.id) + '">' + av(a) + '<div><span class="nm">' + esc(a.name) + (a.on ? a.lock > now ? '<span class="tag">鎖住</span>' : '' : '<span class="tag">停用</span>') + '</span><small>' + ago(a.seen, now) + '</small></div><div style="grid-column:2"><small style="text-align:left">' + (a.kids.length ? '小孩：' + names(a.kids) : '還沒有連到小孩') + '</small></div></button>').join('') + '</div><p class="hint">家長只看得到自己的小孩，看不到 IP 和登入記錄。</p>' : '') + add;
+}
+const isBlk = ip => S.blocks.some(b => b.ip === ipKey(ip));
+const ipKey = ip => { if (!String(ip).includes(':')) return ip; const [a, b] = ip.split('::'), x = a.split(':').filter(Boolean), y = (b || '').split(':').filter(Boolean); while (x.length + y.length < 8) x.push('0'); return x.concat(y).slice(0, 4).map(h => h.replace(/^0+(?=.)/, '')).join(':') + '::/64'; };
+const evs = (rows, now, named) => rows.map(r => '<div class="ev' + (BAD[r.k] ? ' bad' : '') + '"><time>' + hm(r.t) + '</time><p class="w">' + (named && r.name ? '<b>' + esc(r.name) + '</b>　' : '') + esc(KIND[r.k] || r.k) + (r.n > 1 ? ' ' + r.n + ' 次' : '') + (r.x ? '：' + esc(r.x) : '') + '</p>' + (dev(r) ? '<p>' + esc(dev(r)) + '</p>' : '') + (r.ip ? '<p><button type="button" class="ip' + (r.ip.includes(':') ? ' v6' : '') + '" data-a="ip" data-v="' + esc(r.ip) + '">' + esc(r.ip) + '</button>' + (isBlk(r.ip) ? '<span class="tag" style="margin:0 8px 0 0">已擋</span>' : '') + '<span style="display:inline-block">' + esc(net(r)) + '</span></p>' : '') + '</div>').join('');
+function byDay(rows, now, named) {
+  const g = []; rows.forEach(r => { const k = dk(r.t); if (!g.length || g[g.length - 1][0] !== k) g.push([k, []]); g[g.length - 1][1].push(r); });
+  return g.map(x => '<h2 class="day">' + dayName(x[0], now) + '</h2><div class="cardl">' + evs(x[1], now, named) + '</div>').join('');
+}
+function log(now) {
+  return '<div class="chips"><button type="button" data-a="lw" data-v="" aria-pressed="' + (L.who === '') + '">全部</button>' + S.accts.map(a => '<button type="button" data-a="lw" data-v="' + esc(a.id) + '" aria-pressed="' + (L.who === a.id) + '">' + esc(a.name) + '</button>').join('')
+    + '<button type="button" data-a="lw" data-v="bad" aria-pressed="' + (L.who === 'bad') + '">有問題的</button><button type="button" data-a="lw" data-v="adm" aria-pressed="' + (L.who === 'adm') + '">我做過的</button></div>'
+    + (L.rows.length ? byDay(L.rows, now, true) : '<p class="hint">' + (L.wait ? '讀取中…' : '這裡還沒有記錄。') + '</p>') + (L.more ? '<p style="margin-top:12px"><button type="button" class="b wide" data-a="more">看更早的</button></p>' : '')
+    + '<p class="hint">按 IP 可以擋掉或解除。電信業者和縣市是照 IP 推的，常常不準。記錄只留 ' + S.set.keep + ' 天，過期自動刪掉。</p>';
+}
+async function loadLog(more) {
+  L.wait = true; const r = await call('log', { who: L.who, before: more && L.rows.length ? L.rows[L.rows.length - 1].i : 0 }); L.wait = false;
+  if (r.err) return r.err === 'auth' ? gate(why(r)) : null;
+  L.rows = more ? L.rows.concat(r.rows) : r.rows; L.more = r.more; paint();
+}
+const place = l => (l.t ? '<div><dt>裝置</dt><dd>' + esc(dev(l)) + '</dd></div><div><dt>IP</dt><dd>' + (l.ip ? '<button type="button" class="ip' + (l.ip.includes(':') ? ' v6' : '') + '" style="min-height:0" data-a="ip" data-v="' + esc(l.ip) + '">' + esc(l.ip) + '</button>' + (isBlk(l.ip) ? '<span class="tag">已擋</span>' : '') : '－') + '</dd></div><div><dt>網路</dt><dd>' + esc(net(l) || '－') + '</dd></div>' : '');
+const sw = (act, on, text, more, dis) => '<button type="button" class="sw" role="switch" data-a="' + act + '" aria-checked="' + !!on + '"' + (dis ? ' disabled' : '') + '><span>' + text + (more ? '<small>' + more + '</small>' : '') + '</span><i></i></button>';
+function detail(now) {
+  const a = byId(who); if (!a) { who = null; return people(now); }
+  const l = a.last || {}, one = PAR && S.accts.length === 1;
+  let h = (one ? '<div style="height:16px"></div>' : '<button type="button" class="back" data-a="close">← ' + (PAR ? '看全部小孩' : '回帳號') + '</button>') + '<div class="who">' + av(a) + '<h2>' + esc(a.name) + (isPar(a) ? '<span class="tag g">家長</span>' : PAR || a.mine ? '' : '<span class="tag g">同學</span>') + (a.on ? '' : '<span class="tag">停用</span>') + '</h2></div>';
+  if (!PAR) h += '<div class="cardl"><dl>' + (isPar(a) ? '' : '<div><dt>最後使用</dt><dd>' + (a.live ? '<span class="live">現在在線上</span>' : ago(a.seen, now)) + '</dd></div>') + '<div><dt>最後登入</dt><dd>' + (l.t ? dayName(dk(l.t), now) + ' ' + hm(l.t) : '還沒登入過') + '</dd></div>' + place(l)
+    + (isPar(a) ? '' : '<div><dt>一共答對</dt><dd>' + a.right + ' 題</dd></div>') + '<div><dt>開帳號</dt><dd>' + dayName(dk(a.t), now) + '</dd></div></dl></div>';
+  if (isPar(a)) h += '<h3>他的小孩</h3><div class="cardl"><div class="blk"><span>' + (a.kids.length ? names(a.kids) : '還沒有連到小孩') + '</span><button type="button" class="b" data-a="kin">改</button></div></div><p class="hint">他只看得到這幾個小孩：練了什麼、獎品和聊天。</p>';
+  else h += prizes(a, now) + chat(a) + (PAR ? '' : family(a, now)) + did(a);
+  if (PAR) return h;
+  if (D && D.log.length) h += '<h3>最近的登入</h3>' + byDay(D.log, now, false).replace(/<h2 class="day"/g, '<h2 class="day" style="font-size:17px;margin-top:10px"');
+  return h + '<h3>管理</h3><div class="btns">' + (a.lock > now ? '<button type="button" class="b pri" data-a="unlock">解開鎖住</button>' : '') + '<button type="button" class="b" data-a="out">踢掉</button><button type="button" class="b' + (a.on ? ' red' : ' pri') + '" data-a="onoff">' + (a.on ? '停用' : '重新啟用') + '</button>'
+    + '<button type="button" class="b" data-a="pw">重設密碼</button><button type="button" class="b" data-a="ren">改名字</button><button type="button" class="b red" data-a="del">刪除帳號</button></div><p class="hint">踢掉：登出他的每台裝置，知道密碼還能再登入。停用：登出，也登不進來，直到你重新啟用。' + (isPar(a) ? '小孩的帳號不受影響。' : '兩種都不會刪練習記錄。') + '</p>';
+}
+/* 獎品：只有管這個小孩的人看得到（他的家長；你家的小孩是你） */
+function prizes(a, now) {
+  if (!a.pz) return '';
+  if (!care(a)) return '<h3>獎品</h3><p class="hint">' + (a.par.length ? '由他的家長管：' + names(a.par) + '。' : '同學的獎品由他爸媽管，要先幫他爸媽開帳號。') + '</p>';
+  const z = D && D.pz; if (!z) return '<h3>獎品</h3><p class="hint">讀取中…</p>';
+  const w = z.asks.filter(x => x.s === 'ask'), old = z.asks.filter(x => x.s === 'ok').slice(0, 5);
+  const g = z.how, how = g ? [[g.a, '一次就答對 ', ' 題'], [g.b, '訂正後答對 ', ' 題'], [g.e, '錯了看解答再訂正 ', ' 題'], [g.c + g.d, '猜很多次或先看解答 ', ' 題'], [g.u, '整個單元加分 ', ' 個']].filter(x => x[0]).map(x => x[1] + x[0] + x[2]).join('、') : '';
+  return '<h3>獎品</h3><div class="cardl"><div class="pts"><span>可以花的積分</span><b>' + z.can + '</b></div>'
+    + w.map(x => '<div class="ask"><p>' + esc(a.name) + '想換 <b>' + esc(x.n) + '</b>，要 ' + x.p + ' 分</p><div class="btns"><button type="button" class="b pri" data-a="pok" data-v="' + esc(x.i) + '">同意，扣 ' + x.p + ' 分</button><button type="button" class="b" data-a="pno" data-v="' + esc(x.i) + '">先不要</button></div></div>').join('')
+    + (z.items.length ? z.items.map(x => '<div class="blk"><span>' + esc(x.n) + '<small>' + x.p + ' 分' + (x.p > z.can ? '，還差 ' + (x.p - z.can) + ' 分' : '') + '</small></span><button type="button" class="b" data-a="pedit" data-v="' + esc(x.i) + '">改</button></div>').join('') : '<p class="none">還沒有訂獎品。</p>') + '</div>'
+    + '<p style="margin-top:10px"><button type="button" class="b wide" data-a="pedit" data-v="">加一個獎品</button></p>'
+    + '<p class="hint">他按「我要換」，你按同意才扣分，獎品你自己給他。' + (how ? '<br>積分是這樣來的：' + how + '。' : '') + (old.length ? '<br>換過的：' + old.map(x => dayName(dk(x.t), now) + ' ' + esc(x.n) + ' ' + x.p + ' 分').join('、') : '') + '</p>';
+}
+function chat(a) {
+  if (a.chat == null) return '';                                              // 還沒接上聊天
+  const on = a.chat && !a.chatx; let h = '<h3>聊天</h3><div class="cardl">' + (PAR && a.tells ? '<div class="ask"><p>' + esc(a.name) + '按了「告訴大人」，或說了讓人擔心的話。</p><div class="btns"><button type="button" class="b pri" data-a="said">現在看</button></div></div>' : '');
+  if (care(a)) h += a.chatx && PAR ? sw('chat', false, '讓他聊天', '管理者關掉了，要打開請找管理者。', true) : sw('chat', on, '讓他聊天', on ? '你隨時可以關掉。' : '關著的時候，他在小鎮上看不到別人，別人也看不到他。');
+  else h += sw('chatx', !a.chatx, '准許他聊天', a.chatx ? '你關掉了，他爸媽也打不開。' : on ? '他爸媽打開了，現在可以聊。' : a.par.length ? '他爸媽還沒打開，現在不能聊。' : '他還沒有家長帳號，現在不能聊。');
+  return h + '</div><p class="hint">' + (care(a) ? '聊天室是大家一起的，沒有私訊。' : '同學的聊天要他爸媽自己打開，你可以關掉，不能替他們打開。') + '</p>' + (care(a) ? '<p><button type="button" class="b wide" data-a="said">看' + esc(a.name) + '的聊天</button></p>' : '');
+}
+function family(a, now) {
+  return '<h3>家長</h3><div class="cardl">' + sw('mine', a.mine, '我家的小孩', a.mine ? '獎品和聊天由你管。' : '是同學，獎品和聊天由他爸媽管。')
+    + a.par.map(byId).filter(Boolean).map(p => '<div class="blk"><span>' + esc(p.name) + '<small>' + (p.on ? p.seen ? '最後登入 ' + ago(p.seen, now) : '還沒登入過' : '停用中') + '</small></span><button type="button" class="b" data-a="open" data-id="' + esc(p.id) + '">打開</button></div>').join('') + '</div>'
+    + '<p style="margin-top:10px"><button type="button" class="b wide" data-a="addp" data-id="' + esc(a.id) + '">幫他爸媽開帳號</button></p>';
+}
+function did(a) {
+  let h = '<h3>練了什麼</h3>';
+  if (!D) return h + '<p class="hint">讀取中…</p>';
+  if (!D.pages.length) return h + '<p class="hint">還沒有練習記錄。</p>';
+  return h + (PAR ? '<p class="hint">一共答對 ' + a.right + ' 題。</p>' : '') + '<div class="cardl">' + D.pages.map(p => {
+    const u = U[p.p] || { n: p.p, total: 0, u: {} }, us = [], ex = ['', 0, 0, 0, 0];
+    p.units.forEach(x => { if ((u.u || {})[x[0]] || !u.total) us.push(x); else { ex[1] += x[1]; ex[2] += x[2]; ex[3] += x[3]; ex[4] = Math.max(ex[4], x[4]); } }); if (ex[4]) us.push(ex);   // 年級頁裡的各校考題合成一列
+    us.sort((x, y) => y[4] - x[4]);
+    return '<div class="pg"><p><b>' + esc(u.n) + '</b><span>' + (u.w ? '過了 ' : '答對 ') + p.right + (u.total ? ' / ' + u.total : '') + ' ' + (u.w || '題') + '</span></p>' + (u.total ? '<div class="bar"><i style="width:' + Math.min(100, Math.max(1, p.right / u.total * 100)) + '%"></i></div>' : '')
+      + '<ul>' + us.slice(0, 5).map(x => { const t = (u.u || {})[x[0]] || [x[0] || '各校考題', 0]; return '<li><span>' + esc(t[0]) + '</span><span>' + x[1] + (t[1] ? ' / ' + t[1] : '') + (x[3] >= 60 ? '　' + dur(x[3]) : '') + '</span></li>'; }).join('') + (us.length > 5 ? '<li><span>還有 ' + (us.length - 5) + ' 個單元</span><span></span></li>' : '') + '</ul></div>';
+  }).join('') + '</div>';
+}
+async function loadD() { const id = who, r = await call('acct', { id }); if (r.err) return bad(r); if (who === id) { D = r; paint(); } }
+function settings() {
+  const n = S.set.need, nd = (k, t) => sw('need" data-v="' + k, n[k], t);
+  return '<h3>哪些要登入才能用</h3><div class="cardl">' + nd('learn', '教材、IMC、入學考') + nd('typing', '打字夜市') + nd('boardgames', '棋逢對手') + '</div>'
+    + '<h3>擋掉的 IP</h3>' + (S.blocks.length ? '<div class="cardl">' + S.blocks.map(b => '<div class="blk"><span>' + esc(b.ip) + '<small>' + dayName(dk(b.t), S.now) + ' 擋的</small></span><button type="button" class="b" data-a="free" data-v="' + esc(b.ip) + '">解除</button></div>').join('') + '</div>' : '<p class="hint">現在沒有擋任何 IP。要擋的話，到「登入記錄」按那個 IP。</p>')
+    + '<h3><label for="keep" style="margin:0">登入記錄和 IP 留幾天</label></h3><select id="keep">' + [30, 60, 90, 180, 365].map(d => '<option value="' + d + '"' + (d === S.set.keep ? ' selected' : '') + '>' + d + ' 天</option>').join('') + '</select>'
+    + '<p class="hint">改短的話，超過天數的記錄會馬上刪掉。</p><h3>登入的人會看到這句話</h3><p>' + esc(window.MATH_LOGIN_NOTE || '管理者看得到你的登入時間、裝置、IP（含電信業者和大概的縣市）和練習記錄。登入記錄留 ' + S.set.keep + ' 天。') + '</p>';
+}
+/* ---- 小視窗 ---- */
+let sheetDo = null, from = null;
+function sheet(html, fn) { from = document.activeElement; closeSheet(); const d = document.createElement('div'); d.className = 'sheet'; d.innerHTML = '<div role="dialog" aria-modal="true" tabindex="-1"><form id="shF">' + html + '</form></div>'; box.append(d); sheetDo = fn; (d.querySelector('input') || d.firstChild).focus(); }
+let late = false;                                              // 小視窗開著時資料更新了：先不重畫（重畫會把小視窗弄不見），關掉再畫
+function closeSheet() { const d = $('.sheet'); if (d) d.remove(); sheetDo = null; if (late) { late = false; paint(); } }
+const YES = (t, red) => '<p class="err" role="alert"></p><div class="btns"><button class="b ' + (red ? 'red' : 'pri') + '">' + t + '</button><button type="button" class="b" data-a="no">取消</button></div>';
+const rnd = () => { const a = new Uint32Array(1); let n; do { crypto.getRandomValues(a); n = a[0]; } while (n >= 4294000000); return p2(Math.floor(n % 1e6 / 1e4)) + String(n % 1e4).padStart(4, '0'); };
+const PW = '<label for="shPw">密碼（至少 6 個字）</label><div class="pwr"><input id="shPw" autocomplete="off" autocapitalize="off" spellcheck="false" maxlength="64"><button type="button" class="b" data-a="rnd">幫我想</button></div>';
+const give = (n, p, par, more) => sheet('<h2>把這組給' + (par ? '他爸媽' : '他') + '</h2><div class="give">' + (par ? '<span style="font-size:15px;overflow-wrap:anywhere">' + esc(HOME) + '</span><br>' : '') + '名字　<b>' + esc(n) + '</b><br>密碼　<b>' + esc(p) + '</b></div><p>密碼只在這裡看得到這一次。忘了就重設一個。' + (more || '') + '</p><div class="btns"><button type="button" class="b pri" data-a="copy" data-v="' + esc('小學練功房' + (par ? '家長頁\n' + HOME : '') + '\n名字：' + n + '\n密碼：' + p) + '">複製</button><button type="button" class="b" data-a="no">關閉</button></div>');
+/* 新增：小孩或家長。kid 有給的話，是從那個小孩的頁來幫他爸媽開 */
+const kidPick = (on, title) => '<fieldset><legend>' + title + '</legend><div class="segs">' + kids().map(a => '<label><input type="checkbox" name="kid" value="' + esc(a.id) + '"' + (on.includes(a.id) ? ' checked' : '') + '><span>' + esc(a.name) + '</span></label>').join('') + '</div></fieldset>';
+const picked = () => [...box.querySelectorAll('.sheet [name=kid]:checked')].map(x => x.value), radio = n => (($('.sheet [name=' + n + ']:checked') || {}).value || '');
+function addSheet(kid) {
+  const K = kids().length, two = K && !kid;
+  sheet('<h2>' + (kid ? '幫' + esc(byId(kid).name) + '的爸媽開帳號' : '新增帳號') + '</h2>' + (two ? '<fieldset><legend>誰要用</legend><div class="segs"><label><input type="radio" name="role" value="kid" checked><span>小孩</span></label><label><input type="radio" name="role" value="par"><span>家長</span></label></div></fieldset>' : '')
+    + '<label for="shName">名字（登入時打這個）</label><input id="shName" maxlength="10" autocomplete="off">' + PW
+    + (kid ? '' : '<div data-for="kid"><fieldset><legend>他是</legend><div class="segs"><label><input type="radio" name="kind" value="1"><span>我家的小孩</span></label><label><input type="radio" name="kind" value="0"><span>同學</span></label></div></fieldset><p class="hint" style="margin-bottom:0">我家的小孩，獎品和聊天由你管。同學的由他爸媽管。</p></div>')
+    + (kid || two ? '<div data-for="par"' + (kid ? '' : ' hidden') + '>' + kidPick(kid ? [kid] : [], '他的小孩（可以選兩個以上）') + '</div>' : '') + YES('新增'), () => {
+    const n = $('#shName').value.trim(), p = $('#shPw').value, par = !!kid || radio('role') === 'par';
+    if (par) { const ks = picked(); if (!ks.length) return bad({ err: 'pick' }); return run('add', { name: n, pw: p, r: 'par', kids: ks }, () => give(n, p, true)); }
+    if (!radio('kind')) return bad({ err: 'kind' });
+    const mine = radio('kind') === '1'; run('add', { name: n, pw: p, r: 'kid', mine }, () => give(n, p, false, mine ? '' : '<br>他是同學：要聊天、換獎品，先幫他爸媽開帳號。'));
+  });
+}
+const bad = r => { const e = $('.sheet .err') || $('.err'); if (r.err === 'auth') return gate(why(r)); if (e) e.textContent = why(r); };
+async function run(op, body, done) { const r = await call(op, body); if (r.err) return bad(r); closeSheet(); await boot(); if (who && S && /^(pz|chat|mine|kin)/.test(op)) await loadD(); if (done) done(r); }
+const ACT = {
+  tab: v => { tab = v; paint(); if (v === 'log') loadLog(); }, close: () => { who = null; D = null; paint(); scrollTo(0, 0); }, no: closeSheet, more: () => loadLog(true),
+  lw: v => { L = { rows: [], more: false, who: v, wait: true }; paint(); loadLog(); },
+  open: async (v, id) => { who = id; D = null; paint(); scrollTo(0, 0); await loadD(); },
+  bye: async () => { await call('bye'); gate('登出了。'); },
+  add: () => addSheet(''), addp: (v, id) => addSheet(id),
+  kin: () => { const a = byId(who); sheet('<h2>' + esc(a.name) + '</h2>' + kidPick(a.kids, '他的小孩（可以選兩個以上）') + YES('改好了'), () => run('kin', { id: a.id, kids: picked() })); },
+  mine: () => { const a = byId(who); if (!a.mine) return run('mine', { id: a.id, on: true }); sheet('<h2>' + esc(a.name) + '是同學？</h2><p>獎品和聊天會改由他爸媽管。你替他打開的聊天會先關掉，等他爸媽自己打開。</p>' + YES('改成同學'), () => run('mine', { id: a.id, on: false })); },
+  chat: () => { const a = byId(who); if (a.chat && !a.chatx) return run('chat', { id: a.id, on: false }); sheet(TOWN.ASK(a.name) + YES('知道了，打開'), () => run('chat', { id: a.id, on: true })); },
+  chatx: () => { const a = byId(who); run('chatx', { id: a.id, on: !!a.chatx }); },
+  said: () => { const a = byId(who); sheet('<h2>' + esc(a.name) + '的聊天</h2><div id="twp"><p class="hint">讀取中…</p></div><div class="btns"><button type="button" class="b" data-a="no">關閉</button></div>', () => {}); TOWN.parent($('#twp'), { call, id: a.id, name: a.name }); },
+  pedit: v => { const x = D.pz.items.find(y => y.i === v); sheet('<h2>' + (x ? '改獎品' : '加一個獎品') + '</h2><label for="shPz">獎品</label><input id="shPz" maxlength="20" autocomplete="off" placeholder="例如：週末看電影" value="' + esc(x ? x.n : '') + '"><label for="shPt">要幾分</label><input id="shPt" inputmode="numeric" maxlength="5" autocomplete="off" value="' + (x ? x.p : '') + '"><p class="hint" style="margin-bottom:0">' + esc(byId(who).name) + '現在可以花 ' + D.pz.can + ' 分。</p>' + YES(x ? '改好了' : '加上去') + (x ? '<p style="margin-top:12px"><button type="button" class="b red" data-a="pdel" data-v="' + esc(x.i) + '">拿掉這個獎品</button></p>' : ''), () => run('pz.put', { id: who, i: x ? x.i : '', n: $('#shPz').value.trim(), p: /^\d+$/.test($('#shPt').value.trim()) ? +$('#shPt').value : 0 })); },
+  pdel: v => run('pz.del', { id: who, i: v }),
+  pok: v => { const a = byId(who), x = D.pz.asks.find(y => y.i === v); sheet('<h2>同意換「' + esc(x.n) + '」？</h2><p>會扣 ' + x.p + ' 分，' + esc(a.name) + '剩 ' + (D.pz.can - x.p) + ' 分可以花。獎品你自己給他。</p>' + YES('同意，扣 ' + x.p + ' 分'), () => run('pz.ok', { id: who, i: v })); },
+  pno: v => run('pz.no', { id: who, i: v }),
+  pw: () => { const a = S.accts.find(x => x.id === who); sheet('<h2>重設 ' + esc(a.name) + ' 的密碼</h2><p>他的每台裝置都會登出，要用新密碼再登入。</p>' + PW + YES('重設'), () => { const p = $('#shPw').value; run('pw', { id: a.id, pw: p }, () => give(a.name, p, isPar(a))); }); },
+  ren: () => { const a = S.accts.find(x => x.id === who); sheet('<h2>改名字</h2><label for="shName">新的名字（之後登入打這個）</label><input id="shName" maxlength="10" autocomplete="off" value="' + esc(a.name) + '">' + YES('改名字'), () => run('name', { id: a.id, name: $('#shName').value.trim() })); },
+  onoff: () => { const a = S.accts.find(x => x.id === who); if (!a.on) return run('on', { id: a.id, on: true }); sheet('<h2>停用 ' + esc(a.name) + '？</h2><p>他會被登出，也不能再登入。' + (isPar(a) ? '小孩的帳號、積分和獎品都不受影響' : '練習記錄會留著') + '，隨時可以再啟用。</p>' + YES('停用', 1), () => run('on', { id: a.id, on: false })); },
+  out: () => { const a = S.accts.find(x => x.id === who); sheet('<h2>踢掉 ' + esc(a.name) + '？</h2><p>他的每台裝置都會登出。知道密碼還能再登入，要擋住他請用「停用」。</p>' + YES('踢掉', 1), () => run('out', { id: a.id })); },
+  unlock: () => run('unlock', { id: who }),
+  del: () => { const a = S.accts.find(x => x.id === who); sheet('<h2>刪除 ' + esc(a.name) + '？</h2><p>' + (isPar(a) ? '只刪這個家長帳號，救不回來。小孩的帳號、積分和獎品都留著。' : '帳號、登入記錄和放在伺服器上的練習記錄、積分、獎品都會刪掉，救不回來。只是不想讓他用，選「停用」就好。') + '</p><label for="shName">打上「' + esc(a.name) + '」確認</label><input id="shName" autocomplete="off">' + YES('刪除', 1), () => { if ($('#shName').value.trim() !== a.name) { $('.sheet .err').textContent = '名字不一樣，沒有刪除。'; return; } run('del', { id: a.id }, () => { who = null; D = null; paint(); }); }); },
+  ip: async v => {
+    const k = ipKey(v); if (isBlk(v)) return sheet('<h2>解除 ' + esc(k) + '？</h2><p>這個 IP 又可以登入練習。</p>' + YES('解除'), () => run('free', { ip: k }));
+    const r = await call('ipwho', { ip: v }); if (r.err) return bad(r);
+    if (r.self) return sheet('<h2>' + esc(v) + '</h2><p>' + ERR.self + '</p><div class="btns"><button type="button" class="b" data-a="no">關閉</button></div>');
+    sheet('<h2>擋掉 ' + esc(k) + '？</h2><p>同一個 IP 可能是一整家人，擋掉以後他們都不能用。手機換網路就會換 IP，要擋一個人請用「停用」。</p>' + (r.names.length ? '<div class="give" style="font-size:17px">用過這個 IP 的帳號：' + r.names.map(esc).join('、') + '</div>' : '') + YES('擋掉', 1), () => run('block', { ip: v }, () => { if (tab === 'log' && !who) loadLog(); }));
+  },
+  free: v => run('free', { ip: v }),
+  need: v => { const n = Object.assign({}, S.set.need); n[v] = !n[v]; run('set', { need: n }); },
+  rnd: () => { $('#shPw').value = rnd(); },
+  copy: (v, id, el) => { (navigator.clipboard ? navigator.clipboard.writeText(v) : Promise.reject()).then(() => { el.textContent = '複製好了'; }, () => { el.textContent = '沒辦法複製，請長按選取'; }); },
+};
+box.addEventListener('click', e => { if (e.target.classList.contains('sheet')) return closeSheet(); const t = e.target.closest('[data-a]'); if (t) ACT[t.dataset.a](t.dataset.v, t.dataset.id, t); });
+box.addEventListener('change', e => { if (e.target.id === 'keep') run('set', { keep: +e.target.value }); if (e.target.name === 'role') box.querySelectorAll('.sheet [data-for]').forEach(x => { x.hidden = x.dataset.for !== e.target.value; }); });
+box.addEventListener('submit', async e => {
+  e.preventDefault();
+  if (e.target.id === 'shF') return sheetDo && sheetDo();
+  const r = await call('login', { pw: $('#admPw').value, name: PAR ? $('#admNm').value : undefined, touch: navigator.maxTouchPoints > 1 }); if (r.err) { $('#admPw').value = ''; return bad(r); } tab = 'who'; who = null; boot();
+});
+document.addEventListener('keydown', e => { if (e.key === 'Escape') closeSheet(); });
+document.addEventListener('visibilitychange', () => { if (!document.hidden && S && !$('.sheet')) boot(); });
+setInterval(() => { if (!document.hidden && S && (PAR || (tab === 'who' && !who)) && !$('.sheet')) { boot(); if (PAR && who) loadD(); } }, 30000);          // 開著的時候，誰在線上、有沒有新的申請，每 30 秒更新
+boot(); return { boot: async () => { closeSheet(); await boot(); if (who && S) await loadD(); }, busy: () => !!$('.sheet') };
+}
+/*/ADMINJS*/
+admPage({ box: document.getElementById('adm'), role: window.ADM_ROLE, units: window.ADM_UNITS });
+</script>
+</body>
+</html>

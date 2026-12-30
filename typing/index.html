@@ -9,6 +9,7 @@
 <link rel="icon" type="image/png" href="../icon-180.png">
 <script>window.TYPING_SITE = { home: '../' };</script>
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--login--><script>window.MATH_LOGIN = { api: 'same', area: 'typing', page: 'typing' };</script><script src="../login/login.js?v=5e7b2bc1d1"></script>
 <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
 <link rel="stylesheet" href="https://fonts.googleapis.com/css2?family=Huninn&display=swap">
 <style>
@@ -414,7 +415,7 @@ async function connect() {
   } catch {}
 }
 function showWhere() {
-  $('where').textContent = {db:'存在你的 Claude 帳號裡，換一台裝置用同一個帳號打開也看得到。', local:'只存在這台裝置的瀏覽器裡，換裝置不會跟著走。', none:'這個瀏覽器不讓網頁存東西，關掉後進度會不見。'}[store];
+  $('where').textContent = {db:'存在你的帳號裡，換一台裝置登入也看得到。', local:'只存在這台裝置的瀏覽器裡，換裝置不會跟著走。', none:'這個瀏覽器不讓網頁存東西，關掉後進度會不見。'}[store];
   if (who && store === 'local') $('where').textContent = who.name + '的進度，' + $('where').textContent;
 }
 

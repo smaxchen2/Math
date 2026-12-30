@@ -1,0 +1,14 @@
+{
+  // 整站上鎖用：放在儲存庫的最外層。網站的每一個檔案都先檢查登入才給。
+  // 和 login/server/wrangler.jsonc 是同一個 Worker（名字一樣），帳號和記錄都沿用。
+  "name": "kids-dojo",
+  "main": "login/server/src/index.js",
+  "compatibility_date": "2026-12-01",
+  "workers_dev": true, "preview_urls": false,        // 只有正式網址；各版本不另外開網址
+  "assets": { "directory": "./", "binding": "ASSETS", "run_worker_first": true, "html_handling": "auto-trailing-slash", "not_found_handling": "none" },
+  "durable_objects": { "bindings": [{ "name": "STORE", "class_name": "Store" }] },
+  "migrations": [{ "tag": "v1", "new_sqlite_classes": ["Store"] }],
+  // ORIGINS 空的：網站和登入同一個網址，別的網站都不能叫這個伺服器
+  "vars": { "ORIGINS": "", "UNITS_URL": "" },
+  "observability": { "enabled": false }
+}

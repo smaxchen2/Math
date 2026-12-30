@@ -1,0 +1,10 @@
+.git
+.github
+.gitignore
+.wrangler
+node_modules
+/wrangler.jsonc
+/package.json
+/package-lock.json
+/README.md
+/login/server

@@ -3,6 +3,7 @@
 <head>
 <meta charset="utf-8">
 <meta name="viewport" content="width=device-width, initial-scale=1">
+<!--login--><script>window.MATH_LOGIN = { api: 'same', area: 'learn', page: 'imc6' };</script><script src="../../login/login.js?v=5e7b2bc1d1"></script>
 <title>IMC 小六組：初賽、複賽、決賽題型互動練習</title>
 <meta name="theme-color" content="#2c6e58">
 <meta name="mobile-web-app-capable" content="yes">
@@ -787,10 +788,10 @@ async function flush(key) {
 }
 function flushAll() { Object.keys(RM.timer).forEach(k => { if (RM.timer[k]) flush(k); }); }
 function syncNote() {
-  if (RM.ro) return '這個帳號沒辦法把記錄存到 Claude 帳號裡，記錄只存在這台裝置。';
-  if (RM.state === 'on') return '學習記錄存在你的 Claude 帳號裡，只有你登入時看得到；換一台裝置登入同一個帳號也會出現。';
-  if (RM.state === 'wait') return '正在連到你的 Claude 帳號…';
-  if (RM.state === 'err') return '暫時連不上你的 Claude 帳號，記錄先存在這台裝置，連上以後會自動補上。';
+  if (RM.ro) return '記錄暫時沒辦法存進你的帳號，先存在這台裝置。';
+  if (RM.state === 'on') return '學習記錄存在你的帳號裡，換一台裝置登入也會出現。';
+  if (RM.state === 'wait') return '正在連到你的帳號…';
+  if (RM.state === 'err') return '現在沒有網路，記錄先存在這台裝置，連上以後會自動補上。';
   return lsOK ? '學習記錄存在這台裝置的瀏覽器裡，清除瀏覽器資料時會一起清掉。' : '做題之後，學習記錄會存在這台裝置的瀏覽器裡。如果這個瀏覽器不讓網頁存資料，關掉頁面後記錄就會消失。';
 }
 function paintSync() { $$('.syncnote').forEach(p => { p.textContent = syncNote(); }); }
@@ -2744,5 +2745,7 @@ sweep(); refresh(); land(); connect();
 if (history.state && history.state.nb) { show(); draw(); }
 })();
 </script>
+<script>window.RW_PAGE = {"k": "imc6", "up": "../../"};</script>
+<script src="../../reward.js?v=98f0a2827e" defer></script>
 </body>
 </html>
